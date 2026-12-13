@@ -60,10 +60,10 @@ struct Spill {
     Ring ripples[6];
     Pose pose;
     int step,live,born,landed;
-    float mobility;
+    bool mobile,active;
 
-    void init(uint32_t seed,float flow){
-        rng.s=seed; mobility=flow;
+    void init(uint32_t seed,bool flow){
+        rng.s=seed; mobile=flow;active=false;
         step=live=born=landed=0;
         for(auto &r:ripples)r={{},-10};
         source=Emitter{};
@@ -95,6 +95,7 @@ struct Spill {
     }
 
     void land(V pos,float amount){
+        active=true;
         int x=clamp(int(pos.x/PX),2,W-3), y=clamp(int((pos.y-TOP)/PY),2,H-3);
         // Compact, normalised footprint. No source term after impact.
         for(int b=-1;b<=1;++b)for(int a=-1;a<=1;++a)
@@ -141,6 +142,7 @@ struct Spill {
             auto &a=floor[i];
             if(x<W-2)a.east=flux(a,floor[i+1],a.east);
             if(y<H-2)a.south=flux(a,floor[i+W],a.south);
+            if(a.h<=0)continue; // a dry cell cannot donate
             float out=max(0.f,a.east)+max(0.f,a.south)
                      -min(0.f,floor[i-1].east)-min(0.f,floor[i-W].south);
             a.limit=out>a.h*.94f ? a.h*.94f/out : 1;
@@ -163,11 +165,13 @@ struct Spill {
         pose=bucket(++step*DT);
         emit(last);
         flight();
-        if((step&1)||!landed)return;
-        if(mobility>0)move();
+        if((step&1)||!active)return;
+        if(mobile)move();
+        active=false;
         for(auto &a:floor)if(a.h>0){
             float sink=min(a.h,a.absorb*2*DT);
             a.h-=sink; a.soil+=sink;
+            active|=a.h>0;
         }
     }
 
@@ -217,3 +221,7 @@ API uint8_t* texture(){
     }
     return rgba;
 }
+
+// In-memory checkpoints for reverse scrubbing within this instance only.
+API Spill* state(){return &sim;}
+API int bytes(){return sizeof(sim);}

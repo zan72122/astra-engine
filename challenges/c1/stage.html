@@ -1,19 +1,120 @@
 <!doctype html>
 <html lang="ja">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>水のゆくえ ｜ C1 · NagiFX</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f4ebdb;color:#123746}
-main{position:relative;width:min(100vw,177.778vh);margin:auto;aspect-ratio:16/9}
+:root{color:#163e45;font:500 14px/1.25 system-ui,"Noto Sans JP","Noto Sans CJK JP",sans-serif;--accent:#007c85}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#172e34}
+#player{position:relative;width:min(100vw,177.77778dvh);--unit:clamp(16px,2.35vmin,34px)}
+main{position:relative;aspect-ratio:16/9;cursor:pointer;touch-action:manipulation;background:#edd8b9}
 canvas{position:absolute;inset:0;width:100%;height:100%}
+header,footer{position:absolute;display:flex;align-items:center;justify-content:space-between}
+header{z-index:1;inset:var(--unit) var(--unit) auto;pointer-events:none;align-items:flex-start}
+h1{margin:0;display:flex;align-items:center;font:bold italic clamp(18px,2.5vmin,32px)/1 Arial,sans-serif;letter-spacing:-.7px;color:#113940}
+h1 svg{width:1.36em;height:1.36em;margin-right:.23em;fill:var(--accent)}
+small{display:block;text-align:center;font-size:clamp(10px,1.32vmin,16px);font-weight:650;letter-spacing:.1em;margin-top:.35em}
+.bar,.readout{border:1px solid #ffffffab;background:rgba(255,253,246,.94);box-shadow:0 3px 7px #442f1114,0 12px 33px #5039141f}
+.readout{display:flex;align-items:center;gap:1em;border-radius:2em;padding:.82em 1.4em;font-size:clamp(11px,1.48vmin,17px);font-weight:600}
+.readout b,#time{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.readout b{font-size:1.11em}
+.readout span+span{padding-left:1em;border-left:1px solid #1b535336}
+.readout #absorbed{color:#007b85}
+.readout span{white-space:nowrap}
+footer{width:100%;bottom:var(--unit);justify-content:center;pointer-events:none}
+.bar{pointer-events:auto;display:flex;align-items:center;gap:5px;border-radius:22px;width:min(90%,930px);padding:10px 17px 10px 12px}
+button,input{font:inherit;color:inherit;border:0;cursor:pointer;padding:0;touch-action:manipulation;background:transparent}
+button{border-radius:50%;display:grid;place-items:center;font-weight:700;min-width:36px;height:36px}
+button:hover{color:var(--accent);background:#e6f0eb}
+button:active{transform:scale(.95)}
+button:focus-visible,input:focus-visible{outline:3px solid #e67b30;outline-offset:2px}
+button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+#play{height:44px;min-width:44px;background:#123f47;color:white}
+#play:hover{background:var(--accent)}
+#play svg{fill:currentColor}
+#speed{min-width:60px;border-radius:12px;background:#1549520c;font-size:14px;font-variant-numeric:tabular-nums}
+#speed:hover{background:#dbe9e4}
+#time b{display:inline-block;text-align:right;width:5ch}.readout b{display:inline-block;text-align:right;min-width:3ch}#fps{min-width:4ch}
+#time{font-size:13px;white-space:nowrap;margin:0 9px;font-weight:700}
+#time span{color:#63787b;font-weight:500}
+nav{position:relative;flex:1;margin:0 17px;height:42px;--pos:0%}
+#seek{position:absolute;top:0;left:0;width:100%;height:20px;margin:0;appearance:none;z-index:1}
+.rail{position:absolute;inset:8px 0 auto;height:4px;background:linear-gradient(to right,var(--accent) var(--pos),#cad5cf var(--pos));border-radius:4px}
+.rail i{width:13px;height:13px;border-radius:50%;position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);background:var(--accent);box-shadow:0 0 0 2px white,0 1px 6px #1436395e}
+#seek::-webkit-slider-thumb{appearance:none;width:1px;height:20px;background:transparent}
+#seek::-moz-range-thumb{background:transparent;border:0}
+nav button{position:absolute;top:19px;left:var(--x);font-size:12px;min-width:0;height:24px;border-radius:5px;white-space:nowrap;color:#627577}
+nav button[aria-current]{color:var(--accent)}
+nav button::before{content:'';position:absolute;left:1px;top:-11px;height:4px;width:2px;background:white}
+nav button:first-of-type:before{display:none}
+#loading,#error{position:absolute;inset:0;display:grid;place-items:center;background:#f5e9d5}
+#loading[hidden],#error:empty{display:none}
+@media (max-height:610px) and (orientation:landscape){
+  #player{--unit:11px}.bar{padding:6px 12px;gap:3px;width:min(95%,820px);border-radius:18px}
+  #play{min-width:38px;height:38px}nav{margin:0 11px}
+}
+@media (max-width:820px) and (orientation:landscape){
+  h1{font-size:14px}small{font-size:9px}.readout{font-size:10px;padding:6px 12px}
+  .bar{padding:4px 9px}button{height:32px;min-width:32px}#time{font-size:11px;margin:0 5px}
+  #time span{display:none}nav button{font-size:10px}#speed{min-width:48px;font-size:12px}
+}
+@media (max-width:600px) and (orientation:landscape){
+  #step,small,#time,.readout span:first-child{display:none}#player{--unit:5px}
+  nav button{font-size:9px}.bar{gap:0;padding:0 5px}
+}
+@media (max-aspect-ratio: 5/4){
+  body{background:#f7f2e7}
+  #player{width:100%}
+  header,footer{position:relative;inset:auto;padding:20px 4%;align-items:center}
+  main{box-shadow:0 8px 20px #493e2312}
+  .readout{box-shadow:none;background:transparent;padding:0;border:0;gap:.6em;font-size:10px}
+  .readout span+span{padding-left:.6em}
+  h1{font-size:17px}small{font-size:10px}
+  .bar{width:100%;max-width:720px;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px}
+  nav{order:-1;flex:0 0 95%;margin:0 0 4px}
+  nav button{font-size:11px}
+  #time{margin:0 auto 0 2px;font-size:12px}
+  #speed{min-width:54px}
+}
+@media (max-width:389px){.readout span:last-child,#time span{display:none}.bar{gap:4px}}
 </style>
-<main>
-<canvas id="floor"></canvas>
-<canvas id="spray"></canvas>
-</main>
-<div id="error" role="alert"></div>
+<div id="player">
+  <header>
+    <div>
+      <h1><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 1C12 8 5 12 3 20c7-5 14 7 26 0C28 14 19 8 15 1ZM3 23c2 11 23 11 26 0C17 30 10 18 3 23Z"/></svg>NagiFX</h1>
+      <small>C1　水 × 流体</small>
+    </div>
+    <div class="readout">
+      <span title="放出した水のうち床に染みた割合">吸水 <b id="absorbed">0%</b></span>
+      <span title="空中の水と二次飛沫の数"><b id="count">0</b> 粒</span>
+      <span><b id="fps">–</b> FPS</span>
+    </div>
+  </header>
+  <main aria-label="水のゆくえ。傾いたバケツからこぼれた水が石畳に広がり、染み込んで跡を残します。">
+    <canvas id="floor"></canvas>
+    <canvas id="spray"></canvas>
+    <div id="loading">水のゆくえ</div>
+    <div id="error" role="alert"></div>
+  </main>
+  <footer>
+    <div class="bar">
+      <button id="play" aria-label="一時停止" title="一時停止（Space）"><svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM15 5h3v14h-3z"/></svg></button>
+      <button id="restart" aria-label="最初から再生" title="最初から再生（R）"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></svg></button>
+      <button id="step" aria-label="1コマ進む" title="1コマ進む（→）"><svg viewBox="0 0 24 24"><path d="M5 5v14l10-7zM19 5v14"/></svg></button>
+      <nav aria-label="場面を選んで再生">
+        <div class="rail"><i></i></div>
+        <input type="range" id="seek" min="0" max="1440" value="0" aria-label="再生位置">
+        <button data-k="0">こぼす</button>
+        <button data-k="318">広がる</button>
+        <button data-k="560">染み込む</button>
+        <button data-k="1186">濡れ跡</button>
+      </nav>
+      <div id="time"><b>0.00</b><span> / 12 s</span></div>
+      <button id="speed" aria-label="再生速度" title="再生速度を変える">1×</button>
+    </div>
+  </footer>
+</div>
 <script>
 'use strict';
 /*garden.js*/
