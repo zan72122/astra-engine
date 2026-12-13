@@ -1,0 +1,723 @@
+{
+  "chromium": "158.0.8127.0",
+  "studioSHA256": "44047d9d4f5aa5c6f2f817185c1eaf44bc7ebd8bfa54264681f8206726ca6aa9",
+  "frames": {
+    "D1": {
+      "ticks": 360,
+      "count": 3240,
+      "seed": 34705,
+      "sprites": 8721,
+      "pixels": 518400,
+      "clip": 309,
+      "maxRun": 8,
+      "bright": 16963
+    },
+    "D2": {
+      "ticks": 360,
+      "count": 1950,
+      "seed": 73123,
+      "sprites": 6003,
+      "pixels": 518400,
+      "clip": 2792,
+      "maxRun": 78,
+      "bright": 34387
+    },
+    "D3": {
+      "ticks": 360,
+      "count": 1240,
+      "seed": 91827,
+      "sprites": 4509,
+      "pixels": 518400,
+      "clip": 2893,
+      "maxRun": 53,
+      "bright": 13176
+    },
+    "weak": {
+      "ticks": 360,
+      "count": 356,
+      "seed": 73123,
+      "sprites": 4409,
+      "pixels": 518400,
+      "clip": 704,
+      "maxRun": 36,
+      "bright": 7650
+    },
+    "strong": {
+      "ticks": 360,
+      "count": 1523,
+      "seed": 73123,
+      "sprites": 5573,
+      "pixels": 518400,
+      "clip": 1479,
+      "maxRun": 50,
+      "bright": 25446
+    },
+    "old-D1": {
+      "ticks": 360,
+      "count": 3240,
+      "seed": 34705,
+      "sprites": 8721,
+      "pixels": 518400,
+      "clip": 309,
+      "maxRun": 8,
+      "bright": 16963
+    },
+    "new-D1": {
+      "ticks": 360,
+      "count": 3240,
+      "seed": 34705,
+      "sprites": 8721,
+      "pixels": 518400,
+      "clip": 309,
+      "maxRun": 8,
+      "bright": 16963
+    },
+    "off-old-D1": {
+      "ticks": 360,
+      "count": 0,
+      "seed": 34705,
+      "sprites": 5404,
+      "pixels": 518400,
+      "clip": 0,
+      "maxRun": 0,
+      "bright": 5812,
+      "residual": 708,
+      "maxDelta": 243
+    },
+    "off-new-D1": {
+      "ticks": 360,
+      "count": 0,
+      "seed": 34705,
+      "sprites": 5404,
+      "pixels": 518400,
+      "clip": 0,
+      "maxRun": 0,
+      "bright": 5812,
+      "residual": 708,
+      "maxDelta": 243
+    },
+    "hold12-old-D1": {
+      "ticks": 372,
+      "count": 3672,
+      "seed": 34705,
+      "sprites": 9175,
+      "pixels": 518400,
+      "clip": 646,
+      "maxRun": 13,
+      "bright": 17247
+    },
+    "hold12-new-D1": {
+      "ticks": 372,
+      "count": 3672,
+      "seed": 34705,
+      "sprites": 9175,
+      "pixels": 518400,
+      "clip": 646,
+      "maxRun": 13,
+      "bright": 17247
+    },
+    "hold36-old-D1": {
+      "ticks": 396,
+      "count": 4271,
+      "seed": 34705,
+      "sprites": 9793,
+      "pixels": 518400,
+      "clip": 926,
+      "maxRun": 15,
+      "bright": 20087
+    },
+    "hold36-new-D1": {
+      "ticks": 396,
+      "count": 4271,
+      "seed": 34705,
+      "sprites": 9793,
+      "pixels": 518400,
+      "clip": 926,
+      "maxRun": 15,
+      "bright": 20087
+    },
+    "hold120-old-D1": {
+      "ticks": 480,
+      "count": 5376,
+      "seed": 34705,
+      "sprites": 10918,
+      "pixels": 518400,
+      "clip": 828,
+      "maxRun": 18,
+      "bright": 21263
+    },
+    "hold120-new-D1": {
+      "ticks": 480,
+      "count": 5376,
+      "seed": 34705,
+      "sprites": 10918,
+      "pixels": 518400,
+      "clip": 828,
+      "maxRun": 18,
+      "bright": 21263
+    },
+    "old-D2": {
+      "ticks": 360,
+      "count": 1950,
+      "seed": 73123,
+      "sprites": 6003,
+      "pixels": 518400,
+      "clip": 3102,
+      "maxRun": 83,
+      "bright": 29227,
+      "reach": 380,
+      "holes": 0,
+      "gap": 0
+    },
+    "new-D2": {
+      "ticks": 360,
+      "count": 1950,
+      "seed": 73123,
+      "sprites": 3858,
+      "pixels": 518400,
+      "clip": 2037,
+      "maxRun": 64,
+      "bright": 14828,
+      "reach": 331,
+      "holes": 0,
+      "gap": 0
+    },
+    "off-old-D2": {
+      "ticks": 360,
+      "count": 0,
+      "seed": 73123,
+      "sprites": 4053,
+      "pixels": 518400,
+      "clip": 1240,
+      "maxRun": 48,
+      "bright": 12409,
+      "residual": 9024,
+      "maxDelta": 241
+    },
+    "off-new-D2": {
+      "ticks": 360,
+      "count": 0,
+      "seed": 73123,
+      "sprites": 420,
+      "pixels": 518400,
+      "clip": 0,
+      "maxRun": 0,
+      "bright": 880,
+      "residual": 0,
+      "maxDelta": 56
+    },
+    "hold12-old-D2": {
+      "ticks": 372,
+      "count": 2331,
+      "seed": 73123,
+      "sprites": 4255,
+      "pixels": 518400,
+      "clip": 2888,
+      "maxRun": 69,
+      "bright": 16894,
+      "reach": 377,
+      "holes": 0,
+      "gap": 0
+    },
+    "hold12-new-D2": {
+      "ticks": 372,
+      "count": 2331,
+      "seed": 73123,
+      "sprites": 4255,
+      "pixels": 518400,
+      "clip": 2407,
+      "maxRun": 65,
+      "bright": 16246,
+      "reach": 377,
+      "holes": 0,
+      "gap": 0
+    },
+    "hold36-old-D2": {
+      "ticks": 396,
+      "count": 2846,
+      "seed": 73123,
+      "sprites": 4789,
+      "pixels": 518400,
+      "clip": 4163,
+      "maxRun": 87,
+      "bright": 22004,
+      "reach": 419,
+      "holes": 0,
+      "gap": 0
+    },
+    "hold36-new-D2": {
+      "ticks": 396,
+      "count": 2846,
+      "seed": 73123,
+      "sprites": 4789,
+      "pixels": 518400,
+      "clip": 3234,
+      "maxRun": 72,
+      "bright": 21195,
+      "reach": 419,
+      "holes": 0,
+      "gap": 0
+    },
+    "hold120-old-D2": {
+      "ticks": 480,
+      "count": 3487,
+      "seed": 73123,
+      "sprites": 5463,
+      "pixels": 518400,
+      "clip": 2964,
+      "maxRun": 98,
+      "bright": 23779,
+      "reach": 449,
+      "holes": 0,
+      "gap": 0
+    },
+    "hold120-new-D2": {
+      "ticks": 480,
+      "count": 3487,
+      "seed": 73123,
+      "sprites": 5463,
+      "pixels": 518400,
+      "clip": 2589,
+      "maxRun": 93,
+      "bright": 23051,
+      "reach": 449,
+      "holes": 0,
+      "gap": 0
+    },
+    "old-D3": {
+      "ticks": 360,
+      "count": 1240,
+      "seed": 91827,
+      "sprites": 4509,
+      "pixels": 518400,
+      "clip": 2893,
+      "maxRun": 53,
+      "bright": 13176
+    },
+    "new-D3": {
+      "ticks": 360,
+      "count": 1240,
+      "seed": 91827,
+      "sprites": 4509,
+      "pixels": 518400,
+      "clip": 2893,
+      "maxRun": 53,
+      "bright": 13176
+    },
+    "off-old-D3": {
+      "ticks": 360,
+      "count": 0,
+      "seed": 91827,
+      "sprites": 3069,
+      "pixels": 518400,
+      "clip": 941,
+      "maxRun": 52,
+      "bright": 2195,
+      "residual": 1542,
+      "maxDelta": 244
+    },
+    "off-new-D3": {
+      "ticks": 360,
+      "count": 0,
+      "seed": 91827,
+      "sprites": 3069,
+      "pixels": 518400,
+      "clip": 941,
+      "maxRun": 52,
+      "bright": 2195,
+      "residual": 1542,
+      "maxDelta": 244
+    },
+    "hold12-old-D3": {
+      "ticks": 372,
+      "count": 1348,
+      "seed": 91827,
+      "sprites": 4635,
+      "pixels": 518400,
+      "clip": 2445,
+      "maxRun": 60,
+      "bright": 11994
+    },
+    "hold12-new-D3": {
+      "ticks": 372,
+      "count": 1348,
+      "seed": 91827,
+      "sprites": 4635,
+      "pixels": 518400,
+      "clip": 2445,
+      "maxRun": 60,
+      "bright": 11994
+    },
+    "hold36-old-D3": {
+      "ticks": 396,
+      "count": 1476,
+      "seed": 91827,
+      "sprites": 4780,
+      "pixels": 518400,
+      "clip": 2968,
+      "maxRun": 54,
+      "bright": 13928
+    },
+    "hold36-new-D3": {
+      "ticks": 396,
+      "count": 1476,
+      "seed": 91827,
+      "sprites": 4780,
+      "pixels": 518400,
+      "clip": 2968,
+      "maxRun": 54,
+      "bright": 13928
+    },
+    "hold120-old-D3": {
+      "ticks": 480,
+      "count": 1722,
+      "seed": 91827,
+      "sprites": 5057,
+      "pixels": 518400,
+      "clip": 5756,
+      "maxRun": 83,
+      "bright": 14893
+    },
+    "hold120-new-D3": {
+      "ticks": 480,
+      "count": 1722,
+      "seed": 91827,
+      "sprites": 5057,
+      "pixels": 518400,
+      "clip": 5756,
+      "maxRun": 83,
+      "bright": 14893
+    },
+    "old-weak": {
+      "ticks": 360,
+      "count": 356,
+      "seed": 73123,
+      "sprites": 4409,
+      "pixels": 518400,
+      "clip": 845,
+      "maxRun": 40,
+      "bright": 6282,
+      "reach": 222,
+      "holes": 0,
+      "gap": 0
+    },
+    "new-weak": {
+      "ticks": 360,
+      "count": 356,
+      "seed": 73123,
+      "sprites": 2219,
+      "pixels": 518400,
+      "clip": 270,
+      "maxRun": 26,
+      "bright": 1890,
+      "reach": 89,
+      "holes": 0,
+      "gap": 0
+    },
+    "off-old-weak": {
+      "ticks": 360,
+      "count": 0,
+      "seed": 73123,
+      "sprites": 4053,
+      "pixels": 518400,
+      "clip": 647,
+      "maxRun": 33,
+      "bright": 5922,
+      "residual": 4393,
+      "maxDelta": 241
+    },
+    "off-new-weak": {
+      "ticks": 360,
+      "count": 0,
+      "seed": 73123,
+      "sprites": 420,
+      "pixels": 518400,
+      "clip": 0,
+      "maxRun": 0,
+      "bright": 879,
+      "residual": 0,
+      "maxDelta": 38
+    },
+    "hold12-old-weak": {
+      "ticks": 372,
+      "count": 472,
+      "seed": 73123,
+      "sprites": 2339,
+      "pixels": 518400,
+      "clip": 366,
+      "maxRun": 29,
+      "bright": 2349,
+      "reach": 98,
+      "holes": 0,
+      "gap": 0
+    },
+    "hold12-new-weak": {
+      "ticks": 372,
+      "count": 472,
+      "seed": 73123,
+      "sprites": 2339,
+      "pixels": 518400,
+      "clip": 310,
+      "maxRun": 25,
+      "bright": 2241,
+      "reach": 93,
+      "holes": 0,
+      "gap": 0
+    },
+    "hold36-old-weak": {
+      "ticks": 396,
+      "count": 625,
+      "seed": 73123,
+      "sprites": 2490,
+      "pixels": 518400,
+      "clip": 367,
+      "maxRun": 26,
+      "bright": 2865,
+      "reach": 111,
+      "holes": 0,
+      "gap": 0
+    },
+    "hold36-new-weak": {
+      "ticks": 396,
+      "count": 625,
+      "seed": 73123,
+      "sprites": 2490,
+      "pixels": 518400,
+      "clip": 316,
+      "maxRun": 24,
+      "bright": 2750,
+      "reach": 111,
+      "holes": 0,
+      "gap": 0
+    },
+    "hold120-old-weak": {
+      "ticks": 480,
+      "count": 632,
+      "seed": 73123,
+      "sprites": 2490,
+      "pixels": 518400,
+      "clip": 335,
+      "maxRun": 26,
+      "bright": 2447,
+      "reach": 99,
+      "holes": 0,
+      "gap": 0
+    },
+    "hold120-new-weak": {
+      "ticks": 480,
+      "count": 632,
+      "seed": 73123,
+      "sprites": 2490,
+      "pixels": 518400,
+      "clip": 309,
+      "maxRun": 25,
+      "bright": 2363,
+      "reach": 99,
+      "holes": 0,
+      "gap": 0
+    },
+    "old-strong": {
+      "ticks": 360,
+      "count": 1523,
+      "seed": 73123,
+      "sprites": 5573,
+      "pixels": 518400,
+      "clip": 1679,
+      "maxRun": 55,
+      "bright": 20375,
+      "reach": 395,
+      "holes": 0,
+      "gap": 0
+    },
+    "new-strong": {
+      "ticks": 360,
+      "count": 1523,
+      "seed": 73123,
+      "sprites": 3408,
+      "pixels": 518400,
+      "clip": 1340,
+      "maxRun": 55,
+      "bright": 10309,
+      "reach": 352,
+      "holes": 0,
+      "gap": 0
+    },
+    "off-old-strong": {
+      "ticks": 360,
+      "count": 0,
+      "seed": 73123,
+      "sprites": 4053,
+      "pixels": 518400,
+      "clip": 1157,
+      "maxRun": 47,
+      "bright": 10479,
+      "residual": 7752,
+      "maxDelta": 241
+    },
+    "off-new-strong": {
+      "ticks": 360,
+      "count": 0,
+      "seed": 73123,
+      "sprites": 420,
+      "pixels": 518400,
+      "clip": 0,
+      "maxRun": 0,
+      "bright": 880,
+      "residual": 0,
+      "maxDelta": 52
+    },
+    "hold12-old-strong": {
+      "ticks": 372,
+      "count": 1834,
+      "seed": 73123,
+      "sprites": 3732,
+      "pixels": 518400,
+      "clip": 1963,
+      "maxRun": 64,
+      "bright": 11746,
+      "reach": 361,
+      "holes": 0,
+      "gap": 0
+    },
+    "hold12-new-strong": {
+      "ticks": 372,
+      "count": 1834,
+      "seed": 73123,
+      "sprites": 3732,
+      "pixels": 518400,
+      "clip": 1776,
+      "maxRun": 63,
+      "bright": 11187,
+      "reach": 361,
+      "holes": 0,
+      "gap": 0
+    },
+    "hold36-old-strong": {
+      "ticks": 396,
+      "count": 2267,
+      "seed": 73123,
+      "sprites": 4187,
+      "pixels": 518400,
+      "clip": 2136,
+      "maxRun": 68,
+      "bright": 16033,
+      "reach": 411,
+      "holes": 0,
+      "gap": 0
+    },
+    "hold36-new-strong": {
+      "ticks": 396,
+      "count": 2267,
+      "seed": 73123,
+      "sprites": 4187,
+      "pixels": 518400,
+      "clip": 1856,
+      "maxRun": 67,
+      "bright": 15406,
+      "reach": 411,
+      "holes": 0,
+      "gap": 0
+    },
+    "hold120-old-strong": {
+      "ticks": 480,
+      "count": 2688,
+      "seed": 73123,
+      "sprites": 4638,
+      "pixels": 518400,
+      "clip": 1958,
+      "maxRun": 78,
+      "bright": 15276,
+      "reach": 429,
+      "holes": 0,
+      "gap": 0
+    },
+    "hold120-new-strong": {
+      "ticks": 480,
+      "count": 2688,
+      "seed": 73123,
+      "sprites": 4638,
+      "pixels": 518400,
+      "clip": 1806,
+      "maxRun": 77,
+      "bright": 14721,
+      "reach": 429,
+      "holes": 0,
+      "gap": 0
+    }
+  },
+  "c2SHA256": "48ecf4463dd4d7ce65a1b7c7f49f111005f30a5fe2d39657b7d548282006ccd9",
+  "mobile": {
+    "320-D1": [
+      [
+        320,
+        0,
+        320
+      ],
+      [
+        320,
+        640,
+        320
+      ]
+    ],
+    "320-D2": [
+      [
+        320,
+        0,
+        320
+      ],
+      [
+        320,
+        640,
+        320
+      ]
+    ],
+    "320-D3": [
+      [
+        320,
+        0,
+        320
+      ],
+      [
+        320,
+        640,
+        320
+      ]
+    ],
+    "390-D1": [
+      [
+        390,
+        0,
+        390
+      ],
+      [
+        390,
+        844,
+        390
+      ]
+    ],
+    "390-D2": [
+      [
+        390,
+        0,
+        390
+      ],
+      [
+        390,
+        844,
+        390
+      ]
+    ],
+    "390-D3": [
+      [
+        390,
+        0,
+        390
+      ],
+      [
+        390,
+        844,
+        390
+      ]
+    ]
+  }
+}
