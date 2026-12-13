@@ -43,7 +43,17 @@ def build():
                  'const n=c2Frame(w,i,alpha);')
     app += '\n' + (HERE/'c2.js').read_text()
     gl = (SRC/'gpu.js').read_text()
+    # Replace the boost backdrop only. Keep the shared sprite pipeline.
+    gl = insert(gl, 'uniform int mood;', 'uniform int mood; uniform float aspect;\n' +
+                (HERE/'space.glsl').read_text())
+    gl = insert(gl, 'outColor=vec4(col+(noise-.5)*.009,1.);',
+                'if(mood==1)col=space(q*vec2(aspect,1.));\n      outColor=vec4(col+(noise-.5)*.009,1.);')
+    gl = insert(gl, "const mood=g.getUniformLocation", "const aspect=g.getUniformLocation(bg,'aspect');\n  const mood=g.getUniformLocation")
+    gl = insert(gl, 'g.uniform1i(mood,w.idx);', 'g.uniform1i(mood,w.idx);g.uniform1f(aspect,width/height);')
     html = (SRC/'studio.html').read_text()
+    svg = base64.b64encode((HERE/'craft.svg').read_bytes()).decode()
+    css = (HERE/'c2.css').read_text().replace('__CRAFT__', svg)
+    html = insert(html, '</style>', css+'\n</style>')
     for token, content in [('__WASM__', binary), ('__PRESETS__', script_json(presets)),
                            ('__START__', '1'), ('/*__GL__*/', gl),
                            ('/*__APP__*/', 'const modes='+script_json(modes)+';\n'+app)]:

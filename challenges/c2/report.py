@@ -25,13 +25,26 @@ def pair(*items):
     parts.append('<article>')
     for key, title in items:
         r = data['frames'][key]
+        detail = ''
+        if 'reach' in r:
+            detail = f'　芯 {r["reach"]} px　穴 {r["holes"]} / 80'
+        if 'residual' in r:
+            detail = f'　背景との差 ≥ 224 は {r["residual"]:,} px'
         src = (work / (key+'.url')).read_text()
         parts.append(f'<figure><b>{title}</b><img src="{src}" alt="{title}">'
                      f'<figcaption>{r["count"]:,} 粒　白飛び {r["clip"]:,} / {r["pixels"]:,} px　'
-                     f'最大 {r["maxRun"]} px</figcaption></figure>')
+                     f'最大 {r["maxRun"]} px{detail}</figcaption></figure>')
     parts.append('</article>')
 
 
 pair(('D2', 'Before　D2 / Solar Drive'), ('strong', 'After　強 / Boost'), ('weak', 'After　弱 / Cruise'))
+parts.append("""<h2 id="p2">02　芯と初速・寿命の対応</h2>
+<p>C2 の同一 HTML 上で旧描画（A1）と新描画を比較。いずれも seed 73123、無入力 360 tick。
+機体と HUD を除く WebGL の出力。旧描画では弱でも外縁が遠くまで残る。
+新描画は初速・寿命の各中点と抗力から火線の長さを決める。
+噴射口から左下へ続く明部と、発生を止めたときに残る光を見比べる。</p>""")
+for mode, label in [('weak', '弱'), ('strong', '強')]:
+    pair(('old-'+mode, 'Before　'+label), ('new-'+mode, 'After　'+label))
+pair(('off-old-strong', 'Before　強・発生 0'), ('off-new-strong', 'After　強・発生 0'))
 parts.append('</html>')
 (work / 'compare.html').write_text('\n'.join(parts)+'\n')

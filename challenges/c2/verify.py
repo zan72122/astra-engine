@@ -9,6 +9,7 @@ from playwright.sync_api import sync_playwright
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 WORK = HERE / 'work'
+C2 = WORK / 'C2.html'
 STUDIO = ROOT / 'studio.html'
 MODES = ('weak', 'strong')
 SLOTS = {'D1': 0, 'D2': 1, 'D3': 2, 'weak': 1, 'strong': 1}
@@ -37,41 +38,24 @@ def open_page(browser, path, errors):
     return page
 
 
-# Read back WebGL before the compositor clears it. Encode only after counting pixels.
-CAPTURE = """({slot, p}) => {
-  NagiFX.pause(true);
-  NagiFX.select(slot, true);
-  NagiFX.apply(p);
-  const core = NagiFX.core;
-  draw(1);
-  const g = $('gpu').getContext('webgl2');
-  const {width, height} = g.canvas;
-  const b = new Uint8Array(width*height*4);
-  g.readPixels(0,0,width,height,g.RGBA,g.UNSIGNED_BYTE,b);
-  if (g.getError() !== g.NO_ERROR) throw Error('WebGL readback');
-  let clip=0, maxRun=0, bright=0;
-  for (let y=0; y<height; ++y) {
-    let run=0;
-    for (let x=0; x<width; ++x) {
-      const i=(y*width+x)*4;
-      if (Math.min(b[i],b[i+1],b[i+2])===255) {
-        ++clip;
-        maxRun=Math.max(maxRun,++run);
-      } else run=0;
-      if (Math.max(b[i],b[i+1],b[i+2])>=224) ++bright;
-    }
-  }
-  return {ticks:core.ticks(), count:__particleCount, seed:p.seed,
-          pixels:width*height, clip, maxRun, bright, image:g.canvas.toDataURL('image/webp',.94)};
-}"""
+CAPTURE = (HERE / 'metrics.js').read_text()
 
 
-def frame(page, key):
-    data = page.evaluate(CAPTURE, dict(slot=SLOTS[key], p=preset(key)))
-    assert data['ticks'] == 360 and data['pixels'] == 960*540
-    assert data['count'] > 0 and data['clip'] < data['pixels']*.01
-    assert page.evaluate('NagiFX.preset') == preset(key)
+def frame(page, key, legacy=False, hold=0, off=False):
+    config = preset(key)
+    if off:
+        config['rateOverTime'] = 0
+    data = page.evaluate(CAPTURE, dict(slot=SLOTS[key], p=config, legacy=legacy, hold=hold, off=off))
+    assert data['ticks'] == 360+hold and data['pixels'] == 960*540
+    assert (data['count'] == 0) == off
+    assert page.evaluate('NagiFX.preset') == config
     return data
+
+
+def record(results, key, data):
+    (WORK / (key+'.url')).write_text(data.pop('image'))
+    results['frames'][key] = data
+    print(key, data, flush=True)
 
 
 def round_trip(page, key):
@@ -96,11 +80,7 @@ def check(browser, errors):
     results = {'chromium': browser.version, 'studioSHA256': digest(STUDIO), 'frames': {}}
     page = open_page(browser, STUDIO, errors)
     for key in SLOTS:
-        data = frame(page, key)
-        image = data.pop('image')
-        (WORK / (key+'.url')).write_text(image)
-        results['frames'][key] = data
-        print(key, data, flush=True)
+        record(results, key, frame(page, key))
     base, low, high = (results['frames'][k] for k in ('D2', *MODES))
     assert low['count'] < high['count'] and low['bright'] < high['bright']
     assert max(low['clip'], high['clip']) < base['clip']
@@ -110,7 +90,26 @@ def check(browser, errors):
         round_trip(page, key)
         assert frame(page, key)['image'] == (WORK / (key+'.url')).read_text()
     page.close()
+    check_c2(browser, errors, results)
     return results
+
+
+def check_c2(browser, errors, results):
+    results['c2SHA256'] = digest(C2)
+    page = open_page(browser, C2, errors)
+    for key in SLOTS:
+        for off in (False, True):
+            before = frame(page, key, legacy=True, off=off)
+            after = frame(page, key, off=off)
+            if key in ('D1', 'D3'):
+                assert before == after
+            elif off:
+                assert after['residual'] == 0 < before['residual']
+            assert before['count'] == after['count']
+            prefix = 'off-' if off else ''
+            record(results, prefix+'old-'+key, before)
+            record(results, prefix+'new-'+key, after)
+    page.close()
 
 
 if __name__ == '__main__':

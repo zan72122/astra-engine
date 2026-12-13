@@ -14,7 +14,7 @@ void plume(Scene &w, float now) {
     const auto &e = w.e;
     V axis = w.jet(now), side = axis.perp();
     float length = min(815.f, reach(e)) * (1 + .18f*w.press);
-    float gain = sat(e.rateOverTime*w.gain / 800.f);
+    float gain = sat(e.rateOverTime*w.gain / 700.f);
     if (length < 1 || gain <= 0) return;
     float power = sat(length/725);
     float width = 18 + 12*power + 4*w.press;
@@ -25,11 +25,11 @@ void plume(Scene &w, float now) {
         w.draw(w.handle+axis*x, axis*rx, ry, HAZE, c, a*gain);
     };
     glow(.29f*length, .64f*length, 3.8f*width, fire, .48f);
-    glow(0, 115, 145, rgb(0x298aff), .69f);
-    glow(.045f*length, .17f*length, width*1.6f, rgb(0x48baff), 1.35f);
+    glow(0, 115, 145, rgb(0x174aff), .44f);
+    glow(.045f*length, .17f*length, width*1.6f, rgb(0x087aff), .89f);
     for (int j=0; j<3; ++j) {
         float u = .065f + .108f*j;
-        glow(u*length, .054f*length, width*(.58f-.06f*j), base, 1.05f-.18f*j);
+        glow(u*length, .054f*length, width*(.58f-.06f*j), base, .70f-.1f*j);
     }
     // Connected sections share normals through Scene::line. Broad layers carry
     // colour, narrow strands shear away as the stream cools.
@@ -51,7 +51,7 @@ void plume(Scene &w, float now) {
                 float fade = (1-s)*(.74f+.24f*sq(sinf(roll)));
                 float r = (fine ? 1.6f : width*(.44f+.35f*sq(cosf(phase))))*(1-.85f*s);
                 Color col = e.colorOverLifetime.at(.18f+.77f*s);
-                w.line(prev,p,r,col,gain*fade*(fine ? 1.2f : .30f));
+                w.line(prev,p,r,col,gain*fade*(fine ? 1.2f : .26f));
             }
             prev = p;
         }
@@ -68,9 +68,9 @@ void sparks(Scene &w, float now, float alpha) {
         V x = mix(p.prev,p.pos,alpha);
         if (p.sprite==STREAK) {
             float span = p.vel.mag()*(.003f+.014f*p.noise)+r;
-            w.draw(x,p.vel.unit()*span,r*.42f,STREAK,c,.83f);
+            w.draw(x,p.vel.unit()*span,r*.42f,STREAK,c,.85f*sat(.10f+u*4));
         } else if (p.sprite==HAZE) {
-            w.point(x,r,HAZE,c,.072f);
+            w.point(x,r,HAZE,c,.066f*sat(.32f+u*4));
         } else {
             float pulse = .72f+.28f*sinf(now*10+32*p.noise);
             w.point(x,r,DOT,c,1.42f*pulse);
