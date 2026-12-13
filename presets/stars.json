@@ -1,0 +1,11 @@
+{
+  "name": "Wish Parade", "style": "stars", "seed": 91827,
+  "rateOverTime": 485, "startLifetime": [1.72, 3.65], "startSpeed": [22, 116],
+  "startSize": [2.6, 7.3], "spread": 180, "drag": 0.64,
+  "gravity": [0, 45], "wind": [2, -9], "fluidCoupling": 0,
+  "sizeOverLifetime": [[0,0.31],[0.15,1.1],[0.64,0.85],[1,0.11]],
+  "colorOverLifetime": [[0,"#fff9af",0.9],[0.28,"#ffe6ff",1],[0.72,"#d5daff",0.94],[1,"#ff91ec",0]],
+  "fields": [{"center":[640,352],"radius":476,"attraction":40,"vortex":-62}],
+  "colliders": [{"type":"floor","center":[0,602],"halfSize":[0,0],"bounce":0.7,"friction":0.09}],
+  "controls": [1,1,1,1]
+}
