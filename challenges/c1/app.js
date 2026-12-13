@@ -16,13 +16,19 @@ async function start() {
     return {ticks:core.ticks(),count:core.count(),born:core.born(),landed:core.landed(),
             input,air,water,soil,area,mark,bad,edge};
   }
-  function draw(trace=true,gain=.58) {
+  let line=[];
+  function draw(trace=true,gain=.58,ribbon=true) {
     renderFloor(pose,trace,gain);
+    const g=$("spray").getContext("2d",{willReadFrequently:true});
+    g.setTransform(g.canvas.width/1280,0,0,g.canvas.height/720,0,0);
+    g.clearRect(0,0,1280,720);
+    pail(g,pose,core.ticks()/120);
+    line=spray(g,core,pose,ribbon);
     window.__particleCount=core.count();
   }
-  function frame(k,{flow=true,trace=true,gain=.58}={}) {
+  function frame(k,{flow=true,trace=true,gain=.58,ribbon=true}={}) {
     core.reset(seed,flow?1:0);core.advance(k);
-    draw(trace,gain);return stats();
+    draw(trace,gain,ribbon);return stats();
   }
   function resize(){
     const rect=$('floor').getBoundingClientRect();
@@ -32,7 +38,7 @@ async function start() {
     }
   }
   resize();frame(480);
-  window.NagiFX={core,frame,stats};
+  window.NagiFX={core,frame,stats,get line(){return line}};
   window.__engineReady=true;
 }
 start().catch(err=>{$('error').textContent=String(err);console.error(err)});

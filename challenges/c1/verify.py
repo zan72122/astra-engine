@@ -43,6 +43,28 @@ SNAP = """([k,options])=>{
 }"""
 
 
+GAPS = """([k,ribbon])=>{
+    NagiFX.frame(k,{ribbon});
+    const canvas=document.getElementById('spray');
+    const g=canvas.getContext('2d');
+    const w=canvas.width,h=canvas.height,buf=g.getImageData(0,0,w,h).data;
+    const l=NagiFX.line;
+    let n=0,bad=0,max=0,run=0;
+    for(let j=1;j<l.length;j++){
+      const a=l[j-1],b=l[j];
+      const count=Math.ceil(Math.hypot(a.x-b.x,a.y-b.y)*w/1280);
+      for(let i=0;i<count;i++){
+        const x=Math.floor((a.x+(b.x-a.x)*i/count)*w/1280);
+        const y=Math.floor((a.y+(b.y-a.y)*i/count)*h/720);
+        n++;
+        if(buf[(y*w+x)*4+3]<128){bad++;max=Math.max(max,++run)}
+        else run=0;
+      }
+    }
+    return {k,ribbon,n,bad,max};
+}"""
+
+
 def inspect(page):
     def snap(t, **options):
         v = page.evaluate(SNAP, [round(t*120), options])
@@ -67,7 +89,13 @@ def inspect(page):
     assert plain['changed'] == 0 and mark['changed'] > .1*mark['n']
     assert mark['stats']['water'] == 0 and mark['stats']['mark'] > 0
     assert stable['worst'] == 0
-    return [(base, spread), (plain, mark), (bright, three)]
+    single = snap(1.6, ribbon=False)
+    stream = snap(1.6)
+    for k in (150, 168, 192, 216, 240, 264, 288):
+        a, b = [page.evaluate(GAPS, [k, ribbon]) for ribbon in (False, True)]
+        print(a, b, flush=True)
+        assert a['n'] == b['n'] > 0 and a['bad'] > b['bad'] == 0
+    return [(base, spread), (plain, mark), (bright, three), (single, stream)]
 
 
 def main():

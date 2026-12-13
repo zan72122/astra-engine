@@ -36,8 +36,11 @@ Pose bucket(float t){
 struct Parcel {
     V ground,vel;
     float z,vz,r,mass;
-    bool secondary;
+    float launch;
+    bool secondary() const {return mass<MASS;}
 };
+static_assert(sizeof(Parcel)==9*sizeof(float));
+static_assert(sizeof(Pose)==12*sizeof(float));
 
 struct Cell {
     float h,soil,bed,absorb;
@@ -86,7 +89,7 @@ struct Spill {
             float jet=250+pose.rate*605+rng.range(-60,60);
             V velocity={jet,jet*.089f+rng.range(-52,52)};
             drops[live++]={p+V{0,z*UP},velocity,z,rng.range(-110,28),
-                           rng.range(3,8),MASS,false};
+                           rng.range(3,8),MASS,float(step)};
             ++born;
         }
     }
@@ -104,15 +107,15 @@ struct Spill {
             d.ground=d.ground+d.vel*DT;
             d.vz-=1980*DT; d.z+=d.vz*DT;
             if(d.z>0){++i;continue;}
-            if(!d.secondary){
+            if(!d.secondary()){
                 // Wave packets start at actual primary impacts.
                 if(landed%320==0)ripples[landed/320%6]={d.ground,step*DT};
                 ++landed;
             }
-            if(!d.secondary&&rng.next()<.2f){
+            if(!d.secondary()&&rng.next()<.2f){
                 land(d.ground,d.mass*.875f);
                 d.mass*=.125f;
-                d.secondary=true;
+                d.launch=float(step);
                 V kick=dir(rng.next()*TAU)*rng.range(80,425);
                 d.vel={kick.x+92,kick.y*.5625f};
                 d.vz=rng.range(140,510); d.z=0; d.r=rng.range(1.4f,4.5f);
