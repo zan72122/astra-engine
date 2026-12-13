@@ -1,11 +1,16 @@
 const $ = id => document.getElementById(id);
 const canvas = $('gpu');
 let renderer, core, paused = false, pace = 1, held = null, emitting = true;
-let acc = 0, last = 0, frames = 0, span = 0;
+let acc = 0, last = 0, frames = 0, span = 0, additive = false;
 window.__fps = window.__particleCount = 0;
 window.__engineReady = false;
 
-function sceneScale(w, h) { return Math.min(w / 1250, h / 720); }
+function camera() {
+  const w = canvas.width, h = canvas.height;
+  const x = Math.min(w / 1280, h / 580);
+  const y = Math.min(h / 720, w / 555);
+  return {x, y, unit:Math.sqrt(x * y)};
+}
 function emission(on) {
   emitting = !!on;
   core.emission(emitting);
@@ -14,6 +19,7 @@ function emission(on) {
 }
 function resetScene(ticks = 0, flags = 0) {
   const p = preset;
+  additive = !!(flags & 4);
   core.c3Reset(p.seed, p.bubblesPerSecond, flags);
   emission(true);
   core.emitter(p.rateOverTime, 0, 0, 0, 0, 0, 0, 0, p.drag, ...p.gravity, 0, 0, 0);
@@ -26,11 +32,16 @@ function resetScene(ticks = 0, flags = 0) {
 function draw(alpha = 1, test = null) {
   const n = test === null ? core.c3Render(alpha) : core.probe(test);
   renderer.begin();
-  renderer.paint({idx:3, core}, canvas.getBoundingClientRect(), n, test !== null);
+  const cam = camera();
+  core.pointerScale(cam.x / cam.unit, cam.y / cam.unit);
+  renderer.paint({idx:3, core, additive, camera:test === null ? cam : null},
+                 canvas.getBoundingClientRect(), n, test !== null);
   window.__particleCount = core.c3Count();
   window.__engineReady = true;
-  $('particles').textContent = '空中 ' + __particleCount.toLocaleString('en-US');
-  $('settled').textContent = '堆積 ' + core.deposits().toLocaleString('en-US');
+  if (paused || !frames) {
+    $('particles').textContent = '空中 ' + __particleCount.toLocaleString('en-US');
+    $('settled').textContent = '堆積 ' + core.deposits().toLocaleString('en-US');
+  }
   return n;
 }
 function loop(now) {
@@ -82,9 +93,9 @@ function bind() {
     if (event.code === 'KeyR') resetScene();
   });
   function coords(e) {
-    const scale = sceneScale(canvas.width, canvas.height);
-    return [640 + (e.clientX / innerWidth - .5) * canvas.width / scale,
-            360 + (e.clientY / innerHeight - .5) * canvas.height / scale];
+    const cam = camera();
+    return [640 + (e.clientX / innerWidth - .5) * canvas.width / cam.x,
+            360 + (e.clientY / innerHeight - .5) * canvas.height / cam.y];
   }
   canvas.onpointerdown = e => {
     if (!e.isPrimary || e.button !== 0) return;

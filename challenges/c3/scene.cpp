@@ -3,7 +3,7 @@
 #include "../../src/core.cpp"
 
 namespace {
-constexpr int FILM = 8, RIPPLE = 9, STAR = 10;
+constexpr int FILM = 8, RIPPLE = 9, STAR = 10, POLARIS = 11;
 constexpr int CHILDREN = 28, MAX_BUBBLES = 80, MAX_RINGS = 96;
 constexpr int NO_BURST = 1, NO_TRACE = 2; // controlled comparisons in verify.py
 struct Bubble {
@@ -20,6 +20,7 @@ Emitter foam;
 Random bubbleRng, burstRng;
 int nb, nr, mode, born, popped, bursts, children, overflow;
 int orbiting, falling, released, landed;
+V hitScale{1, 1};
 
 // A bounded height field remembers every landing. The last grains are drawn
 // individually so old dunes remain visible without occupying live particle slots.
@@ -116,7 +117,8 @@ bool touch(V at) {
     float closest = 2;
     for (int i = 0; i < nb; ++i) {
         auto &b = bubbles[i];
-        float d = (at - b.pos).mag() / (radius(b) + 9);
+        V delta = at - b.pos;
+        float d = V{delta.x * hitScale.x, delta.y * hitScale.y}.mag() / (radius(b) + 9);
         if (d < 1 && d < closest) { closest = d; hit = i; }
     }
     if (hit < 0) return false;
@@ -220,8 +222,11 @@ void Bed::draw(float now) const {
             float a = sat(height[i] / 12) * sat(min(x, 1280 - x) / 45);
             V pos = {x, y + (j == 0 ? height[i] * .36f + 4 : j * 4.f)};
             Color c = tint(.45f + .30f * sinf(x * .009f + j * .46f) + j * .12f);
-            if (i) w.line(last, pos, j == 0 ? 28 + .65f * height[i] : 1.42f,
-                          c, a * (j == 0 ? .34f : .54f));
+            // The wide glow would fold over at sharp turns of the height field.
+            // Sample it with overlapping soft splats and join only the fine edges.
+            if (!j) {
+                if (i % 3 == 0) w.draw(pos, {36, 0}, 32 + .65f * height[i], HAZE, c, a * .24f);
+            } else if (i) w.line(last, pos, 1.42f, c, a * .54f);
             last = pos;
         }
     }
@@ -269,10 +274,8 @@ void trails(float now) {
             last = x;
         }
     }
-    V center = spiral(0, 0, now);
-    w.point(center, 102, HAZE, rgb(0xff8855), .58f);
-    w.point(center, 58, GLINT, rgb(0xffcd79), 1.4f, .18f);
-    w.point(center, 29, STAR, rgb(0xffdb76), 1.28f, .18f);
+    V center = {640 + 19 * sinf(.57f * now), 316 + 12 * cosf(.4f * now)};
+    w.point(center, 119, HAZE, rgb(0xff8855), .42f);
 }
 void drawDust(float alpha, float now) {
     auto &w = world;
@@ -342,6 +345,8 @@ API int c3Render(float alpha) {
         world.light = 1;
     }
     drawDust(alpha, now);
+    V center = {640 + 19 * sinf(.57f * now), 316 + 12 * cosf(.4f * now)};
+    world.point(center, 53 + 4 * sinf(now * 3), POLARIS, rgb(0xffcd79), world.flow, .16f * sinf(.6f * now));
     drawFoam(alpha, now);
     return world.ns;
 }
@@ -359,6 +364,7 @@ API int deposits() { return bed.total; }
 API int marks() { return bed.visible(); }
 API float level(int i) { return i >= 0 && i < Bed::N ? bed.height[i] : 0; }
 API void emission(int enabled) { world.gain = enabled ? 1 : 0; }
+API void pointerScale(float x, float y) { hitScale = {x, y}; }
 API int dropped() { return overflow; }
 API float bubbleX(int i) { return (i >= 0 && i < nb) ? bubbles[i].pos.x : -1; }
 API float bubbleY(int i) { return (i >= 0 && i < nb) ? bubbles[i].pos.y : -1; }

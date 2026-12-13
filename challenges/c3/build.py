@@ -36,10 +36,26 @@ def build():
     # Keep A1's vertex layout, draw calls and indexed batch. Add C3-only materials.
     gpu = read(SRC / "gpu.js")
     gpu = patch(gpu, "if(id==0)", read(HERE / "materials.glsl") + "\n      else if(id==0)")
-    gpu = patch(gpu, "vec4(col*c.a*a,1.)", "vec4(col*c.a*a,0.)")
+    gpu = patch(gpu, "flat in vec4 c;out vec4 outColor;",
+                "flat in vec4 c;out vec4 outColor;\n" + read(HERE / "light.glsl"))
+    gpu = patch(gpu, "vec4(col*c.a*a,1.)", "lightLayer(col*c.a*a, 0.)")
     gpu = patch(gpu, "g.blendFunc(g.ONE,g.ONE)", "g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA)")
+    gpu = patch(gpu, "const vao=", "const coverage=g.getUniformLocation(fx,'coverage');\n  const vao=")
+    gpu = patch(gpu, "g.useProgram(fx);", "g.useProgram(fx);g.uniform1f(coverage,w.additive?0:1);")
     gpu = patch(gpu, "if(mood==2)", read(HERE / "sky.glsl") + "\n      if(mood==2)")
-    gpu = patch(gpu, "Math.min(w/1200,h/685)", "sceneScale(w,h)")
+    # Fit the orbital plane to narrow windows. Keep circular sprites circular.
+    gpu = patch(gpu, "uniform vec2 ratio;", "uniform vec2 ratio, stretch;")
+    gpu = patch(gpu, "vec2 ax=axes.zw;", """if(any(notEqual(stretch,vec2(1.)))){
+        vec2 pivot=vec2(640.,360.);
+        axes.xy=pivot+(axes.xy-pivot)*stretch;
+        if(any(notEqual(tail,vec2(0.)))) axes.zw=pivot+(axes.zw-pivot)*stretch;
+      }
+      vec2 ax=axes.zw;""")
+    gpu = patch(gpu, "const mood=", "const stretch=g.getUniformLocation(fx,'stretch');\n  const mood=")
+    gpu = patch(gpu, "g.uniform2f(ratio,", """const cam=w.camera;
+    if(cam)s=cam.unit;
+    g.uniform2f(stretch,cam?cam.x/s:1,cam?cam.y/s:1);
+    g.uniform2f(ratio,""")
     preset = json.loads(read(HERE / "preset.json"))
     html = read(HERE / "stage.html")
     for key, value in [("/*GPU*/", gpu), ("/*C3*/", read(HERE / "stage.js")),
