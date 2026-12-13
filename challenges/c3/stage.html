@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>星のなごり ｜ NagiFX C3</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;color:#fff7e6;background:#050720;font-family:system-ui,sans-serif}
+body{margin:0;overflow:hidden;user-select:none}
+#gpu{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+header,aside,footer{position:fixed;pointer-events:none;text-shadow:0 2px 12px #040626}
+header,aside{top:max(25px,env(safe-area-inset-top));display:flex;gap:15px;align-items:center}
+header{left:3vw}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+header svg{color:#ffdb9b;width:48px;height:48px;stroke-width:1.25}
+small{font:600 10px/1.4 system-ui,sans-serif;letter-spacing:.29em;color:#f3d39a}
+h1{font:500 clamp(21px,2.2vw,30px)/1.45 "Yu Mincho","Noto Serif CJK JP",serif;letter-spacing:.16em;margin:2px 0 0}
+aside{right:3vw;font:500 12px/1.7 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.07em;color:#d5dafa}
+footer{bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+nav{display:inline-flex;align-items:center;padding:5px;gap:5px;background:#0e1131cd;border:1px solid #d3daff40;border-radius:40px;pointer-events:auto;box-shadow:0 5px 25px #03042166}
+button{color:#edefff;display:grid;place-items:center;min-width:40px;height:40px;background:none;font:600 14px system-ui;cursor:pointer;border:none;border-radius:30px}
+button:hover,button:focus-visible{background:#ffffff1e}
+#play{background:#ffdfa8;color:#1c1841}
+#play svg{fill:currentColor;stroke-width:1}
+#step:disabled{display:none}
+#speed{width:53px}#full{margin-right:3px}
+#hint{font-size:12px;letter-spacing:.09em;margin:0 0 12px;color:#e9e8ff}
+#error{position:absolute;inset:35% 8%;text-align:center;white-space:pre-wrap}
+@media(max-width:640px){
+  header{gap:8px;left:16px}header svg{width:32px}small{font-size:9px}aside{font-size:11px;right:16px;gap:6px;display:grid;text-align:right}
+}
+</style>
+</head>
+<body>
+<canvas id="gpu" aria-label="渦を描く泡に触れると、星屑に変わって降り注ぎます"></canvas>
+<header>
+  <svg viewBox="0 0 52 52" aria-hidden="true">
+    <circle cx="24" cy="27" r="17"/>
+    <path d="M36 14C34 8 47 4 49 9S40 26 27 33 -1 44 2 36Q3 33 7 30"/>
+    <path fill="currentColor" d="M25 14Q26 24 35 25Q26 26 25 36Q24 26 15 25Q24 24 25 14M41 31L42.5 35L46 36.5L42 38L41 42L40 38L36 36.5L40 35Z"/>
+  </svg>
+  <div><small>NAGIFX　/　C3</small><h1>星のなごり</h1></div>
+</header>
+<aside><span id="particles"></span><span id="fps"></span></aside>
+<footer>
+  <p id="hint">泡にふれて、星を降らせる</p>
+  <nav aria-label="再生操作">
+    <button id="play" aria-label="一時停止" title="一時停止 (Space)"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+    <button id="step" disabled aria-label="1ステップ進める" title="1ステップ進める"><svg viewBox="0 0 24 24"><path d="M5 4v16l11-8zM19 4v16"/></svg></button>
+    <button id="restart" aria-label="最初から" title="最初から (R)"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+    <button id="speed" title="再生速度">1×</button>
+    <button id="full" aria-label="全画面" title="全画面"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+  </nav>
+</footer>
+<div id="error" role="alert" hidden></div>
+<script>
+'use strict';
+const preset=__PRESET__;
+const binary='__WASM__';
+/*GPU*/
+/*C3*/
+</script>
+</body>
+</html>
