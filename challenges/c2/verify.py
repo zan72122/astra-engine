@@ -41,11 +41,11 @@ def open_page(browser, path, errors):
 CAPTURE = (HERE / 'metrics.js').read_text()
 
 
-def frame(page, key, legacy=False, hold=0, off=False):
+def frame(page, key, legacy=False, hold=0, off=False, raw=False):
     config = preset(key)
     if off:
         config['rateOverTime'] = 0
-    data = page.evaluate(CAPTURE, dict(slot=SLOTS[key], p=config, legacy=legacy, hold=hold, off=off))
+    data = page.evaluate(CAPTURE, dict(slot=SLOTS[key], p=config, legacy=legacy, hold=hold, off=off, raw=raw))
     assert data['ticks'] == 360+hold and data['pixels'] == 960*540
     assert (data['count'] == 0) == off
     assert page.evaluate('NagiFX.preset') == config
@@ -105,10 +105,25 @@ def check_c2(browser, errors, results):
                 assert before == after
             elif off:
                 assert after['residual'] == 0 < before['residual']
+            else:
+                assert after['holes'] == 0 and after['clip'] < before['clip']
             assert before['count'] == after['count']
             prefix = 'off-' if off else ''
             record(results, prefix+'old-'+key, before)
             record(results, prefix+'new-'+key, after)
+        for hold in (12, 36, 120):
+            before = frame(page, key, hold=hold, raw=True)
+            after = frame(page, key, hold=hold)
+            prefix = f'hold{hold}-'
+            record(results, prefix+'old-'+key, before)
+            record(results, prefix+'new-'+key, after)
+            assert before['count'] == after['count']
+            if key in ('D1', 'D3'):
+                assert before == after
+            else:
+                assert after['clip'] < before['clip'] and after['holes'] == 0
+    frames = results['frames']
+    assert frames['new-weak']['reach'] < frames['new-strong']['reach']
     page.close()
 
 

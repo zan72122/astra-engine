@@ -1,5 +1,5 @@
 // A fixed-time sample in the actual Studio. Do not encode until after readback.
-({slot, p, legacy, hold, off}) => {
+({slot, p, legacy, hold, off, raw}) => {
   NagiFX.pause(true);
   NagiFX.select(slot,true);
   NagiFX.apply(p);
@@ -21,7 +21,7 @@
   }
   const original = legacy || w.idx!==1 || !core.c2Render;
   const background = off ? read(0) : null;
-  const n = original ? core.render(1) : core.c2Render(1);
+  const n = original ? core.render(1) : core.c2Render(1,raw);
   const b = read(n);
   let clip=0, maxRun=0, bright=0, maxDelta=0, residual=0;
   for (let y=0; y<height; ++y) {

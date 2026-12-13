@@ -31,16 +31,19 @@ function placeCraft(view, core, alpha) {
 }
 
 let selected;
+$('knobs').addEventListener('input',()=>{ selected=null; });
 function c2Frame(w, i, alpha) {
   const boost = w.idx===1 ? w.core : null;
   if (i===active) {
     if (selected!==w.p) {
       selected=w.p;
       modes.forEach((p,j)=>throttle.children[j].setAttribute('aria-pressed',json(w.p)===json(p)));
-      if (boost) $('badge').textContent='C2   /   ROCKET BOOST';
+    }
+    if (boost && !$('badge').textContent.startsWith('C2')) {
+      $('badge').textContent='C2   /   ROCKET BOOST';
     }
     placeCraft($('stage'),boost,alpha);
   }
   if (!solo) placeCraft(tiles[i].firstElementChild,boost,alpha);
-  return boost ? boost.c2Render(alpha) : w.core.render(alpha);
+  return boost ? boost.c2Render(alpha,0) : w.core.render(alpha);
 }

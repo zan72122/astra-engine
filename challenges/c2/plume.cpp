@@ -59,12 +59,17 @@ void plume(Scene &w, float now) {
     w.draw(w.handle,side*124,1.9f,STREAK,rgb(0x87dfff),gain*.94f);
 }
 
-void sparks(Scene &w, float now, float alpha) {
+void sparks(Scene &w, float now, float alpha, bool compensate) {
+    // Scene::tick multiplies emission by this factor on press. Compensate
+    // only near birth so the additional sparks stay visible in the tail.
+    float factor = 1 + w.press*.64f + w.impulse*2;
+    float exposure = compensate ? 1/factor : 1;
     for (int i=0; i<w.count; ++i) {
         const Particle &p = w.particles[i];
         float u = p.age/p.life;
         float r = p.size*w.e.sizeOverLifetime.at(u);
         Color c = w.e.colorOverLifetime.at(u);
+        c.a *= mix(exposure,1.f,sat(3*u));
         V x = mix(p.prev,p.pos,alpha);
         if (p.sprite==STREAK) {
             float span = p.vel.mag()*(.003f+.014f*p.noise)+r;
@@ -80,14 +85,15 @@ void sparks(Scene &w, float now, float alpha) {
 }
 } // namespace
 
-API int c2Render(float alpha) {
+// raw=1 replays the uncompensated second pass for the comparison.
+API int c2Render(float alpha, int raw) {
     auto &w = world;
     if (w.style!=1) return render(alpha);
     float now = w.t - (1-alpha)*DT;
     w.ns = 0;
     w.sky(now);
     plume(w,now);
-    sparks(w,now,alpha);
+    sparks(w,now,alpha,!raw);
     return w.ns;
 }
 API float nozzleX() {return world.handle.x;}

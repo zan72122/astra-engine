@@ -20,3 +20,5 @@
 @media(max-width:380px){
   body.solo #open svg {display:none}
 }
+/* A1's narrow editor uses height:auto. The full-screen stage needs a sized parent. */
+body.solo #app {height:100vh;height:100dvh}
