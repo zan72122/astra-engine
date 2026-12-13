@@ -5,7 +5,7 @@
 namespace {
 constexpr int FILM = 8, RIPPLE = 9, STAR = 10;
 constexpr int CHILDREN = 28, MAX_BUBBLES = 80, MAX_RINGS = 96;
-constexpr int NO_BURST = 1; // controlled comparison in verify.py
+constexpr int NO_BURST = 1, NO_TRACE = 2; // controlled comparisons in verify.py
 struct Bubble {
     V pos, prev;
     float age, life, radius, hue, from, arm, offset;
@@ -19,7 +19,42 @@ Ring rings[MAX_RINGS];
 Emitter foam;
 Random bubbleRng, burstRng;
 int nb, nr, mode, born, popped, bursts, children, overflow;
-int orbiting, falling;
+int orbiting, falling, released, landed;
+
+// A bounded height field remembers every landing. The last grains are drawn
+// individually so old dunes remain visible without occupying live particle slots.
+struct Bed {
+    static constexpr int N = 256, MAX_GRAINS = 3600;
+    static constexpr float WIDTH = 1280.f / N, HEIGHT = 47;
+    struct Grain { V pos; float phase, size; Color color; };
+    Grain grains[MAX_GRAINS];
+    int total = 0;
+    float height[N]{};
+
+    static int cell(float x) { return clamp(int(x / WIDTH), 0, N - 1); }
+    static float shore(float x) {
+        return 662 + 30 * cosf((x - 640) * .0081f) + 10 * sinf(.016f * x + .35f)
+               + 4 * sinf(.042f * x) + 1.6f * sinf(.092f * x);
+    }
+    float surface(float x) const {
+        float f = clamp(x / WIDTH - .5f, 0.f, float(N - 1));
+        int i = int(f);
+        return shore(x) - mix(height[i], height[min(i + 1, N - 1)], f - i);
+    }
+    void add(const Particle &p, Color color) {
+        int center = cell(p.pos.x);
+        // A smooth, saturating footprint, independent of subsequent frame rate.
+        for (int i = max(0, center - 4); i <= min(N - 1, center + 4); ++i) {
+            float k = .48f * sq(1 - .04f * sq(float(i - center)));
+            height[i] += k * (1 - height[i] / HEIGHT);
+        }
+        auto &grain = grains[total % MAX_GRAINS];
+        grain = {{p.pos.x, surface(p.pos.x)}, p.noise * 47, p.size, color};
+        ++total;
+    }
+    int visible() const { return min(total, MAX_GRAINS); }
+    void draw(float now) const;
+} bed;
 
 V spiral(float u, float arm, float now, float offset = 0) {
     // An inclined rotating plane. The two arms share one moving centre.
@@ -99,6 +134,7 @@ V orbitPos(const Particle &p, float now) {
 void tickC3() {
     auto &w = world;
     w.t = ++w.step * DT;
+    w.flow = sat(w.flow + (w.gain > 0 ? .55f : -.18f) * DT);
     for (int i = 0; i < nr;) {
         if ((rings[i].age += DT) >= .48f) rings[i] = rings[--nr];
         else ++i;
@@ -139,15 +175,66 @@ void tickC3() {
         p.age += DT;
         if (p.sprite == DOT) {
             p.pos = orbitPos(p, w.t);
+            // Shed part of the stream along the orbit, preserving tangential velocity.
+            if (p.noise < .20f && p.age >= p.life * (.28f + 3.4f * p.noise)) {
+                p.vel = ((p.pos - p.prev) * 30).cap(175);
+                p.sprite = GLINT;
+                p.age = 0;
+                p.life = 5;
+                ++released;
+                --orbiting;
+                ++falling;
+            } else if (p.age >= p.life) {
+                --orbiting;
+                p = w.particles[--w.count];
+                continue;
+            }
         } else {
             p.vel = (p.vel + w.e.gravity * DT) * damping;
             p.pos = p.pos + p.vel * DT;
+            if (p.pos.x < 0 || p.pos.x > 1280) {
+                p.pos.x = clamp(p.pos.x, 0.f, 1280.f);
+                p.vel.x *= -.65f;
+            }
+            if (p.pos.y >= bed.surface(p.pos.x)) {
+                ++landed;
+                if (!(mode & NO_TRACE)) bed.add(p, tint(p.noise));
+                --falling;
+                p = w.particles[--w.count];
+                continue;
+            }
         }
-        if (p.age >= p.life || p.pos.y > 700) {
-            if (p.sprite == DOT) --orbiting;
-            else --falling;
-            p = w.particles[--w.count];
-        } else ++i;
+        ++i;
+    }
+}
+
+void Bed::draw(float now) const {
+    auto &w = world;
+    if (!total) return;
+    // The light is driven by the stored height, including after emission stops.
+    for (int j = 0; j < 3; ++j) {
+        V last{};
+        for (int i = 0; i < N; ++i) {
+            float x = (i + .5f) * WIDTH;
+            float y = surface(x);
+            float a = sat(height[i] / 12) * sat(min(x, 1280 - x) / 45);
+            V pos = {x, y + (j == 0 ? height[i] * .36f + 4 : j * 4.f)};
+            Color c = tint(.45f + .30f * sinf(x * .009f + j * .46f) + j * .12f);
+            if (i) w.line(last, pos, j == 0 ? 28 + .65f * height[i] : 1.42f,
+                          c, a * (j == 0 ? .34f : .54f));
+            last = pos;
+        }
+    }
+    for (int i = 0; i < visible(); ++i) {
+        const auto &g = grains[i];
+        float depth = g.pos.y - surface(g.pos.x);
+        float shine = .5f + .5f * sinf(2.6f * now + g.phase);
+        float k = (.35f + .58f * shine) / (1 + depth * .072f);
+        V pos = g.pos + V{0, 6 * sinf(g.phase) + 5 * sinf(4.7f * g.phase)};
+        if (g.size > 7 && i % 3 == 0) {
+            w.point(pos, g.size * (.45f + .6f * shine), STAR, rgb(0xffce7e), k * 1.32f);
+            w.point(pos, 19, HAZE, g.color, k * .24f);
+        } else w.point(pos, min(3.1f, g.size) * .88f, DOT, g.color, k);
     }
 }
 void sky(float now) {
@@ -192,7 +279,7 @@ void drawDust(float alpha, float now) {
     for (int i = 0; i < w.count; ++i) {
         auto &p = w.particles[i];
         V x = mix(p.prev, p.pos, alpha);
-        float u = p.age / p.life;
+        float u = sat(p.age / p.life);
         bool orbit = p.sprite == DOT;
         float pulse = .67f + .33f * sinf(6 * now + 46 * p.noise);
         float size = p.size * (orbit ? w.e.sizeOverLifetime.at(u) : 1.2f - .45f * u);
@@ -238,6 +325,8 @@ API void c3Reset(uint32_t seed, float rate, int flags) {
     bubbleRng.s = seed;
     burstRng.s = seed + 71;
     mode = flags;
+    released = landed = bed.total = 0;
+    std::fill_n(bed.height, Bed::N, 0.f);
     nb = nr = born = popped = bursts = children = overflow = orbiting = falling = 0;
     tune(1, 1, 1, 1);
 }
@@ -246,7 +335,12 @@ API int c3Render(float alpha) {
     float now = world.t - (1 - alpha) * DT;
     world.ns = 0;
     sky(now);
-    trails(now);
+    bed.draw(now);
+    if (world.flow > 0) {
+        world.light = world.flow;
+        trails(now);
+        world.light = 1;
+    }
     drawDust(alpha, now);
     drawFoam(alpha, now);
     return world.ns;
@@ -259,6 +353,12 @@ API int births() { return born; }
 API int pops() { return popped; }
 API int events() { return bursts; }
 API int fragments() { return children; }
+API int shed() { return released; }
+API int contacts() { return landed; }
+API int deposits() { return bed.total; }
+API int marks() { return bed.visible(); }
+API float level(int i) { return i >= 0 && i < Bed::N ? bed.height[i] : 0; }
+API void emission(int enabled) { world.gain = enabled ? 1 : 0; }
 API int dropped() { return overflow; }
 API float bubbleX(int i) { return (i >= 0 && i < nb) ? bubbles[i].pos.x : -1; }
 API float bubbleY(int i) { return (i >= 0 && i < nb) ? bubbles[i].pos.y : -1; }

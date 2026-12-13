@@ -1,14 +1,21 @@
 const $ = id => document.getElementById(id);
 const canvas = $('gpu');
-let renderer, core, paused = false, pace = 1, held = null;
+let renderer, core, paused = false, pace = 1, held = null, emitting = true;
 let acc = 0, last = 0, frames = 0, span = 0;
 window.__fps = window.__particleCount = 0;
 window.__engineReady = false;
 
 function sceneScale(w, h) { return Math.min(w / 1250, h / 720); }
+function emission(on) {
+  emitting = !!on;
+  core.emission(emitting);
+  $('emit').setAttribute('aria-pressed', emitting);
+  $('emit').textContent = emitting ? '発生中' : '発生オフ';
+}
 function resetScene(ticks = 0, flags = 0) {
   const p = preset;
   core.c3Reset(p.seed, p.bubblesPerSecond, flags);
+  emission(true);
   core.emitter(p.rateOverTime, 0, 0, 0, 0, 0, 0, 0, p.drag, ...p.gravity, 0, 0, 0);
   for (const key of p.sizeOverLifetime) core.sizeKey(...key);
   for (const [u, hex, a] of p.colorOverLifetime) core.colorKey(u, parseInt(hex.slice(1), 16), a);
@@ -22,7 +29,8 @@ function draw(alpha = 1, test = null) {
   renderer.paint({idx:3, core}, canvas.getBoundingClientRect(), n, test !== null);
   window.__particleCount = core.c3Count();
   window.__engineReady = true;
-  $('particles').textContent = __particleCount.toLocaleString('en-US') + ' 粒';
+  $('particles').textContent = '空中 ' + __particleCount.toLocaleString('en-US');
+  $('settled').textContent = '堆積 ' + core.deposits().toLocaleString('en-US');
   return n;
 }
 function loop(now) {
@@ -57,6 +65,7 @@ function bind() {
   $('play').onclick = () => pause(!paused);
   $('step').onclick = () => { if (paused) core.c3Advance(1); };
   $('restart').onclick = () => resetScene();
+  $('emit').onclick = () => emission(!emitting);
   $('speed').onclick = () => {
     pace = pace === 1 ? .5 : pace === .5 ? .25 : 1;
     $('speed').textContent = pace + '×';
@@ -101,7 +110,7 @@ async function start() {
   core = {...wasm, count:wasm.c3Count, render:wasm.c3Render, advance:wasm.c3Advance};
   resetScene(720);
   bind();
-  window.NagiFX = {core, pause, draw, reset:resetScene, get paused() {return paused;}};
+  window.NagiFX = {core, pause, draw, emission, reset:resetScene, get paused() {return paused;}};
   requestAnimationFrame(loop);
 }
 start().catch(error => {

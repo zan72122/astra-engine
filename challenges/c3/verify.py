@@ -16,10 +16,14 @@ LAUNCH = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftsha
 VIEW = dict(width=960, height=540)
 
 # readPixels and the capture have to happen in the same task as draw().
-FRAME = """([ticks, flags, touch]) => {
+FRAME = """([ticks, flags, touch, coast = 0]) => {
   const {core:c, pause, reset, draw} = NagiFX;
   pause(true);
   reset(ticks, flags);
+  if (coast) {
+    NagiFX.emission(false);
+    c.advance(coast);
+  }
   let target = null;
   if (touch) {
     let i = 0;
@@ -41,6 +45,7 @@ FRAME = """([ticks, flags, touch]) => {
   if (!data.every(Number.isFinite) || n >= 31000 || g.getError()) throw Error('GPU buffer');
   return {ticks:c.ticks(), target, live:c.count(), bubbles:c.bubbleCount(), orbits:c.orbits(),
     rain:c.rain(), popped:c.pops(), events:c.events(), fragments:c.fragments(), lost:c.dropped(),
+    landed:c.contacts(), deposits:c.deposits(), marks:c.marks(),
     sprites:n, clip, pixels:pixels.length / 4, image:gpu.toDataURL('image/webp', .92)};
 }"""
 
@@ -74,12 +79,56 @@ def cycle1(page):
     return pair, counts
 
 
+HISTORY = """flags => {
+  const {core:c, reset, emission} = NagiFX;
+  const rows = [];
+  const levels = () => Array.from({length:256}, (_,i)=>c.level(i));
+  reset(0, flags);
+  let contacts = 0, deposits = 0, failed = 0, maxDelta = 0;
+  for (let tick = 1; tick <= 3600; ++tick) {
+    if (tick === 2161) emission(false);
+    c.advance(1);
+    const delta = Math.abs(c.contacts()-contacts - (c.deposits()-deposits));
+    failed += delta;
+    maxDelta = Math.max(maxDelta, delta);
+    contacts = c.contacts();
+    deposits = c.deposits();
+    if (c.fragments()+c.shed() !== c.rain()+contacts || c.dropped())
+      throw Error('missing or duplicated grain at ' + tick);
+    if ([360,720,1440,2160,3600].includes(tick))
+      rows.push([tick/120,c.count(),contacts,deposits,Math.max(...levels())]);
+  }
+  const h = levels(), cells = h.filter(v=>v>0).length;
+  c.advance(3600);
+  const diff = levels().map((v,i)=>Math.abs(v-h[i]));
+  if (c.count() || contacts!==c.contacts() || deposits!==c.deposits() ||
+      diff.some(v=>v!==0) || h.some(v=>!(v>=0 && v<=47))) throw Error('unstable bed');
+  reset();
+  if (c.deposits() || c.marks() || levels().some(Boolean)) throw Error('reset');
+  return {failed, contacts, maxDelta, cells, maxDrift:Math.max(...diff), rows};
+}"""
+
+
+def cycle2(page):
+    pair = [page.evaluate(FRAME, [2160, mode, False, 1440]) for mode in [2, 0]]
+    counts = [page.evaluate(HISTORY, mode) for mode in [2, 0]]
+    a, b = pair
+    assert a['live'] == b['live'] == 0 and a['landed'] == b['landed'] > 0
+    assert a['deposits'] == 0 and b['deposits'] == b['landed']
+    assert counts[0]['failed'] == a['landed'] and counts[1]['failed'] == 0
+    assert counts[1]['cells'] > 0 and a['image'] != b['image']
+    return pair, counts
+
+
 def compare(round_id, pair, counts, digest):
     # WebP from the running canvas, embedded as text so the report works offline.
     title, reason, fix, condition = {
         1: ('破裂の受け渡し', '寿命や接触で親だけを消すと、次の状態を描く粒子が残らない。',
             '親をプールから外す直前に一度だけ輪と28粒を発生。自然破裂とタップで同じ処理を使う。',
             '360 tick 時点の最大半径の泡を中心タップし、18 tick 後に描画。下段は別途無入力で30秒。'),
+        2: ('接地後の残光', '着地した粒子のスロットだけを解放すると、発生停止後は空の背景に戻る。',
+            '接地位置を256列の高さに反映し、直近3,600粒の色と位置を保持する。',
+            '18秒まで発生し、以降は発生オフ。30秒時点で描画。rows は秒、空中の粒数、接地累計、堆積累計、最大高さ（論理px）。maxDrift は30〜60秒の最大高さ変化。'),
     }[round_id]
     cards = []
     for label, frame, metrics in zip(['Before', 'After'], pair, counts):
@@ -114,7 +163,7 @@ def new_page(browser, errors):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('round', type=int, choices=[1])
+    parser.add_argument('round', type=int, choices=[1, 2])
     parser.add_argument('--record', action='store_true', help='write the comparison report')
     args = parser.parse_args()
     digest = hashlib.sha256(HTML.read_bytes()).hexdigest()
@@ -126,7 +175,7 @@ def main():
         browser = pw.chromium.launch(executable_path=browser_path, args=LAUNCH)
         print('Chromium', browser.version, flush=True)
         page = new_page(browser, errors)
-        pair, counts = cycle1(page)
+        pair, counts = {1:cycle1, 2:cycle2}[args.round](page)
         for frame, result in zip(pair, counts):
             print({k:v for k,v in frame.items() if k != 'image'}, result, flush=True)
         if args.record:
