@@ -1,0 +1,11 @@
+{
+  "name": "Tidal Bloom", "style": "water", "seed": 34705,
+  "rateOverTime": 2480, "startLifetime": [0.74, 1.87], "startSpeed": [110, 412],
+  "startSize": [1.6, 5.0], "spread": 22, "drag": 0.58,
+  "gravity": [0, 166], "wind": [6, -4], "fluidCoupling": 3.2,
+  "sizeOverLifetime": [[0,0.44],[0.14,1.06],[0.71,0.83],[1,0.1]],
+  "colorOverLifetime": [[0,"#f0ffff",0.72],[0.28,"#59efff",0.96],[0.64,"#168fff",0.78],[1,"#2452ee",0]],
+  "fields": [{"center":[727,343],"radius":456,"attraction":170,"vortex":-580}],
+  "colliders": [{"type":"floor","center":[0,596],"halfSize":[0,0],"bounce":0.44,"friction":0.14}],
+  "controls": [1,1,1,1]
+}
