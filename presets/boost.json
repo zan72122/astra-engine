@@ -1,0 +1,11 @@
+{
+  "name": "Solar Drive", "style": "boost", "seed": 73123,
+  "rateOverTime": 2150, "startLifetime": [0.51, 1.32], "startSpeed": [456, 1190],
+  "startSize": [1.55, 5.2], "spread": 12, "drag": 0.41,
+  "gravity": [0, -60], "wind": [-48, -10], "fluidCoupling": 0,
+  "sizeOverLifetime": [[0,0.61],[0.22,1.37],[0.69,1.02],[1,0.05]],
+  "colorOverLifetime": [[0,"#fffbe2",0.88],[0.13,"#ffd365",0.93],[0.38,"#ff6810",0.96],[0.74,"#f6330e",0.7],[1,"#b60a42",0]],
+  "fields": [{"center":[501,356],"radius":196,"attraction":-225,"vortex":185}],
+  "colliders": [],
+  "controls": [1,1,1,1]
+}
