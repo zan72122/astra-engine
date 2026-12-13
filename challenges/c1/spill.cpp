@@ -53,6 +53,8 @@ struct Spill {
     Random rng;
     Parcel drops[LIMIT];
     Cell floor[N];
+    struct Ring {V centre;float time;};
+    Ring ripples[6];
     Pose pose;
     int step,live,born,landed;
     float mobility;
@@ -60,6 +62,7 @@ struct Spill {
     void init(uint32_t seed,float flow){
         rng.s=seed; mobility=flow;
         step=live=born=landed=0;
+        for(auto &r:ripples)r={{},-10};
         source=Emitter{};
         source.rateOverTime=1360;
         pose=bucket(0);
@@ -101,7 +104,11 @@ struct Spill {
             d.ground=d.ground+d.vel*DT;
             d.vz-=1980*DT; d.z+=d.vz*DT;
             if(d.z>0){++i;continue;}
-            if(!d.secondary)++landed;
+            if(!d.secondary){
+                // Wave packets start at actual primary impacts.
+                if(landed%320==0)ripples[landed/320%6]={d.ground,step*DT};
+                ++landed;
+            }
             if(!d.secondary&&rng.next()<.2f){
                 land(d.ground,d.mass*.875f);
                 d.mass*=.125f;
@@ -186,6 +193,24 @@ API int ticks(){return sim.step;}
 API int count(){return sim.live;}
 API int born(){return sim.born;}
 API int landed(){return sim.landed;}
+API Spill::Ring* rings(){return sim.ripples;}
 API Pose* pose(){return &sim.pose;}
 API Parcel* particles(){return sim.drops;}
 API Report* report(){static Report r;r=sim.inspect();return &r;}
+
+// The colour pass only samples a compact map. Measurements use full precision.
+API int width(){return W;}
+API int height(){return H;}
+API float top(){return TOP;}
+API float span(){return H*PY;}
+API uint8_t* texture(){
+    static uint8_t rgba[N*4];
+    for(int i=0;i<N;i++){
+        auto &a=sim.floor[i];
+        rgba[i*4]=uint8_t(255*sat(sqrtf(.5f*a.h))+.5f);
+        rgba[i*4+1]=uint8_t(255*sat(sqrtf(a.soil))+.5f);
+        rgba[i*4+2]=uint8_t(255*sat(.5f+2*a.east)+.5f);
+        rgba[i*4+3]=uint8_t(255*sat(.5f+2*a.south)+.5f);
+    }
+    return rgba;
+}
