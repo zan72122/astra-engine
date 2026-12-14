@@ -1,0 +1,24 @@
+
+/* The origin in craft.svg is the jet outlet. */
+.craft {
+  pointer-events:none; position:absolute; width:280px; height:180px;
+  left:calc(50% - 20px); top:calc(50% - 90px); transform-origin:20px 90px;
+  background:center / contain no-repeat url(data:image/svg+xml;base64,__CRAFT__);
+}
+.tile .view {overflow:hidden}
+#throttle {padding:3px;gap:2px;border:1px solid #ffffff25;border-radius:10px;background:#080f1ed9}
+#throttle button {height:31px;color:#c0d0e0;font:600 13px system-ui,sans-serif;letter-spacing:.3px}
+#throttle button[aria-pressed=true] {color:#1f1520;background:#ffb16e}
+#throttle + #open {margin-left:8px}
+@media(max-width:660px){
+  #throttle button {font-size:12px;padding:0 9px}
+  #throttle + #open {margin-left:0}
+  header,.group {gap:5px}
+  #throttle button span {display:none}
+  body:not(.solo) #throttle {display:none}
+}
+@media(max-width:380px){
+  body.solo #open svg {display:none}
+}
+/* A1's narrow editor uses height:auto. The full-screen stage needs a sized parent. */
+body.solo #app {height:100vh;height:100dvh}
