@@ -1,0 +1,19 @@
+#compare {
+  position:absolute; z-index:1; right:20px; top:54px; padding:3px;
+  display:flex; align-items:center; gap:2px; border:1px solid #ffffff25;
+  border-radius:10px; background:#080f1ed9;
+}
+#compare button,#method { height:32px; font:600 12px system-ui,sans-serif; padding:0 9px }
+#method { border:0; border-radius:7px; color:#ffcf9d; background:#3d2a29 }
+body.solo #compare { right:4vw; top:78px }
+@media(max-width:660px) {
+  #compare button,#method { padding:0 6px }
+  #compare,body.solo #compare { top:121px; right:4vw }
+  body:not(.solo) #compare { right:12px; top:108px }
+}
+@media(max-height:500px) and (orientation:landscape) {
+  body.solo #compare { top:54px }
+}
+@media(max-width:360px) {
+  body:not(.solo) header button { padding:0 5px; gap:4px }
+}
