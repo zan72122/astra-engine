@@ -7,6 +7,24 @@ struct Flow : nq::Grid {
     int sweeps = 8;
     float relaxation = 0;  // 0 = A1 Jacobi, otherwise pressure SOR
 
+    float confinement = 0;  // per second
+
+    void confine() {
+        using namespace nq;
+        // Reuse the pressure RHS until projection. Store h * curl (px/s).
+        // The outside ring is zero. Read all curls before changing velocities.
+        for (int y=1; y<H-1; ++y) for (int x=1; x<W-1; ++x) {
+            int i=y*W+x;
+            div[i]=.5f*(tmp[i+1].y-tmp[i-1].y-tmp[i+W].x+tmp[i-W].x);
+        }
+        for (int y=1; y<H-1; ++y) for (int x=1; x<W-1; ++x) {
+            int i=y*W+x;
+            V grad{fabsf(div[i+1])-fabsf(div[i-1]),fabsf(div[i+W])-fabsf(div[i-W])};
+            V n=grad.unit();
+            tmp[i]=tmp[i]+V{n.y,-n.x}*(div[i]*confinement*(2*DT));
+        }
+    }
+
     // One pressure increment projects onto the cell's divergence constraint.
     // Apply its gradient immediately (Gauss-Seidel), excluding fixed wall DOFs.
     // No pressure history. The residual is read from the current velocities.
@@ -33,6 +51,7 @@ struct Flow : nq::Grid {
             V a{x/scale, y/scale};
             tmp[i]=sample(a-u[i]*(2*DT))*.989f;
         }
+        if (confinement>0) confine();
         if (relaxation>0) return project();
         for (int y=1; y<H-1; ++y) for (int x=1; x<W-1; ++x) {
             int i=y*W+x;

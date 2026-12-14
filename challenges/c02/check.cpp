@@ -64,8 +64,31 @@ static void projection() {
     }
 }
 
+static void confinement() {
+    for (float sign : {-1.f,1.f}) {
+        Flow g;
+        g.confinement=1.5f;
+        g.relaxation=1.4f;
+        g.sweeps=4;
+        g.tick();
+        for (V v:g.u) assert(v.mag()==0);
+        // Gaussian vortex, in both directions. At the right the impulse is tangential.
+        for (int y=1; y<g.H-1; ++y) for (int x=1; x<g.W-1; ++x) {
+            V radius{float(x-48),float(y-27)};
+            g.tmp[y*g.W+x]=radius.perp()*(sign*50*expf(-radius.dot(radius)/32));
+        }
+        int right=27*g.W+50;
+        V old=g.tmp[right];
+        g.confine();
+        assert(sign*(g.tmp[right].y-old.y)>0 && fabsf(g.tmp[right].x)<1.e-4f);
+        g.project();
+        checkGrid(g);
+    }
+}
+
 int main() {
     baseline();
     projection();
-    puts("D1 parity, wall, speed, rest, gradient and curl checks passed");
+    confinement();
+    puts("D1 parity, wall, speed, rest, gradient, curl and confinement checks passed");
 }

@@ -19,6 +19,15 @@ PAIRS = [
     ("中心差分に合わせて圧力を解く", "J16", "S4", 180, 0, ["heat", "lines"],
      "発散と圧力勾配を続けて取ると 2 セル隣を参照する。圧力の増分をそのつど速度へ戻し、"
      "外周の速度は固定した。左端の橙の縦筋と、右上の渦を取り巻く水色の濃さを確認する。"),
+    ("注入を止めた後の渦を残す", "S4", "S4v1.5", 240, 2, ["lines"],
+     "移流と減衰で細い流れが消えていく。3 秒までは同じ SOR 4 回、拘束なし。"
+     "その後の 1 秒だけ右に弱い渦度拘束を加えた。右上の渦に沿う流線と外周のカーブを見比べる。"),
+    ("強くしすぎると何が残るか", "S4v12", "S4v1.5", 360, 2, ["lines"],
+     "注入停止から 3 秒。渦度の勾配に沿う増幅が強いと細かい回転まで育つ。"
+     "外側に残る短い線の向きと、中央の輪のまとまりを見比べる。"),
+    ("D1 の波と飛沫に戻す", "J8", "S4v1.5", 180, 0, ["water","lines"],
+     "現行と候補を通して比較。ここでは最初から拘束を有効にする。主帯の大きな形と、"
+     "波の右肩を越える細い飛沫を見た後に、下の流線で渦の内側と外側をたどる。"),
 ]
 NAMES = {"heat": "発散", "water": "D1 の粒子と主帯", "lines": "瞬間の流線"}
 
@@ -96,6 +105,30 @@ def compare(page, save):
         (HERE / 'COMPARE.html').write_text('\n'.join([*out, FOOTER, '']), 'utf8')
 
 
+def check_frames(page):
+    # Grid-only path must match the actual D1 particle scene. Check every float.
+    page.evaluate("""() => {
+        const {slots,frame}=NagiFX;
+        for (const id of ['J8','S4','S4v1.5','S8v12']) {
+            frame(180,id,id,'lines');
+            const grid=field(slots[0].core).slice();
+            frame(180,id,id,'water');
+            const scene=field(slots[1].core);
+            if (!scene.every((v,i)=>v===grid[i])) throw Error('D1 parity '+id);
+            frame(180,'S4','S4v12','lines',2);
+            const off=field(slots[0].core);
+            if (!field(slots[1].core).every((v,i)=>v===off[i])) throw Error('release field');
+        }
+        for (const [mode,source] of [['water',0],['heat',1],['lines',2]]) {
+            const seek=t=>frame(t,'J8','S4v1.5',mode,source);
+            seek(240);
+            const saved=slots.map(s=>s.canvas.toDataURL());
+            seek(330); seek(45); seek(240);
+            if (slots.some((s,i)=>s.canvas.toDataURL()!==saved[i])) throw Error('seek '+mode);
+        }
+    }""")
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--compare', action='store_true')
@@ -110,6 +143,7 @@ if __name__ == '__main__':
         page.goto(DEMO.as_uri())
         page.wait_for_function('window.__engineReady', timeout=5000)
         compare(page, args.compare)
+        check_frames(page)
         browser.close()
         assert not errors, errors
     print('PASS')

@@ -3,16 +3,20 @@ const variants = {
   J0:[0,0], J4:[4,0], J8:[8,0], J16:[16,0], J32:[32,0],
   G2:[2,1], G4:[4,1], S2:[2,1.4], S4:[4,1.4], S8:[8,1.4]
 };
+for (const key of ['J8','S4','S8']) {
+  for (const strength of [1.5,4.5,12]) variants[key+'v'+strength]=[...variants[key],strength];
+}
 function describe(id) {
-  const [n,r]=variants[id];
+  const [n,r,e=0]=variants[id];
   const method=r===0?'Jacobi':r===1?'GS':'SOR';
-  return n ? method+' × '+n : '圧力補正なし';
+  return n ? method+' × '+n+(e?'　渦 '+e:'') : '圧力補正なし';
 }
 
 function resetScene(c,id) {
   const p=preset;
   c.reset(0,p.seed);
-  c.configure(...variants[id]);
+  const [n,r,e=0]=variants[id];
+  c.configure(n,r,e);
   c.emitter(p.rateOverTime,...p.startLifetime,...p.startSpeed,...p.startSize,p.spread,p.drag,
             ...p.gravity,...p.wind,p.fluidCoupling);
   p.sizeOverLifetime.forEach(row=>c.sizeKey(...row));

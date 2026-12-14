@@ -11,12 +11,13 @@ const steps = 1800;
 const trials = 5;
 const suites = {
   1: [0,4,8,16,32].map(k => [k,0]),
-  2: [[16,0],[2,1],[4,1],[2,1.4],[4,1.4],[8,1.4]]
+  2: [[16,0],[2,1],[4,1],[2,1.4],[4,1.4],[8,1.4]],
+  3: [[8,0],[4,1.4],[8,1.4]].flatMap(([n,r])=>[0,1.5,4.5,12].map(e=>[n,r,e]))
 };
-const cases = suites[process.argv[2] || 2];
+const cases = suites[process.argv[2] || 3];
 function start(params) {
   core.reset(0,34705);
-  core.configure(...params);
+  core.configure(params[0],params[1],params[2] || 0);
 }
 function measure(params, input) {
   start(params);
@@ -38,6 +39,31 @@ function time(row) {
   core.gridSteps(row.input,0,steps);
   row.times.push((performance.now()-t)/steps);
 }
+// No wave after step 180. Check kinetic and small-scale changes as well as curl.
+function release(params) {
+  start(params);
+  const u=field(core), snapshots=[];
+  let first=0;
+  for (const step of [180,240,360,780]) {
+    core.gridSteps(2,first,step-first);
+    first=step;
+    const r=sampleGrid(u);
+    let energy=0, diff=0;
+    for (let y=1; y<53; ++y) for (let x=1; x<95; ++x) {
+      const j=2*(y*96+x);
+      for (const i of [j,j+1]) {
+        energy+=u[i]**2;
+        if (x<94) diff+=(u[i+2]-u[i])**2;
+        if (y<52) diff+=(u[i+192]-u[i])**2;
+      }
+    }
+    snapshots.push({step,curl:Math.sqrt(r.curl2/interior),speed:Math.sqrt(energy/interior),
+                    delta:Math.sqrt(diff/(93*52+94*51)),peak:r.peak});
+  }
+  return {params,snapshots};
+}
+const decay = cases.map(release);
+fs.writeFileSync('work/decay.json', JSON.stringify(decay,null,2));
 const rows = [];
 for (const input of [0,1]) for (const params of cases) rows.push(measure(params,input));
 // Rotate order so a run's first slot isn't always the same solver.
@@ -46,6 +72,6 @@ for (const r of rows) {
   r.ms=[...r.times].sort((a,b)=>a-b)[trials>>1];
   assert(r.ms>0 && r.peak>0);
 }
-fs.writeFileSync('work/results.json', JSON.stringify({steps,trials,rows},null,2));
+fs.writeFileSync('work/results.json', JSON.stringify({steps,trials,rows,decay},null,2));
 for (const r of rows) console.log(r.input,r.params,...[r.rms,r.capped,r.percent,r.curl,r.peak,
   r.large,r.maxDiv,r.ms,Math.min(...r.times),Math.max(...r.times)].map(x=>Number(x.toFixed(6))));
