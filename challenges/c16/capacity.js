@@ -23,3 +23,8 @@ for(const rate of [1200,4800,10000,13000,13100,13200,13300,13400,13500,13600,140
     if(rate<=10000) assert.equal(lost,0);
     if(rate>=16000) assert.ok(lost>0);
 }
+// No monotonicity assumption. Scan every integer around the observed transition.
+if(process.argv.includes('--fine')){
+    console.log('Fine sweep');
+    for(let rate=13301;rate<13400;rate++) test(rate);
+}

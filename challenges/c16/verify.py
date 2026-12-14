@@ -5,6 +5,7 @@ from math import ceil
 from statistics import mean
 
 from lab import HERE, chromium, digest, scene
+from bench import RATES
 
 
 def reflections(page):
@@ -46,7 +47,26 @@ PAIRS = [
     ('奥のクレーンと手前の塔', '霧 1 層', '霧 64 層', dict(bounded=False),
      'layers', 1, 64,
      '一様な霧では全景が白む。各物体までの層の透過率を累積し、奥から合成した。左の 16 の輪郭、メカの胸の暗部、右奥のクレーンの順にコントラストを比べる。'),
+    ('雨筋の重なりと白飛び', '加算', 'α 合成', dict(rate=24000, layers=64),
+     'bounded', False, True,
+     '雨量を標準の 5 倍に上げた負荷試験。加算で明るい空と照明に雨筋が重なると色が飽和する。雨だけを α 合成に替えた。右奥の投光器と足元の波紋に注目。発生棄却は残る。'),
 ]
+
+
+def rain(page):
+    for rate in RATES:
+        a, b = [page.evaluate(CAPTURE, dict(rate=rate, bounded=v)) for v in (False, True)]
+        for key in ['active', 'requested', 'lost']:
+            assert a[key] == b[key]
+        assert a['active'] <= 12000 and abs(a['requested'] - rate * 3) <= 1
+        assert (a["lost"] > 0) == (rate > 10000)
+        assert b['clip'] < 5184
+        if rate:
+            assert a['clip'] > b['clip'] and a['src'] != b['src']
+        else:
+            assert a == b
+        print('rain', rate, *(a[k] for k in ['active', 'requested', 'lost']),
+              a['clip'], b['clip'], a['max'], b['max'], flush=True)
 
 
 def fog(page):
@@ -92,4 +112,5 @@ if __name__ == '__main__':
     with chromium() as browser, scene(browser) as page:
         reflections(page)
         fog(page)
+        rain(page)
         compare(page, args.compare)
