@@ -23,12 +23,16 @@ def build():
                   "$('method').hidden=!boost; placeCraft($('stage'),boost,alpha);")
     # RGB is the original pre-multiplied emissive term. Store its weight in A.
     html = insert(html, 'outColor=vec4(col*c.a*a,1.);', 'outColor=vec4(col*c.a*a,c.a*a);')
+    html = insert(html, 'paint(w,box,n,test=false)', 'paint(w,box,n,test=false,alpha=1)')
+    for view in ("$('stage')", 'tiles[i].firstElementChild'):
+        call = f'gl.paint(w,{view}.getBoundingClientRect(),n'
+        html = insert(html, call+');', call+',false,alpha);')
     renderer = insert((HERE / 'density.js').read_text(), '/*resolve*/',
                       (HERE / 'resolve.glsl').read_text())
     html = insert(html, '  function begin(){', renderer + '\n  function begin(){')
     html = insert(html, '    g.drawElements(g.TRIANGLES,n*6,g.UNSIGNED_INT,0);',
                   '''    if (!test && w.idx===1 && method!=='add' && n>SKY && canIntegrate)
-      integrate(w, n, args, s);
+      integrate(w, n, args, s, alpha);
     else g.drawElements(g.TRIANGLES,n*6,g.UNSIGNED_INT,0);''')
     output = WORK / 'C03.html'
     output.write_text(html, encoding='utf8')

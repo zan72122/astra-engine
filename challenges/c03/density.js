@@ -13,6 +13,7 @@
       uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
       gl_Position=vec4(uv*2.-1.,0.,1.);
     }`, `/*resolve*/`);
+  const stepUV = g.getUniformLocation(resolve,'stepUV');
   const field = g.getUniformLocation(resolve,'field');
   // Separate allocations for the main view and the smaller Studio tiles.
   const targets = new Map();
@@ -44,7 +45,7 @@
     return t;
   }
 
-  function integrate(w, n, args, scale) {
+  function integrate(w, n, args, scale, alpha) {
     const [,,width,height] = args;
     g.drawElements(g.TRIANGLES,SKY*6,g.UNSIGNED_INT,0);
     const t = target(width,height,width < canvas.width/2 ? 'tile' : 'main');
@@ -61,6 +62,9 @@
     g.activeTexture(g.TEXTURE1);
     g.bindTexture(g.TEXTURE_2D,t.tex);
     g.uniform1i(field,1);
+    const a = w.core.heading(alpha);
+    const step = method==='axis' ? 2*scale : 0;
+    g.uniform2f(stepUV,step*Math.cos(a)/width,-step*Math.sin(a)/height);
     g.drawArrays(g.TRIANGLES,0,3);
     g.bindTexture(g.TEXTURE_2D,null);
     g.activeTexture(g.TEXTURE0);

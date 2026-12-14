@@ -10,8 +10,11 @@ CASES = [
     (36, 'add', 'density', '噴射口の色を残す',
      '8 bit 加算では芯が白い塊になる。色と密度を別々に積み、高密度だけを圧縮した。'
      '右寄りの青い噴射口から左下へ向かう白い帯と、その内側の橙色を比べる。'),
+    (120, 'density', 'axis', '尾の切れ目に前後の密度を補う',
+     '点ごとの圧縮だけでは暗い断面が残る。軸に沿って前後各 6 点を読み、薄い側に合わせて補った。'
+     '噴射口から左下、画面中央より左の光のつながりと、帯の右側にある橙の区間を見る。'),
 ]
-LABEL = dict(add='A　C2 粒子加算', density='B　密度積分')
+LABEL = dict(add='A　C2 粒子加算', density='B　密度積分', axis='C　前後各 6 点')
 HEADER = """<!doctype html>
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>C03 ｜ 噴射の密度積分</title>
