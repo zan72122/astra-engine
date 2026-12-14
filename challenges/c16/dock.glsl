@@ -69,7 +69,7 @@ void main(){
         vec2 footfall=vec2(min(abs(p.x-373.),abs(p.x-519.)),p.y-390.)/vec2(49.,7.);
         dest*=1.-.68*exp(-dot(footfall,footfall));
         dest+=vec3(.27,.135,.046)*exp(-abs(p.x+mat.b*33.-687.)*.018)*mat.r;
-        dest=mix(fog,dest,exp(-.77*exp(-(p.y-362.)*.037)));
+        if(layers!=0) dest=mix(fog,dest,exp(-.77*exp(-(p.y-362.)*.037)));
     }
     for(int i=0;i<5;i++) {
         float y=p.y;

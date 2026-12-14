@@ -43,7 +43,24 @@ PAIRS = [
     ('接地位置と反射', '中央の接地行のみ', '各物体の接地行', dict(layers=1, bounded=False),
      'aligned', False, True,
      '全景を y=390 で折り返すと手前の像は床に埋もれ、奥は離れる。物体別に鏡像を作り、右下の黄黒の柵と床の境目、左の小さな灯の下を見る。'),
+    ('奥のクレーンと手前の塔', '霧 1 層', '霧 64 層', dict(bounded=False),
+     'layers', 1, 64,
+     '一様な霧では全景が白む。各物体までの層の透過率を累積し、奥から合成した。左の 16 の輪郭、メカの胸の暗部、右奥のクレーンの順にコントラストを比べる。'),
 ]
+
+
+def fog(page):
+    data = page.evaluate((HERE / 'fog.js').read_text('utf8'))
+    for row in data['results']:
+        print('fog', row, flush=True)
+        assert row['inversions'] == 0
+        if row['n'] == 64:
+            assert row['distinct'] == 64 and row['bad'] == row['scene']['bad'] == 0
+        if row['n'] == 1:
+            assert row['scene']['bad'] > 0
+    for sample in data['occlusion']:
+        print('occlusion', sample)
+        assert sample['hidden']['max'] <= 1 and sample['open']['bad'] == 96000
 
 
 def compare(page, save):
@@ -74,4 +91,5 @@ if __name__ == '__main__':
     args = parser.parse_args()
     with chromium() as browser, scene(browser) as page:
         reflections(page)
+        fog(page)
         compare(page, args.compare)
