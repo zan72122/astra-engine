@@ -1,4 +1,4 @@
-function renderer(canvas) {
+function renderer(canvas, core) {
     const gl = canvas.getContext('webgl2', {alpha:false, antialias:false});
     if (!gl) throw Error('WebGL 2 が使えるブラウザで開いてください。');
     const program = gl.createProgram();
@@ -23,12 +23,28 @@ function renderer(canvas) {
     gl.uniformMatrix2fv(loc('basis'),false,[...along,...across]);
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    const scale = core.magnification();
+    const w = core.mapWidth(), h = core.mapHeight();
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,w,h,0,gl.RED,gl.UNSIGNED_BYTE,null);
+    gl.uniform1i(loc('moisture'),1);
+    gl.uniform2f(loc('centre'),...point(0,-18));
+    const enabled = loc('wet');
     const seed = 72122;
     const leaf = leafTexture(seed,false);
     let guide, hasRuler;
-    return (s, {probe=0, ruler=false, lens=true}={}) => {
+    return (s, {probe=0, ruler=false, lens=true, wet=true}={}) => {
+        gl.uniform1i(enabled,wet);
+        if (wet) {
+            gl.activeTexture(gl.TEXTURE1);
+            const mask = new Uint8Array(s.memory.buffer,s.wetMap(),w*h);
+            gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,w,h,gl.RED,gl.UNSIGNED_BYTE,mask);
+        }
         if (ruler !== hasRuler) {
             if (ruler && !guide) guide = leafTexture(seed,true);
+            gl.activeTexture(gl.TEXTURE0);
             gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,ruler?guide:leaf);
             hasRuler = ruler;
         }

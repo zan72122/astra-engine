@@ -1,11 +1,12 @@
 #version 300 es
 precision highp float;
-uniform sampler2D background;
+uniform sampler2D background, moisture;
+uniform vec2 centre;
 uniform vec2 size, a, b;
 uniform float radius, neck, stretch;
 uniform mat2 basis;
 uniform int probe;
-uniform bool lens;
+uniform bool lens, wet;
 out vec4 frag;
 
 // A polynomial smooth minimum joins the two lobes. Once the centres coincide
@@ -25,6 +26,16 @@ float glint(vec2 p, vec2 centre, vec2 radii) {
     d = mat2(.82,.57,-.57,.82)*d/radii;
     return exp(-dot(d,d));
 }
+vec3 surface(vec2 p) {
+    vec3 base = texture(background,p/size).rgb;
+    vec2 uv = transpose(basis)*(p-centre);
+    vec2 st = .5 + .5*uv/vec2(textureSize(moisture,0));
+    if (!wet || any(greaterThan(abs(st-.5),vec2(.5)))) return base;
+    float film = texture(moisture,st).r;
+    // A thin film deepens the green without hiding the vein.
+    float edge = smoothstep(14.,36.,abs(uv.y)+5.*(base.g-.48));
+    return mix(base,base*vec3(.48,.65,.84)+vec3(.0,.018,.033),film*(1.-edge));
+}
 void main() {
     vec2 p = vec2(gl_FragCoord.x, size.y-gl_FragCoord.y);
     vec3 shape = field(p);
@@ -33,7 +44,7 @@ void main() {
         frag = vec4(vec3(coverage),1.);
         return;
     }
-    vec3 leaf = texture(background, p/size).rgb;
+    vec3 leaf = surface(p);
     float d = field(p-vec2(4.,9.)).z;
     float shade = 1.-.48*(1.-smoothstep(-8.,12.,d));
     shade *= 1.-.2*(1.-smoothstep(0.,5.,shape.z));
@@ -48,7 +59,7 @@ void main() {
     // The spherical cap stands on a short base to approximate its contact angle.
     vec3 ray = refract(vec3(0.,0.,-1.), normalize(vec3(q,z)), 1./1.333);
     vec2 hit = p + ray.xy*(radius*(z+.42)/(-ray.z));
-    vec3 water = lens ? texture(background,hit/size).rgb : leaf;
+    vec3 water = lens ? surface(hit) : leaf;
     if (probe == 2) {
         frag = vec4(water,1.);
         return;

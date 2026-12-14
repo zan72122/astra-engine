@@ -84,6 +84,48 @@ def check_lens(page):
     assert 280 < coords[0][5] < 286 and all(7 < d < 14 for d in dy)
 
 
+def check_wet(page):
+    result = page.evaluate("""([dry,wet]) => {
+        const g = document.querySelector('#scene').getContext('webgl2');
+        const rgbDiff = (a,b,i=0)=>Math.max(...[0,1,2].map(k=>Math.abs(a[i+k]-b[i+k])));
+        const read = (t,opts)=>sample(t,opts,474,264,1,1);
+        const delta = t=>rgbDiff(read(t,dry),read(t,wet));
+        function first(lo,hi,fn) {
+            if (fn(lo)||!fn(hi)) throw Error('threshold not bracketed');
+            while(hi-lo>1) {
+                const mid=Math.floor((lo+hi)/2);
+                if (fn(mid)) hi=mid; else lo=mid;
+            }
+            return hi;
+        }
+        g.enable(g.SCISSOR_TEST);
+        g.scissor(474,540-1-264,1,1);
+        const exit=first(360,540,t=>read(t,{...dry,probe:1})[0]<128);
+        const end=first(exit,900,t=>delta(t)<=8);
+        const fading=[];
+        for (let t=exit;t<=900;t+=12) fading.push(delta(t));
+        const edge=[delta(exit),delta(end-1),delta(end),delta(900)];
+        g.disable(g.SCISSOR_TEST);
+
+        const a=sample(540,dry), b=sample(540,wet), mask=sample(540,{...dry,probe:1});
+        let changed=0, total=0, max=0;
+        for(let i=0;i<a.length;i+=4) if(mask[i]<128){
+            const d=rgbDiff(a,b,i);
+            ++total; if (d>24) ++changed;
+            max=Math.max(max,d);
+        }
+        return {exit,end,edge,fading,changed,total,max};
+    }""", MODES[2:4])
+    print('wet', result, flush=True)
+    duration = result['end'] - result['exit']
+    assert 120 < duration < 360
+    start, prev, final, cleared = result['edge']
+    assert start > 8 and prev > 8 >= final and cleared == 0
+    assert max(result["fading"]) > 24
+    assert result['changed'] > 1000
+    assert all((d > 8) == (i*12 < duration) for i, d in enumerate(result['fading']))
+
+
 def check_clip(page):
     for i, mode in enumerate(MODES):
         s = page.evaluate('opts => (' + SATURATION + ')(sample(360,opts),960)', mode)
@@ -98,6 +140,9 @@ PAIRS = [
     (360, '滴を通して見る主脈', '背景をその位置で読むと、透明な滴の中でも主脈が直進する。'
      '空気から水へ入る向きを法線から求めて葉の参照点をずらした。'
      '画面中央、滴の左右の主脈を結ぶ線より中の明るい線が下がって見えるか確認する。', '等倍', '屈折率 1.333'),
+    (540, '通り過ぎたあとの濡れ色', '現在の位置だけで色を決めると、滴の後ろがすぐ乾く。'
+     '葉の各点が最後に濡れた時刻を覚えて、少しずつ地の色へ戻す。'
+     '滴の右上、画面中央に向かって残る深い緑の帯と、透けて見える葉脈を比べる。', '履歴なし', '接触履歴あり'),
 ]
 
 
@@ -172,6 +217,7 @@ if __name__ == '__main__':
         page.evaluate(INIT)
         check_motion(page)
         check_lens(page)
+        check_wet(page)
         check_clip(page)
         if args.compare:
             compare(page, browser.version, digest)

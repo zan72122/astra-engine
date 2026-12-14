@@ -3,7 +3,7 @@ async function start() {
     const {instance} = await WebAssembly.instantiate(bytes);
     const core = instance.exports;
     const canvas = document.querySelector('#scene');
-    const draw = renderer(canvas);
+    const draw = renderer(canvas, core);
     const play = document.querySelector('#play'), seek = document.querySelector('#seek');
     const end = Number(seek.max);
     let playing = true, last = 0, remainder = 0;

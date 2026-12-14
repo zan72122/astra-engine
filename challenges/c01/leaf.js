@@ -1,5 +1,5 @@
 // A fixed macro view. The local u axis runs up the midrib towards the stem.
-const W = 960, H = 540, scale = 9, angle = -.325;
+const W = 960, H = 540, angle = -.325;
 const along = [Math.cos(angle), Math.sin(angle)], across = [-along[1], along[0]];
 const origin = [480, 281];
 function point(u, v) {
