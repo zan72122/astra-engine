@@ -1,6 +1,7 @@
 """Fixed-input C2 replays. Read C2's presets, frame probe and browser configuration."""
 import json
 import os
+import re
 from pathlib import Path
 import runpy
 
@@ -19,7 +20,6 @@ def launch(p):
 
 def profile(bits, reference):
     """Retain both moving and fixed endpoints to expose a disappearing tail."""
-    import re
     end = bits.rfind('1')+1
     assert bits[0] == '1' and end > 80
     gaps = [(m.start()+81, len(m.group())) for m in re.finditer('0+', bits[80:end])]
@@ -35,7 +35,7 @@ def check(page, key, hold, off=False):
     config = V['preset'](key)
     if off:
         config['rateOverTime'] = 0
-    capture = key=='strong' and hold in (36,120)
+    capture = not off and ((key=='strong' and hold in (36,120)) or (key=='D2' and hold==0))
     data = page.evaluate((HERE / 'measure.js').read_text(), dict(
         slot=V['SLOTS'][key], p=config, hold=hold, capture=capture))
     assert page.evaluate('NagiFX.preset') == config
@@ -53,6 +53,14 @@ def check(page, key, hold, off=False):
             assert not row['holes']
             if name!='add':
                 assert row['clip'] < base['clip'] and row['near'] < base['near']
+    if bits:
+        assert data['skyHits']==0
+        final = modes['local']
+        assert final['lost']==0 and final['fixedDark']<=base['dark']
+        if key=='strong':
+            assert final['dark'] < base['dark']
+            if hold:
+                assert final['runs'] < base['runs']
     if hold<=120:
         ref = ('off-' if off else f'hold{hold}-' if hold else '')+'new-'+key
         expected = json.loads((C2 / 'results/checks.json').read_text())['frames'][ref]
