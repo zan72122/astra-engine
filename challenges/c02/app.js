@@ -39,27 +39,47 @@ function drawHeat(canvas,heat) {
 
 function init() {
   const mod=new WebAssembly.Module(Uint8Array.from(atob(binary),c=>c.charCodeAt(0)));
-  const gpu=document.createElement('canvas');
-  gpu.width=960; gpu.height=540;
-  const gl=createRenderer(gpu);
   const input=$('#input'), view=$('#view'), time=$('input');
-  const slots=['J8','J16'].map((id,i)=>{
+  const comparisons=[
+    ['01　反復数',180,'J8','J16','heat',0],
+    ['02　解法',180,'J16','S4','heat',0],
+    ['03　渦の持続',240,'S4','S4v1.5','lines',2],
+    ['04　渦の強さ',360,'S4v12','S4v1.5','lines',2],
+    ['05　D1 と推奨',180,'J8','S4v1.5','water',0]
+  ];
+  const buttons=comparisons.map(([label,...args])=>{
+    const button=document.createElement('button');
+    button.textContent=label;
+    button.onclick=()=>frame(...args);
+    $('#pairs').append(button);
+    return button;
+  });
+  const slots=[0,1].map(i=>{
     const core=new WebAssembly.Instance(mod,{}).exports;
     core._initialize();
     const box=document.createElement('article');
     box.innerHTML=`<div class="settings"><strong>${i?'B':'A'}</strong>
        <select aria-label="条件 ${i?'B':'A'}"></select></div>
-       <canvas width="960" height="540"></canvas>
+       <canvas width="960" height="540" aria-label="流線または発散"></canvas>
+       <canvas width="960" height="540" aria-label="D1 の水と飛沫"></canvas>
        <div class="stats">${['発散 RMS /s','上限到達率','渦度 RMS /s'].map(x=>`<span>${x}<em></em></span>`).join('')}</div>`;
     $('main').append(box);
     const menu=box.querySelector('select');
     for (const key of Object.keys(variants)) menu.add(new Option(describe(key),key));
-    menu.value=id;
+
     menu.onchange=()=>render();
-    return {core,menu,canvas:box.querySelector('canvas'),labels:box.querySelectorAll('em'),tick:0};
+    // Keep WebGL separate so switching views never promotes thousands of
+    // tiny CPU strokes to GPU draws after a drawImage(WebGLCanvas) copy.
+    const [plot,water]=box.querySelectorAll('canvas');
+    plot.getContext('2d',{willReadFrequently:true});
+    return {core,menu,plot,water,gl:createRenderer(water),labels:box.querySelectorAll('em'),tick:0,
+            get canvas() { return water.hidden ? plot : water; }};
+
   });
   function draw(slot) {
-    const {core,menu,canvas,labels}=slot, t=+time.value;
+    const {core,menu,plot,water,gl,labels}=slot, t=+time.value;
+    plot.hidden=view.value==='water';
+    water.hidden=!plot.hidden;
     const path=menu.value+'/'+input.value+'/'+(view.value==='water');
     if (slot.path!==path || t<slot.tick) {
       slot.path=path; slot.tick=0;
@@ -75,9 +95,8 @@ function init() {
     labels[2].textContent=Math.sqrt(stats.curl2/interior).toFixed(3);
     if (view.value==='water') {
       gl.paint({idx:0,core},{x:0,bottom:innerHeight,width:innerWidth,height:innerHeight},core.render(1));
-      canvas.getContext('2d').drawImage(gpu,0,0);
-    } else if (view.value==='lines') drawStreamlines(canvas,u);
-    else drawHeat(canvas,heat);
+    } else if (view.value==='lines') drawStreamlines(plot,u);
+    else drawHeat(plot,heat);
   }
   function render() {
     if (+input.value && view.value==='water') view.value='lines';
@@ -87,40 +106,51 @@ function init() {
       water:'D1 の飛沫と主帯に、選んだ格子の速度を反映します。',
       heat:'発散が正なら橙、負なら水色。0 は紺、絶対値 1.5 /s 以上で最も明るくなります。'
     }[view.value];
+    $('#hint').textContent=[
+      'D1 の波は、曲線上の 62 点で流れに沿って速度を加えます。',
+      '試験用に 2,400 px/s で注入中。上限到達率は補正後に 819.999 px/s 以上のセルの割合です。',
+      '3 秒までは拘束なし。注入が止まってから選んだ強さを適用します。'
+    ][+input.value];
+    buttons.forEach((button,i)=>{
+      const [,,a,b,,source]=comparisons[i];
+      button.setAttribute('aria-pressed',slots[0].menu.value===a && slots[1].menu.value===b && +input.value===source);
+    });
     $('output').textContent=(time.value/60).toFixed(2)+' / 6 s';
     slots.forEach(draw);
   }
-  let playing=false, last=0, acc=0;
+  let playing=false, last=0, acc=0, raf=0;
   function pause() {
+    cancelAnimationFrame(raf);
     playing=false; $('#play').textContent='再生';
   }
   function loop(now) {
     if (!playing) return;
-    acc+=Math.min(.1,(now-last)/1000)*60; last=now;
+    acc+=Math.min(.1,Math.max(0,(now-last)/1000))*60; last=now;
     if (acc>=1) {
       time.value=+time.value+Math.floor(acc);
       acc%=1;
       render();
       if (+time.value===+time.max) pause();
     }
-    if (playing) requestAnimationFrame(loop);
+    if (playing) raf=requestAnimationFrame(loop);
   }
   $('#play').onclick=()=>{
     if (playing) return pause();
     if (+time.value===+time.max) time.value=0;
     playing=true; last=performance.now(); acc=0;
     $('#play').textContent='停止';
-    requestAnimationFrame(loop);
+    raf=requestAnimationFrame(loop);
   };
   $('#rewind').onclick=()=>{pause(); time.value=0; render()};
   $('#next').onclick=()=>{pause(); time.value=+time.value+1; render()};
   time.oninput=()=>{pause(); render()};
   input.onchange=view.onchange=render;
-  window.NagiFX={slots,pause,frame(t,a,b,mode='lines',source=0) {
+  function frame(t,a,b,mode='lines',source=0) {
     pause(); time.value=t; input.value=source; view.value=mode;
     slots[0].menu.value=a; slots[1].menu.value=b; render();
-  }};
-  render();
+  }
+  window.NagiFX={slots,pause,frame};
+  buttons[4].click();
   window.__engineReady=true;
 }
 try { init(); }

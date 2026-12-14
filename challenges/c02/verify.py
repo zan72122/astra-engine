@@ -21,9 +21,9 @@ PAIRS = [
      "外周の速度は固定した。左端の橙の縦筋と、右上の渦を取り巻く水色の濃さを確認する。"),
     ("注入を止めた後の渦を残す", "S4", "S4v1.5", 240, 2, ["lines"],
      "移流と減衰で細い流れが消えていく。3 秒までは同じ SOR 4 回、拘束なし。"
-     "その後の 1 秒だけ右に弱い渦度拘束を加えた。右上の渦に沿う流線と外周のカーブを見比べる。"),
+     "その後の 1 秒だけ右に弱い渦度拘束を加えた。左側の小さな巻き返しと中央の輪を見比べる。"),
     ("強くしすぎると何が残るか", "S4v12", "S4v1.5", 360, 2, ["lines"],
-     "注入停止から 3 秒。渦度の勾配に沿う増幅が強いと細かい回転まで育つ。"
+     "注入停止から 3 秒。渦度の勾配から作る力が強いと細かい回転まで育つ。"
      "外側に残る短い線の向きと、中央の輪のまとまりを見比べる。"),
     ("D1 の波と飛沫に戻す", "J8", "S4v1.5", 180, 0, ["water","lines"],
      "現行と候補を通して比較。ここでは最初から拘束を有効にする。主帯の大きな形と、"
@@ -34,7 +34,13 @@ NAMES = {"heat": "発散", "water": "D1 の粒子と主帯", "lines": "瞬間の
 CAPTURE = """args => {
     NagiFX.frame(...args);
     return NagiFX.slots.map(({canvas,core,menu,labels})=>{
-        const a=canvas.getContext('2d').getImageData(0,0,960,540).data;
+        let a;
+        if (args[3]==='water') {
+            const g=canvas.getContext('webgl2');
+            a=new Uint8Array(960*540*4);
+            g.readPixels(0,0,960,540,g.RGBA,g.UNSIGNED_BYTE,a);
+            if (g.getError()) throw Error('WebGL readback');
+        } else a=canvas.getContext('2d').getImageData(0,0,960,540).data;
         let clip=0, run=0, max=0;
         for(let i=0;i<a.length;i+=4){
             if(i%3840===0) run=0;
@@ -115,10 +121,10 @@ def check_frames(page):
             frame(180,id,id,'water');
             const scene=field(slots[1].core);
             if (!scene.every((v,i)=>v===grid[i])) throw Error('D1 parity '+id);
-            frame(180,'S4','S4v12','lines',2);
-            const off=field(slots[0].core);
-            if (!field(slots[1].core).every((v,i)=>v===off[i])) throw Error('release field');
         }
+        frame(180,'S4','S4v12','lines',2);
+        const off=field(slots[0].core);
+        if (!field(slots[1].core).every((v,i)=>v===off[i])) throw Error('release field');
         for (const [mode,source] of [['water',0],['heat',1],['lines',2]]) {
             const seek=t=>frame(t,'J8','S4v1.5',mode,source);
             seek(240);
@@ -127,6 +133,43 @@ def check_frames(page):
             if (slots.some((s,i)=>s.canvas.toDataURL()!==saved[i])) throw Error('seek '+mode);
         }
     }""")
+
+
+def check_controls(page):
+    page.set_default_timeout(8000)
+    clock = page.locator('input')
+    for i, (_, a, b, t, source, modes, _) in enumerate(PAIRS):
+        page.locator('#pairs button').nth(i).click()
+        assert clock.input_value() == str(t)
+        assert page.locator('#input').input_value() == str(source)
+        assert page.locator('#view').input_value() == modes[0]
+        assert page.evaluate('NagiFX.slots.map(s=>s.menu.value)') == [a, b]
+    page.locator('#input').select_option('1')
+    assert page.locator('#view').input_value() == 'lines'
+    assert page.locator('option[value="water"]').is_disabled()
+    page.locator('#rewind').click()
+    assert clock.input_value() == '0'
+    page.locator('#next').click()
+    assert clock.input_value() == '1'
+    page.locator('#play').click()
+    page.wait_for_function('Number(document.querySelector("input").value)>1')
+    page.locator('#play').click()
+    assert page.locator('#play').text_content() == '再生'
+    clock.focus()
+    page.keyboard.press('End')
+    assert clock.input_value() == '360'
+    for w,h in [(1366,768),(960,540),(768,1024),(568,320),(390,844),(320,568)]:
+        page.set_viewport_size({'width':w,'height':h})
+        assert page.evaluate("""() => document.documentElement.scrollWidth<=innerWidth &&
+            [...document.querySelectorAll('canvas:not([hidden]),select,button')].every(el=>{
+                const r=el.getBoundingClientRect();
+                return r.width>0 && r.left>=0 && r.right<=innerWidth;
+            })"""), (w,h)
+    page.locator('#rewind').tap()
+    assert clock.input_value() == '0'
+    page.goto((HERE / 'COMPARE.html').as_uri(), timeout=30000)
+    assert page.evaluate("""() => document.images.length===16 &&
+        [...document.images].every(img=>img.complete && img.naturalWidth===960 && img.naturalHeight===540)""")
 
 
 if __name__ == '__main__':
@@ -144,6 +187,7 @@ if __name__ == '__main__':
         page.wait_for_function('window.__engineReady', timeout=5000)
         compare(page, args.compare)
         check_frames(page)
+        check_controls(page)
         browser.close()
         assert not errors, errors
     print('PASS')
