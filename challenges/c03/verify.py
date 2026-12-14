@@ -31,11 +31,13 @@ def profile(bits, reference):
                 gaps=gaps)
 
 
-def check(page, key, hold, off=False):
+def check(page, key, hold, off=False, seed=None):
     config = V['preset'](key)
+    if seed is not None:
+        config['seed'] = seed
     if off:
         config['rateOverTime'] = 0
-    capture = not off and ((key=='strong' and hold in (36,120)) or (key=='D2' and hold==0))
+    capture = seed is None and not off and ((key=='strong' and hold in (36,120)) or (key=='D2' and hold==0))
     data = page.evaluate((HERE / 'measure.js').read_text(), dict(
         slot=V['SLOTS'][key], p=config, hold=hold, capture=capture))
     assert page.evaluate('NagiFX.preset') == config
@@ -53,6 +55,8 @@ def check(page, key, hold, off=False):
             assert not row['holes']
             if name!='add':
                 assert row['clip'] < base['clip'] and row['near'] < base['near']
+    if seed is not None:
+        return data  # Additional seeds are reported independently of the C2 regression.
     if bits:
         assert data['skyHits']==0
         final = modes['local']
@@ -89,6 +93,8 @@ def verify():
                        for r in data['modes'].values()], flush=True)
             if V['SLOTS'][key]==1:
                 frames[key+'-off'] = check(page,key,0,True)
+        result['extra'] = {f'{seed}-{hold}': check(page,'strong',hold,seed=seed)
+                           for seed in (72122,91827) for hold in (24,60,90,180,240,480)}
         page.close()
         browser.close()
     assert not errors, errors

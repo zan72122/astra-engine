@@ -1,0 +1,594 @@
+{
+  "chromium": "158.0.8127.0",
+  "sha256": "3be536e5ba99d23fe6ee79baf07dc40c510efee463555446eccf3e93cede10a0",
+  "c2SHA256": "48ecf4463dd4d7ce65a1b7c7f49f111005f30a5fe2d39657b7d548282006ccd9",
+  "frames": {
+    "strong-0": {
+      "seed": 73123,
+      "ticks": 360,
+      "count": 1523,
+      "sprites": 3408,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 1340, "maxRun": 55, "near": 1410, "bright": 10309, "reach": 352, "holes": 0, "end": 560, "lit": 320, "runs": 3, "dark": 160, "longest": 158, "fixedDark": 160, "lost": 0, "gaps": [[353, 1], [396, 1], [399, 158]]},
+        "density": {"clip": 17, "maxRun": 2, "near": 64, "bright": 10270, "reach": 352, "holes": 0, "end": 558, "lit": 318, "runs": 3, "dark": 160, "longest": 158, "fixedDark": 162, "lost": 2, "gaps": [[353, 1], [396, 1], [399, 158]]},
+        "axis": {"clip": 18, "maxRun": 2, "near": 64, "bright": 18593, "reach": 405, "holes": 0, "end": 560, "lit": 336, "runs": 6, "dark": 144, "longest": 137, "fixedDark": 144, "lost": 0, "gaps": [[406, 2], [409, 2], [412, 1], [415, 1], [418, 1], [420, 137]]},
+        "local": {"clip": 18, "maxRun": 2, "near": 64, "bright": 18946, "reach": 405, "holes": 0, "end": 560, "lit": 341, "runs": 4, "dark": 139, "longest": 125, "fixedDark": 139, "lost": 0, "gaps": [[406, 2], [409, 1], [420, 11], [432, 125]]}
+      }
+    },
+    "strong-12": {
+      "seed": 73123,
+      "ticks": 372,
+      "count": 1834,
+      "sprites": 3732,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 1776, "maxRun": 63, "near": 1866, "bright": 11187, "reach": 361, "holes": 0, "end": 458, "lit": 308, "runs": 13, "dark": 70, "longest": 39, "fixedDark": 70, "lost": 0, "gaps": [[362, 1], [365, 1], [371, 1], [374, 1], [377, 1], [379, 1], [382, 2], [387, 3], [391, 3], [395, 14], [410, 2], [414, 39], [455, 1]]},
+        "density": {"clip": 18, "maxRun": 4, "near": 124, "bright": 11165, "reach": 361, "holes": 0, "end": 458, "lit": 308, "runs": 13, "dark": 70, "longest": 39, "fixedDark": 70, "lost": 0, "gaps": [[362, 1], [365, 1], [371, 1], [374, 1], [377, 1], [379, 1], [382, 2], [387, 3], [391, 3], [395, 14], [410, 2], [414, 39], [455, 1]]},
+        "axis": {"clip": 18, "maxRun": 4, "near": 124, "bright": 21433, "reach": 445, "holes": 0, "end": 487, "lit": 390, "runs": 6, "dark": 17, "longest": 10, "fixedDark": 3, "lost": 0, "gaps": [[446, 3], [461, 10], [472, 1], [479, 1], [482, 1], [486, 1]]},
+        "local": {"clip": 18, "maxRun": 4, "near": 124, "bright": 21691, "reach": 439, "holes": 0, "end": 487, "lit": 385, "runs": 5, "dark": 22, "longest": 10, "fixedDark": 9, "lost": 0, "gaps": [[440, 9], [461, 10], [472, 1], [482, 1], [486, 1]]}
+      }
+    },
+    "strong-36": {
+      "seed": 73123,
+      "ticks": 396,
+      "count": 2267,
+      "sprites": 4187,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 1856, "maxRun": 67, "near": 1973, "bright": 15406, "reach": 411, "holes": 0, "end": 551, "lit": 366, "runs": 13, "dark": 105, "longest": 45, "fixedDark": 105, "lost": 0, "gaps": [[412, 1], [416, 2], [420, 6], [427, 3], [431, 2], [434, 21], [457, 13], [471, 1], [490, 1], [493, 4], [498, 3], [502, 45], [548, 3]]},
+        "density": {"clip": 32, "maxRun": 6, "near": 184, "bright": 15346, "reach": 411, "holes": 0, "end": 551, "lit": 366, "runs": 13, "dark": 105, "longest": 45, "fixedDark": 105, "lost": 0, "gaps": [[412, 1], [416, 2], [420, 6], [427, 3], [431, 2], [434, 21], [457, 13], [471, 1], [490, 1], [493, 4], [498, 3], [502, 45], [548, 3]]},
+        "axis": {"clip": 32, "maxRun": 6, "near": 184, "bright": 25801, "reach": 428, "holes": 0, "end": 555, "lit": 417, "runs": 7, "dark": 58, "longest": 40, "fixedDark": 56, "lost": 0, "gaps": [[429, 1], [435, 2], [438, 10], [503, 40], [544, 2], [549, 1], [552, 2]]},
+        "local": {"clip": 32, "maxRun": 6, "near": 184, "bright": 26077, "reach": 434, "holes": 0, "end": 555, "lit": 418, "runs": 6, "dark": 57, "longest": 40, "fixedDark": 55, "lost": 0, "gaps": [[435, 2], [438, 10], [503, 40], [544, 2], [549, 1], [552, 2]]}
+      }
+    },
+    "strong-120": {
+      "seed": 73123,
+      "ticks": 480,
+      "count": 2688,
+      "sprites": 4638,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 1806, "maxRun": 77, "near": 1921, "bright": 14721, "reach": 429, "holes": 0, "end": 632, "lit": 420, "runs": 21, "dark": 132, "longest": 50, "fixedDark": 132, "lost": 0, "gaps": [[430, 2], [436, 3], [444, 1], [449, 4], [456, 2], [462, 1], [464, 3], [468, 4], [475, 4], [481, 4], [488, 2], [495, 1], [504, 2], [509, 15], [529, 21], [551, 5], [558, 2], [563, 2], [570, 2], [576, 2], [582, 50]]},
+        "density": {"clip": 13, "maxRun": 2, "near": 120, "bright": 14659, "reach": 429, "holes": 0, "end": 632, "lit": 419, "runs": 21, "dark": 133, "longest": 50, "fixedDark": 133, "lost": 1, "gaps": [[430, 2], [436, 3], [444, 1], [449, 4], [455, 3], [462, 1], [464, 3], [468, 4], [475, 4], [481, 4], [488, 2], [495, 1], [504, 2], [509, 15], [529, 21], [551, 5], [558, 2], [563, 2], [570, 2], [576, 2], [582, 50]]},
+        "axis": {"clip": 14, "maxRun": 2, "near": 121, "bright": 26498, "reach": 532, "holes": 0, "end": 640, "lit": 523, "runs": 6, "dark": 37, "longest": 17, "fixedDark": 34, "lost": 0, "gaps": [[533, 3], [588, 17], [607, 8], [619, 3], [628, 3], [635, 3]]},
+        "local": {"clip": 14, "maxRun": 2, "near": 121, "bright": 26782, "reach": 518, "holes": 0, "end": 632, "lit": 501, "runs": 5, "dark": 51, "longest": 18, "fixedDark": 51, "lost": 0, "gaps": [[519, 1], [533, 9], [588, 18], [607, 17], [626, 6]]}
+      }
+    },
+    "strong-360": {
+      "seed": 73123,
+      "ticks": 720,
+      "count": 2388,
+      "sprites": 4319,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 1614, "maxRun": 52, "near": 1704, "bright": 13715, "reach": 393, "holes": 0, "end": 544, "lit": 357, "runs": 14, "dark": 107, "longest": 27, "fixedDark": 107, "lost": 0, "gaps": [[394, 27], [422, 2], [425, 1], [428, 1], [431, 2], [450, 20], [474, 2], [477, 2], [484, 1], [487, 1], [491, 1], [494, 1], [496, 19], [517, 27]]},
+        "density": {"clip": 16, "maxRun": 3, "near": 40, "bright": 13680, "reach": 392, "holes": 0, "end": 544, "lit": 356, "runs": 14, "dark": 108, "longest": 28, "fixedDark": 108, "lost": 1, "gaps": [[393, 28], [422, 2], [425, 1], [428, 1], [431, 2], [450, 20], [474, 2], [477, 2], [484, 1], [487, 1], [491, 1], [494, 1], [496, 19], [517, 27]]},
+        "axis": {"clip": 16, "maxRun": 3, "near": 40, "bright": 26260, "reach": 499, "holes": 0, "end": 557, "lit": 443, "runs": 8, "dark": 34, "longest": 21, "fixedDark": 28, "lost": 0, "gaps": [[500, 1], [503, 5], [520, 21], [543, 1], [546, 1], [548, 2], [553, 1], [555, 2]]},
+        "local": {"clip": 16, "maxRun": 3, "near": 40, "bright": 26580, "reach": 499, "holes": 0, "end": 557, "lit": 440, "runs": 7, "dark": 37, "longest": 21, "fixedDark": 28, "lost": 0, "gaps": [[500, 1], [503, 5], [520, 21], [543, 1], [546, 1], [548, 6], [555, 2]]}
+      }
+    },
+    "strong-600": {
+      "seed": 73123,
+      "ticks": 960,
+      "count": 2406,
+      "sprites": 4340,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 1768, "maxRun": 80, "near": 1848, "bright": 14345, "reach": 394, "holes": 0, "end": 571, "lit": 410, "runs": 14, "dark": 81, "longest": 31, "fixedDark": 81, "lost": 0, "gaps": [[395, 3], [400, 31], [434, 3], [487, 2], [493, 4], [499, 1], [511, 1], [518, 2], [525, 4], [531, 12], [545, 2], [549, 3], [553, 11], [567, 2]]},
+        "density": {"clip": 17, "maxRun": 2, "near": 131, "bright": 14302, "reach": 394, "holes": 0, "end": 572, "lit": 411, "runs": 14, "dark": 81, "longest": 31, "fixedDark": 81, "lost": 0, "gaps": [[395, 3], [400, 31], [434, 3], [487, 2], [493, 4], [499, 1], [511, 1], [518, 2], [525, 4], [531, 12], [545, 2], [549, 3], [553, 11], [567, 2]]},
+        "axis": {"clip": 17, "maxRun": 2, "near": 132, "bright": 26820, "reach": 532, "holes": 0, "end": 573, "lit": 481, "runs": 4, "dark": 12, "longest": 4, "fixedDark": 12, "lost": 0, "gaps": [[533, 1], [538, 4], [554, 3], [558, 4]]},
+        "local": {"clip": 17, "maxRun": 2, "near": 132, "bright": 27202, "reach": 537, "holes": 0, "end": 573, "lit": 484, "runs": 3, "dark": 9, "longest": 4, "fixedDark": 9, "lost": 0, "gaps": [[538, 4], [556, 1], [558, 4]]}
+      }
+    },
+    "strong-off": {
+      "seed": 73123,
+      "ticks": 360,
+      "count": 0,
+      "sprites": 420,
+      "skyHits": null,
+      "modes": {
+        "add": {"clip": 0, "maxRun": 0, "near": 0, "bright": 880},
+        "density": {"clip": 0, "maxRun": 0, "near": 0, "bright": 880},
+        "axis": {"clip": 0, "maxRun": 0, "near": 0, "bright": 880},
+        "local": {"clip": 0, "maxRun": 0, "near": 0, "bright": 880}
+      }
+    },
+    "weak-0": {
+      "seed": 73123,
+      "ticks": 360,
+      "count": 356,
+      "sprites": 2219,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 270, "maxRun": 26, "near": 290, "bright": 1890, "reach": 89, "holes": 0, "end": 103, "lit": 12, "runs": 2, "dark": 11, "longest": 8, "fixedDark": 11, "lost": 0, "gaps": [[90, 8], [99, 3]]},
+        "density": {"clip": 1, "maxRun": 1, "near": 6, "bright": 1861, "reach": 89, "holes": 0, "end": 103, "lit": 12, "runs": 2, "dark": 11, "longest": 8, "fixedDark": 11, "lost": 0, "gaps": [[90, 8], [99, 3]]},
+        "axis": {"clip": 1, "maxRun": 1, "near": 6, "bright": 3025, "reach": 105, "holes": 0, "end": 123, "lit": 27, "runs": 2, "dark": 16, "longest": 14, "fixedDark": 0, "lost": 0, "gaps": [[106, 14], [121, 2]]},
+        "local": {"clip": 1, "maxRun": 1, "near": 6, "bright": 3116, "reach": 105, "holes": 0, "end": 123, "lit": 27, "runs": 2, "dark": 16, "longest": 14, "fixedDark": 0, "lost": 0, "gaps": [[106, 14], [121, 2]]}
+      }
+    },
+    "weak-12": {
+      "seed": 73123,
+      "ticks": 372,
+      "count": 472,
+      "sprites": 2339,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 310, "maxRun": 25, "near": 323, "bright": 2241, "reach": 93, "holes": 0, "end": 110, "lit": 18, "runs": 2, "dark": 12, "longest": 11, "fixedDark": 12, "lost": 0, "gaps": [[94, 1], [99, 11]]},
+        "density": {"clip": 1, "maxRun": 1, "near": 5, "bright": 2201, "reach": 93, "holes": 0, "end": 110, "lit": 18, "runs": 2, "dark": 12, "longest": 11, "fixedDark": 12, "lost": 0, "gaps": [[94, 1], [99, 11]]},
+        "axis": {"clip": 1, "maxRun": 1, "near": 5, "bright": 3590, "reach": 118, "holes": 0, "end": 118, "lit": 38, "runs": 0, "dark": 0, "longest": 0, "fixedDark": 0, "lost": 0, "gaps": []},
+        "local": {"clip": 1, "maxRun": 1, "near": 5, "bright": 3680, "reach": 118, "holes": 0, "end": 118, "lit": 38, "runs": 0, "dark": 0, "longest": 0, "fixedDark": 0, "lost": 0, "gaps": []}
+      }
+    },
+    "weak-36": {
+      "seed": 73123,
+      "ticks": 396,
+      "count": 625,
+      "sprites": 2490,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 316, "maxRun": 24, "near": 342, "bright": 2750, "reach": 111, "holes": 0, "end": 125, "lit": 43, "runs": 2, "dark": 2, "longest": 1, "fixedDark": 2, "lost": 0, "gaps": [[112, 1], [123, 1]]},
+        "density": {"clip": 3, "maxRun": 1, "near": 5, "bright": 2709, "reach": 111, "holes": 0, "end": 125, "lit": 44, "runs": 1, "dark": 1, "longest": 1, "fixedDark": 1, "lost": 0, "gaps": [[112, 1]]},
+        "axis": {"clip": 3, "maxRun": 1, "near": 5, "bright": 4468, "reach": 155, "holes": 0, "end": 166, "lit": 82, "runs": 3, "dark": 4, "longest": 2, "fixedDark": 0, "lost": 0, "gaps": [[156, 2], [160, 1], [164, 1]]},
+        "local": {"clip": 3, "maxRun": 1, "near": 5, "bright": 4520, "reach": 132, "holes": 0, "end": 169, "lit": 82, "runs": 6, "dark": 7, "longest": 2, "fixedDark": 0, "lost": 0, "gaps": [[133, 2], [137, 1], [157, 1], [160, 1], [164, 1], [167, 1]]}
+      }
+    },
+    "weak-120": {
+      "seed": 73123,
+      "ticks": 480,
+      "count": 632,
+      "sprites": 2490,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 309, "maxRun": 25, "near": 339, "bright": 2363, "reach": 99, "holes": 0, "end": 143, "lit": 44, "runs": 7, "dark": 19, "longest": 8, "fixedDark": 19, "lost": 0, "gaps": [[100, 3], [106, 1], [111, 4], [117, 1], [121, 1], [125, 8], [135, 1]]},
+        "density": {"clip": 2, "maxRun": 1, "near": 5, "bright": 2307, "reach": 99, "holes": 0, "end": 143, "lit": 44, "runs": 7, "dark": 19, "longest": 8, "fixedDark": 19, "lost": 0, "gaps": [[100, 3], [106, 1], [111, 4], [117, 1], [121, 1], [125, 8], [135, 1]]},
+        "axis": {"clip": 2, "maxRun": 1, "near": 5, "bright": 4121, "reach": 150, "holes": 0, "end": 160, "lit": 77, "runs": 2, "dark": 3, "longest": 2, "fixedDark": 0, "lost": 0, "gaps": [[151, 1], [157, 2]]},
+        "local": {"clip": 2, "maxRun": 1, "near": 5, "bright": 4220, "reach": 156, "holes": 0, "end": 160, "lit": 78, "runs": 1, "dark": 2, "longest": 2, "fixedDark": 0, "lost": 0, "gaps": [[157, 2]]}
+      }
+    },
+    "weak-360": {
+      "seed": 73123,
+      "ticks": 720,
+      "count": 598,
+      "sprites": 2459,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 290, "maxRun": 23, "near": 312, "bright": 2271, "reach": 101, "holes": 0, "end": 221, "lit": 39, "runs": 3, "dark": 102, "longest": 99, "fixedDark": 102, "lost": 0, "gaps": [[102, 1], [105, 2], [122, 99]]},
+        "density": {"clip": 2, "maxRun": 1, "near": 7, "bright": 2217, "reach": 101, "holes": 0, "end": 221, "lit": 39, "runs": 3, "dark": 102, "longest": 99, "fixedDark": 102, "lost": 0, "gaps": [[102, 1], [105, 2], [122, 99]]},
+        "axis": {"clip": 2, "maxRun": 1, "near": 7, "bright": 4132, "reach": 141, "holes": 0, "end": 221, "lit": 71, "runs": 6, "dark": 70, "longest": 36, "fixedDark": 70, "lost": 0, "gaps": [[142, 5], [149, 1], [152, 1], [155, 1], [158, 26], [185, 36]]},
+        "local": {"clip": 2, "maxRun": 1, "near": 7, "bright": 4216, "reach": 141, "holes": 0, "end": 221, "lit": 73, "runs": 6, "dark": 68, "longest": 59, "fixedDark": 68, "lost": 0, "gaps": [[142, 5], [149, 1], [152, 1], [155, 1], [158, 1], [162, 59]]}
+      }
+    },
+    "weak-600": {
+      "seed": 73123,
+      "ticks": 960,
+      "count": 587,
+      "sprites": 2451,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 295, "maxRun": 22, "near": 322, "bright": 2409, "reach": 96, "holes": 0, "end": 196, "lit": 38, "runs": 5, "dark": 78, "longest": 29, "fixedDark": 78, "lost": 0, "gaps": [[97, 3], [114, 29], [146, 27], [175, 17], [193, 2]]},
+        "density": {"clip": 1, "maxRun": 1, "near": 6, "bright": 2351, "reach": 96, "holes": 0, "end": 196, "lit": 37, "runs": 5, "dark": 79, "longest": 29, "fixedDark": 79, "lost": 1, "gaps": [[97, 3], [114, 29], [146, 28], [175, 17], [193, 2]]},
+        "axis": {"clip": 2, "maxRun": 1, "near": 7, "bright": 3993, "reach": 132, "holes": 0, "end": 196, "lit": 69, "runs": 4, "dark": 47, "longest": 22, "fixedDark": 47, "lost": 0, "gaps": [[133, 6], [150, 22], [175, 17], [193, 2]]},
+        "local": {"clip": 1, "maxRun": 1, "near": 7, "bright": 4032, "reach": 131, "holes": 0, "end": 196, "lit": 68, "runs": 4, "dark": 48, "longest": 22, "fixedDark": 48, "lost": 0, "gaps": [[132, 7], [150, 22], [175, 17], [193, 2]]}
+      }
+    },
+    "weak-off": {
+      "seed": 73123,
+      "ticks": 360,
+      "count": 0,
+      "sprites": 420,
+      "skyHits": null,
+      "modes": {
+        "add": {"clip": 0, "maxRun": 0, "near": 0, "bright": 879},
+        "density": {"clip": 0, "maxRun": 0, "near": 0, "bright": 879},
+        "axis": {"clip": 0, "maxRun": 0, "near": 0, "bright": 879},
+        "local": {"clip": 0, "maxRun": 0, "near": 0, "bright": 879}
+      }
+    },
+    "D2-0": {
+      "seed": 73123,
+      "ticks": 360,
+      "count": 1950,
+      "sprites": 3858,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 2037, "maxRun": 64, "near": 2141, "bright": 14828, "reach": 331, "holes": 0, "end": 498, "lit": 261, "runs": 4, "dark": 157, "longest": 125, "fixedDark": 157, "lost": 0, "gaps": [[332, 10], [343, 21], [369, 1], [371, 125]]},
+        "density": {"clip": 209, "maxRun": 8, "near": 445, "bright": 14827, "reach": 331, "holes": 0, "end": 498, "lit": 260, "runs": 3, "dark": 158, "longest": 125, "fixedDark": 158, "lost": 1, "gaps": [[332, 32], [369, 1], [371, 125]]},
+        "axis": {"clip": 209, "maxRun": 8, "near": 445, "bright": 23685, "reach": 371, "holes": 0, "end": 637, "lit": 334, "runs": 13, "dark": 223, "longest": 128, "fixedDark": 95, "lost": 0, "gaps": [[372, 2], [375, 2], [378, 1], [380, 1], [382, 2], [385, 9], [396, 2], [400, 20], [424, 1], [427, 1], [441, 39], [481, 15], [499, 128]]},
+        "local": {"clip": 209, "maxRun": 8, "near": 445, "bright": 23711, "reach": 374, "holes": 0, "end": 498, "lit": 317, "runs": 11, "dark": 101, "longest": 57, "fixedDark": 101, "lost": 0, "gaps": [[375, 1], [378, 1], [380, 1], [382, 2], [385, 9], [395, 3], [400, 23], [424, 2], [427, 1], [436, 1], [439, 57]]}
+      }
+    },
+    "D2-12": {
+      "seed": 73123,
+      "ticks": 372,
+      "count": 2331,
+      "sprites": 4255,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 2407, "maxRun": 65, "near": 2501, "bright": 16246, "reach": 377, "holes": 0, "end": 464, "lit": 326, "runs": 7, "dark": 58, "longest": 26, "fixedDark": 58, "lost": 0, "gaps": [[378, 19], [411, 8], [420, 26], [447, 1], [450, 1], [459, 1], [462, 2]]},
+        "density": {"clip": 317, "maxRun": 17, "near": 651, "bright": 16263, "reach": 377, "holes": 0, "end": 464, "lit": 326, "runs": 7, "dark": 58, "longest": 26, "fixedDark": 58, "lost": 0, "gaps": [[378, 19], [411, 8], [420, 26], [447, 1], [450, 1], [459, 1], [462, 2]]},
+        "axis": {"clip": 317, "maxRun": 17, "near": 651, "bright": 26406, "reach": 421, "holes": 0, "end": 604, "lit": 372, "runs": 3, "dark": 152, "longest": 130, "fixedDark": 20, "lost": 0, "gaps": [[422, 20], [469, 130], [601, 2]]},
+        "local": {"clip": 317, "maxRun": 17, "near": 651, "bright": 26642, "reach": 421, "holes": 0, "end": 468, "lit": 368, "runs": 1, "dark": 20, "longest": 20, "fixedDark": 20, "lost": 0, "gaps": [[422, 20]]}
+      }
+    },
+    "D2-36": {
+      "seed": 73123,
+      "ticks": 396,
+      "count": 2846,
+      "sprites": 4789,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 3234, "maxRun": 72, "near": 3472, "bright": 21195, "reach": 419, "holes": 0, "end": 476, "lit": 342, "runs": 2, "dark": 54, "longest": 52, "fixedDark": 54, "lost": 0, "gaps": [[420, 52], [474, 2]]},
+        "density": {"clip": 360, "maxRun": 16, "near": 695, "bright": 21203, "reach": 419, "holes": 0, "end": 476, "lit": 342, "runs": 2, "dark": 54, "longest": 52, "fixedDark": 54, "lost": 0, "gaps": [[420, 52], [474, 2]]},
+        "axis": {"clip": 360, "maxRun": 16, "near": 695, "bright": 30938, "reach": 437, "holes": 0, "end": 483, "lit": 376, "runs": 1, "dark": 27, "longest": 27, "fixedDark": 27, "lost": 0, "gaps": [[438, 27]]},
+        "local": {"clip": 360, "maxRun": 16, "near": 695, "bright": 31058, "reach": 437, "holes": 0, "end": 483, "lit": 376, "runs": 1, "dark": 27, "longest": 27, "fixedDark": 27, "lost": 0, "gaps": [[438, 27]]}
+      }
+    },
+    "D2-120": {
+      "seed": 73123,
+      "ticks": 480,
+      "count": 3487,
+      "sprites": 5463,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 2589, "maxRun": 93, "near": 2736, "bright": 23051, "reach": 449, "holes": 0, "end": 598, "lit": 399, "runs": 6, "dark": 119, "longest": 104, "fixedDark": 119, "lost": 0, "gaps": [[450, 1], [452, 10], [463, 1], [480, 104], [588, 2], [595, 1]]},
+        "density": {"clip": 243, "maxRun": 17, "near": 645, "bright": 23085, "reach": 449, "holes": 0, "end": 598, "lit": 399, "runs": 6, "dark": 119, "longest": 104, "fixedDark": 119, "lost": 0, "gaps": [[450, 1], [452, 10], [463, 1], [480, 104], [588, 2], [595, 1]]},
+        "axis": {"clip": 243, "maxRun": 17, "near": 646, "bright": 41171, "reach": 502, "holes": 0, "end": 605, "lit": 454, "runs": 6, "dark": 71, "longest": 29, "fixedDark": 69, "lost": 0, "gaps": [[503, 10], [514, 4], [519, 2], [522, 24], [551, 29], [601, 2]]},
+        "local": {"clip": 243, "maxRun": 17, "near": 646, "bright": 37473, "reach": 487, "holes": 0, "end": 598, "lit": 424, "runs": 4, "dark": 94, "longest": 90, "fixedDark": 94, "lost": 0, "gaps": [[488, 1], [494, 90], [588, 2], [595, 1]]}
+      }
+    },
+    "D2-360": {
+      "seed": 73123,
+      "ticks": 720,
+      "count": 3178,
+      "sprites": 5139,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 2361, "maxRun": 62, "near": 2490, "bright": 24156, "reach": 459, "holes": 0, "end": 635, "lit": 434, "runs": 6, "dark": 121, "longest": 61, "fixedDark": 121, "lost": 0, "gaps": [[460, 1], [463, 1], [506, 1], [514, 54], [570, 61], [632, 3]]},
+        "density": {"clip": 103, "maxRun": 4, "near": 410, "bright": 24203, "reach": 459, "holes": 0, "end": 635, "lit": 434, "runs": 6, "dark": 121, "longest": 61, "fixedDark": 121, "lost": 0, "gaps": [[460, 1], [463, 1], [506, 1], [514, 54], [570, 61], [632, 3]]},
+        "axis": {"clip": 103, "maxRun": 4, "near": 410, "bright": 37773, "reach": 525, "holes": 0, "end": 638, "lit": 454, "runs": 6, "dark": 104, "longest": 58, "fixedDark": 102, "lost": 0, "gaps": [[526, 40], [567, 1], [570, 58], [629, 2], [633, 1], [636, 2]]},
+        "local": {"clip": 103, "maxRun": 4, "near": 410, "bright": 35942, "reach": 514, "holes": 0, "end": 635, "lit": 441, "runs": 5, "dark": 114, "longest": 61, "fixedDark": 114, "lost": 0, "gaps": [[515, 4], [521, 3], [525, 43], [570, 61], [632, 3]]}
+      }
+    },
+    "D2-600": {
+      "seed": 73123,
+      "ticks": 960,
+      "count": 3176,
+      "sprites": 5118,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 2534, "maxRun": 100, "near": 2644, "bright": 23299, "reach": 485, "holes": 0, "end": 554, "lit": 444, "runs": 3, "dark": 30, "longest": 14, "fixedDark": 30, "lost": 0, "gaps": [[486, 14], [529, 14], [546, 2]]},
+        "density": {"clip": 314, "maxRun": 15, "near": 648, "bright": 23327, "reach": 485, "holes": 0, "end": 554, "lit": 446, "runs": 3, "dark": 28, "longest": 14, "fixedDark": 28, "lost": 0, "gaps": [[486, 14], [529, 12], [546, 2]]},
+        "axis": {"clip": 314, "maxRun": 15, "near": 649, "bright": 37454, "reach": 562, "holes": 0, "end": 615, "lit": 489, "runs": 4, "dark": 46, "longest": 21, "fixedDark": 0, "lost": 0, "gaps": [[563, 4], [569, 21], [593, 7], [601, 14]]},
+        "local": {"clip": 314, "maxRun": 15, "near": 649, "bright": 35359, "reach": 531, "holes": 0, "end": 554, "lit": 465, "runs": 1, "dark": 9, "longest": 9, "fixedDark": 9, "lost": 0, "gaps": [[532, 9]]}
+      }
+    },
+    "D2-off": {
+      "seed": 73123,
+      "ticks": 360,
+      "count": 0,
+      "sprites": 420,
+      "skyHits": null,
+      "modes": {
+        "add": {"clip": 0, "maxRun": 0, "near": 0, "bright": 880},
+        "density": {"clip": 0, "maxRun": 0, "near": 0, "bright": 880},
+        "axis": {"clip": 0, "maxRun": 0, "near": 0, "bright": 880},
+        "local": {"clip": 0, "maxRun": 0, "near": 0, "bright": 880}
+      }
+    },
+    "D1-0": {
+      "seed": 34705,
+      "ticks": 360,
+      "count": 3240,
+      "sprites": 8721,
+      "skyHits": null,
+      "modes": {
+        "add": {"clip": 309, "maxRun": 8, "near": 338, "bright": 16963},
+        "density": {"clip": 309, "maxRun": 8, "near": 338, "bright": 16963},
+        "axis": {"clip": 309, "maxRun": 8, "near": 338, "bright": 16963},
+        "local": {"clip": 309, "maxRun": 8, "near": 338, "bright": 16963}
+      }
+    },
+    "D1-12": {
+      "seed": 34705,
+      "ticks": 372,
+      "count": 3672,
+      "sprites": 9175,
+      "skyHits": null,
+      "modes": {
+        "add": {"clip": 646, "maxRun": 13, "near": 713, "bright": 17247},
+        "density": {"clip": 646, "maxRun": 13, "near": 713, "bright": 17247},
+        "axis": {"clip": 646, "maxRun": 13, "near": 713, "bright": 17247},
+        "local": {"clip": 646, "maxRun": 13, "near": 713, "bright": 17247}
+      }
+    },
+    "D1-36": {
+      "seed": 34705,
+      "ticks": 396,
+      "count": 4271,
+      "sprites": 9793,
+      "skyHits": null,
+      "modes": {
+        "add": {"clip": 926, "maxRun": 15, "near": 1045, "bright": 20087},
+        "density": {"clip": 926, "maxRun": 15, "near": 1045, "bright": 20087},
+        "axis": {"clip": 926, "maxRun": 15, "near": 1045, "bright": 20087},
+        "local": {"clip": 926, "maxRun": 15, "near": 1045, "bright": 20087}
+      }
+    },
+    "D1-120": {
+      "seed": 34705,
+      "ticks": 480,
+      "count": 5376,
+      "sprites": 10918,
+      "skyHits": null,
+      "modes": {
+        "add": {"clip": 828, "maxRun": 18, "near": 923, "bright": 21263},
+        "density": {"clip": 828, "maxRun": 18, "near": 923, "bright": 21263},
+        "axis": {"clip": 828, "maxRun": 18, "near": 923, "bright": 21263},
+        "local": {"clip": 828, "maxRun": 18, "near": 923, "bright": 21263}
+      }
+    },
+    "D1-360": {
+      "seed": 34705,
+      "ticks": 720,
+      "count": 5319,
+      "sprites": 10869,
+      "skyHits": null,
+      "modes": {
+        "add": {"clip": 1007, "maxRun": 11, "near": 1137, "bright": 22429},
+        "density": {"clip": 1007, "maxRun": 11, "near": 1137, "bright": 22429},
+        "axis": {"clip": 1007, "maxRun": 11, "near": 1137, "bright": 22429},
+        "local": {"clip": 1007, "maxRun": 11, "near": 1137, "bright": 22429}
+      }
+    },
+    "D1-600": {
+      "seed": 34705,
+      "ticks": 960,
+      "count": 5270,
+      "sprites": 10811,
+      "skyHits": null,
+      "modes": {
+        "add": {"clip": 781, "maxRun": 16, "near": 880, "bright": 19962},
+        "density": {"clip": 781, "maxRun": 16, "near": 880, "bright": 19962},
+        "axis": {"clip": 781, "maxRun": 16, "near": 880, "bright": 19962},
+        "local": {"clip": 781, "maxRun": 16, "near": 880, "bright": 19962}
+      }
+    },
+    "D3-0": {
+      "seed": 91827,
+      "ticks": 360,
+      "count": 1240,
+      "sprites": 4509,
+      "skyHits": null,
+      "modes": {
+        "add": {"clip": 2893, "maxRun": 53, "near": 3137, "bright": 13176},
+        "density": {"clip": 2893, "maxRun": 53, "near": 3137, "bright": 13176},
+        "axis": {"clip": 2893, "maxRun": 53, "near": 3137, "bright": 13176},
+        "local": {"clip": 2893, "maxRun": 53, "near": 3137, "bright": 13176}
+      }
+    },
+    "D3-12": {
+      "seed": 91827,
+      "ticks": 372,
+      "count": 1348,
+      "sprites": 4635,
+      "skyHits": null,
+      "modes": {
+        "add": {"clip": 2445, "maxRun": 60, "near": 2607, "bright": 11994},
+        "density": {"clip": 2445, "maxRun": 60, "near": 2607, "bright": 11994},
+        "axis": {"clip": 2445, "maxRun": 60, "near": 2607, "bright": 11994},
+        "local": {"clip": 2445, "maxRun": 60, "near": 2607, "bright": 11994}
+      }
+    },
+    "D3-36": {
+      "seed": 91827,
+      "ticks": 396,
+      "count": 1476,
+      "sprites": 4780,
+      "skyHits": null,
+      "modes": {
+        "add": {"clip": 2968, "maxRun": 54, "near": 3201, "bright": 13928},
+        "density": {"clip": 2968, "maxRun": 54, "near": 3201, "bright": 13928},
+        "axis": {"clip": 2968, "maxRun": 54, "near": 3201, "bright": 13928},
+        "local": {"clip": 2968, "maxRun": 54, "near": 3201, "bright": 13928}
+      }
+    },
+    "D3-120": {
+      "seed": 91827,
+      "ticks": 480,
+      "count": 1722,
+      "sprites": 5057,
+      "skyHits": null,
+      "modes": {
+        "add": {"clip": 5756, "maxRun": 83, "near": 6015, "bright": 14893},
+        "density": {"clip": 5756, "maxRun": 83, "near": 6015, "bright": 14893},
+        "axis": {"clip": 5756, "maxRun": 83, "near": 6015, "bright": 14893},
+        "local": {"clip": 5756, "maxRun": 83, "near": 6015, "bright": 14893}
+      }
+    },
+    "D3-360": {
+      "seed": 91827,
+      "ticks": 720,
+      "count": 2161,
+      "sprites": 5564,
+      "skyHits": null,
+      "modes": {
+        "add": {"clip": 8761, "maxRun": 110, "near": 9124, "bright": 16109},
+        "density": {"clip": 8761, "maxRun": 110, "near": 9124, "bright": 16109},
+        "axis": {"clip": 8761, "maxRun": 110, "near": 9124, "bright": 16109},
+        "local": {"clip": 8761, "maxRun": 110, "near": 9124, "bright": 16109}
+      }
+    },
+    "D3-600": {
+      "seed": 91827,
+      "ticks": 960,
+      "count": 2112,
+      "sprites": 5501,
+      "skyHits": null,
+      "modes": {
+        "add": {"clip": 7883, "maxRun": 94, "near": 8252, "bright": 15904},
+        "density": {"clip": 7883, "maxRun": 94, "near": 8252, "bright": 15904},
+        "axis": {"clip": 7883, "maxRun": 94, "near": 8252, "bright": 15904},
+        "local": {"clip": 7883, "maxRun": 94, "near": 8252, "bright": 15904}
+      }
+    }
+  },
+  "extra": {
+    "72122-24": {
+      "seed": 72122,
+      "ticks": 384,
+      "count": 2066,
+      "sprites": 3986,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 2023, "maxRun": 69, "near": 2170, "bright": 12928, "reach": 357, "holes": 0, "end": 485, "lit": 332, "runs": 11, "dark": 73, "longest": 19, "fixedDark": 73, "lost": 0, "gaps": [[358, 1], [361, 5], [397, 13], [411, 6], [418, 9], [428, 2], [431, 19], [453, 2], [460, 1], [467, 1], [469, 14]]},
+        "density": {"clip": 33, "maxRun": 5, "near": 177, "bright": 12888, "reach": 357, "holes": 0, "end": 485, "lit": 330, "runs": 9, "dark": 75, "longest": 32, "fixedDark": 75, "lost": 2, "gaps": [[358, 1], [361, 5], [397, 13], [411, 6], [418, 32], [453, 2], [460, 1], [467, 1], [469, 14]]},
+        "axis": {"clip": 33, "maxRun": 5, "near": 177, "bright": 23988, "reach": 473, "holes": 0, "end": 637, "lit": 410, "runs": 4, "dark": 147, "longest": 137, "fixedDark": 1, "lost": 0, "gaps": [[474, 1], [489, 137], [627, 6], [634, 3]]},
+        "local": {"clip": 33, "maxRun": 5, "near": 177, "bright": 24207, "reach": 473, "holes": 0, "end": 489, "lit": 408, "runs": 1, "dark": 1, "longest": 1, "fixedDark": 1, "lost": 0, "gaps": [[474, 1]]}
+      }
+    },
+    "72122-60": {
+      "seed": 72122,
+      "ticks": 420,
+      "count": 2573,
+      "sprites": 4511,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 1617, "maxRun": 66, "near": 1687, "bright": 17441, "reach": 436, "holes": 0, "end": 606, "lit": 416, "runs": 17, "dark": 110, "longest": 34, "fixedDark": 110, "lost": 0, "gaps": [[437, 10], [448, 12], [461, 2], [466, 1], [470, 2], [476, 1], [483, 1], [487, 34], [523, 2], [527, 3], [532, 2], [536, 3], [542, 1], [552, 30], [587, 3], [593, 2], [604, 1]]},
+        "density": {"clip": 18, "maxRun": 3, "near": 64, "bright": 17417, "reach": 436, "holes": 0, "end": 606, "lit": 419, "runs": 15, "dark": 107, "longest": 34, "fixedDark": 107, "lost": 0, "gaps": [[437, 10], [448, 12], [461, 2], [466, 1], [483, 1], [487, 34], [523, 2], [527, 3], [532, 2], [536, 3], [542, 1], [552, 30], [587, 3], [593, 2], [604, 1]]},
+        "axis": {"clip": 18, "maxRun": 3, "near": 64, "bright": 30343, "reach": 487, "holes": 0, "end": 636, "lit": 490, "runs": 5, "dark": 66, "longest": 24, "fixedDark": 42, "lost": 0, "gaps": [[488, 1], [491, 13], [505, 5], [557, 23], [611, 24]]},
+        "local": {"clip": 18, "maxRun": 3, "near": 64, "bright": 30677, "reach": 487, "holes": 0, "end": 607, "lit": 483, "runs": 4, "dark": 44, "longest": 25, "fixedDark": 44, "lost": 0, "gaps": [[488, 1], [491, 10], [504, 8], [557, 25]]}
+      }
+    },
+    "72122-90": {
+      "seed": 72122,
+      "ticks": 450,
+      "count": 2724,
+      "sprites": 4677,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 1604, "maxRun": 76, "near": 1698, "bright": 14607, "reach": 431, "holes": 0, "end": 549, "lit": 413, "runs": 10, "dark": 56, "longest": 36, "fixedDark": 56, "lost": 0, "gaps": [[432, 1], [449, 1], [460, 1], [471, 2], [477, 2], [482, 5], [496, 4], [501, 36], [538, 3], [545, 1]]},
+        "density": {"clip": 18, "maxRun": 2, "near": 46, "bright": 14556, "reach": 431, "holes": 0, "end": 549, "lit": 412, "runs": 10, "dark": 57, "longest": 36, "fixedDark": 57, "lost": 1, "gaps": [[432, 1], [449, 1], [460, 1], [471, 2], [477, 2], [482, 5], [495, 5], [501, 36], [538, 3], [545, 1]]},
+        "axis": {"clip": 18, "maxRun": 2, "near": 46, "bright": 27261, "reach": 509, "holes": 0, "end": 604, "lit": 473, "runs": 4, "dark": 51, "longest": 33, "fixedDark": 8, "lost": 0, "gaps": [[510, 8], [555, 6], [564, 33], [600, 4]]},
+        "local": {"clip": 18, "maxRun": 2, "near": 46, "bright": 27569, "reach": 509, "holes": 0, "end": 604, "lit": 463, "runs": 5, "dark": 61, "longest": 36, "fixedDark": 15, "lost": 0, "gaps": [[510, 13], [528, 2], [555, 6], [562, 36], [600, 4]]}
+      }
+    },
+    "72122-180": {
+      "seed": 72122,
+      "ticks": 540,
+      "count": 2392,
+      "sprites": 4319,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 1557, "maxRun": 76, "near": 1629, "bright": 14074, "reach": 424, "holes": 0, "end": 609, "lit": 413, "runs": 16, "dark": 116, "longest": 28, "fixedDark": 116, "lost": 0, "gaps": [[425, 1], [431, 4], [438, 9], [452, 10], [466, 3], [475, 3], [480, 2], [486, 5], [510, 8], [522, 6], [530, 5], [539, 7], [548, 5], [554, 16], [573, 4], [580, 28]]},
+        "density": {"clip": 7, "maxRun": 1, "near": 49, "bright": 14015, "reach": 424, "holes": 0, "end": 609, "lit": 414, "runs": 16, "dark": 115, "longest": 28, "fixedDark": 115, "lost": 1, "gaps": [[425, 1], [431, 4], [439, 8], [452, 10], [466, 4], [475, 3], [480, 2], [486, 5], [510, 8], [522, 6], [530, 5], [539, 7], [548, 5], [554, 16], [574, 3], [580, 28]]},
+        "axis": {"clip": 8, "maxRun": 1, "near": 50, "bright": 26241, "reach": 522, "holes": 0, "end": 610, "lit": 487, "runs": 9, "dark": 43, "longest": 13, "fixedDark": 43, "lost": 0, "gaps": [[523, 2], [540, 5], [549, 3], [555, 4], [562, 7], [575, 1], [581, 1], [587, 13], [601, 7]]},
+        "local": {"clip": 8, "maxRun": 1, "near": 50, "bright": 26632, "reach": 523, "holes": 0, "end": 609, "lit": 484, "runs": 8, "dark": 45, "longest": 21, "fixedDark": 45, "lost": 0, "gaps": [[524, 1], [541, 4], [549, 3], [555, 4], [562, 7], [575, 2], [581, 3], [587, 21]]}
+      }
+    },
+    "72122-240": {
+      "seed": 72122,
+      "ticks": 600,
+      "count": 2380,
+      "sprites": 4317,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 1663, "maxRun": 76, "near": 1752, "bright": 13792, "reach": 415, "holes": 0, "end": 607, "lit": 365, "runs": 9, "dark": 162, "longest": 78, "fixedDark": 162, "lost": 0, "gaps": [[416, 33], [463, 27], [491, 3], [497, 5], [504, 78], [583, 4], [588, 9], [600, 1], [604, 2]]},
+        "density": {"clip": 15, "maxRun": 2, "near": 123, "bright": 13751, "reach": 415, "holes": 0, "end": 607, "lit": 365, "runs": 9, "dark": 162, "longest": 78, "fixedDark": 162, "lost": 0, "gaps": [[416, 33], [463, 27], [491, 3], [497, 5], [504, 78], [583, 4], [588, 9], [600, 1], [604, 2]]},
+        "axis": {"clip": 15, "maxRun": 2, "near": 123, "bright": 26484, "reach": 467, "holes": 0, "end": 612, "lit": 441, "runs": 13, "dark": 91, "longest": 52, "fixedDark": 88, "lost": 0, "gaps": [[468, 21], [492, 1], [516, 2], [519, 2], [522, 1], [524, 1], [527, 1], [529, 52], [584, 2], [590, 2], [594, 2], [605, 1], [609, 3]]},
+        "local": {"clip": 15, "maxRun": 2, "near": 123, "bright": 26767, "reach": 469, "holes": 0, "end": 612, "lit": 441, "runs": 11, "dark": 91, "longest": 53, "fixedDark": 87, "lost": 0, "gaps": [[470, 19], [520, 1], [522, 1], [524, 1], [527, 1], [529, 53], [584, 2], [590, 6], [600, 1], [604, 2], [608, 4]]}
+      }
+    },
+    "72122-480": {
+      "seed": 72122,
+      "ticks": 840,
+      "count": 2422,
+      "sprites": 4346,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 1676, "maxRun": 72, "near": 1751, "bright": 13975, "reach": 441, "holes": 0, "end": 584, "lit": 384, "runs": 8, "dark": 120, "longest": 39, "fixedDark": 120, "lost": 0, "gaps": [[442, 6], [449, 16], [468, 38], [513, 16], [532, 1], [537, 1], [540, 39], [581, 3]]},
+        "density": {"clip": 17, "maxRun": 2, "near": 84, "bright": 13934, "reach": 441, "holes": 0, "end": 584, "lit": 384, "runs": 8, "dark": 120, "longest": 39, "fixedDark": 120, "lost": 0, "gaps": [[442, 6], [449, 16], [468, 38], [513, 16], [532, 1], [537, 1], [540, 39], [581, 3]]},
+        "axis": {"clip": 17, "maxRun": 2, "near": 84, "bright": 26987, "reach": 516, "holes": 0, "end": 635, "lit": 473, "runs": 4, "dark": 82, "longest": 48, "fixedDark": 34, "lost": 0, "gaps": [[517, 1], [543, 32], [577, 1], [587, 48]]},
+        "local": {"clip": 17, "maxRun": 2, "near": 84, "bright": 27193, "reach": 516, "holes": 0, "end": 586, "lit": 469, "runs": 5, "dark": 37, "longest": 32, "fixedDark": 37, "lost": 0, "gaps": [[517, 1], [522, 1], [527, 2], [543, 32], [577, 1]]}
+      }
+    },
+    "91827-24": {
+      "seed": 91827,
+      "ticks": 384,
+      "count": 2084,
+      "sprites": 3996,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 1979, "maxRun": 64, "near": 2142, "bright": 12742, "reach": 338, "holes": 0, "end": 541, "lit": 296, "runs": 15, "dark": 165, "longest": 51, "fixedDark": 165, "lost": 0, "gaps": [[339, 2], [342, 20], [363, 1], [370, 34], [420, 1], [422, 2], [426, 1], [428, 2], [431, 6], [438, 2], [442, 2], [445, 51], [498, 5], [504, 33], [538, 3]]},
+        "density": {"clip": 34, "maxRun": 7, "near": 163, "bright": 12687, "reach": 338, "holes": 0, "end": 541, "lit": 296, "runs": 15, "dark": 165, "longest": 51, "fixedDark": 165, "lost": 0, "gaps": [[339, 2], [342, 20], [363, 1], [370, 34], [420, 1], [422, 2], [426, 1], [428, 2], [431, 6], [438, 2], [442, 2], [445, 51], [498, 5], [504, 33], [538, 3]]},
+        "axis": {"clip": 34, "maxRun": 7, "near": 163, "bright": 23401, "reach": 456, "holes": 0, "end": 580, "lit": 410, "runs": 15, "dark": 90, "longest": 29, "fixedDark": 60, "lost": 0, "gaps": [[457, 2], [460, 29], [491, 1], [495, 1], [498, 1], [502, 1], [504, 2], [508, 2], [511, 21], [542, 2], [545, 2], [548, 1], [552, 18], [571, 2], [575, 5]]},
+        "local": {"clip": 34, "maxRun": 7, "near": 163, "bright": 23636, "reach": 456, "holes": 0, "end": 580, "lit": 417, "runs": 20, "dark": 83, "longest": 21, "fixedDark": 53, "lost": 0, "gaps": [[457, 2], [461, 2], [464, 1], [467, 1], [469, 11], [481, 2], [484, 5], [491, 1], [495, 1], [498, 1], [502, 1], [504, 2], [508, 2], [511, 21], [542, 2], [545, 2], [548, 1], [552, 18], [571, 2], [575, 5]]}
+      }
+    },
+    "91827-60": {
+      "seed": 91827,
+      "ticks": 420,
+      "count": 2573,
+      "sprites": 4502,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 1607, "maxRun": 68, "near": 1693, "bright": 16795, "reach": 464, "holes": 0, "end": 564, "lit": 442, "runs": 8, "dark": 42, "longest": 20, "fixedDark": 42, "lost": 0, "gaps": [[465, 13], [479, 3], [485, 1], [502, 1], [515, 1], [520, 1], [524, 20], [561, 2]]},
+        "density": {"clip": 17, "maxRun": 2, "near": 61, "bright": 16769, "reach": 464, "holes": 0, "end": 564, "lit": 444, "runs": 8, "dark": 40, "longest": 20, "fixedDark": 40, "lost": 0, "gaps": [[465, 13], [481, 1], [485, 1], [502, 1], [515, 1], [520, 1], [524, 20], [561, 2]]},
+        "axis": {"clip": 17, "maxRun": 2, "near": 61, "bright": 31734, "reach": 570, "holes": 0, "end": 618, "lit": 503, "runs": 2, "dark": 35, "longest": 32, "fixedDark": 0, "lost": 0, "gaps": [[571, 32], [604, 3]]},
+        "local": {"clip": 17, "maxRun": 2, "near": 61, "bright": 31835, "reach": 570, "holes": 0, "end": 614, "lit": 496, "runs": 2, "dark": 38, "longest": 37, "fixedDark": 0, "lost": 0, "gaps": [[571, 37], [611, 1]]}
+      }
+    },
+    "91827-90": {
+      "seed": 91827,
+      "ticks": 450,
+      "count": 2745,
+      "sprites": 4684,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 1608, "maxRun": 75, "near": 1687, "bright": 14649, "reach": 408, "holes": 0, "end": 623, "lit": 397, "runs": 12, "dark": 146, "longest": 31, "fixedDark": 146, "lost": 0, "gaps": [[409, 3], [413, 3], [458, 4], [471, 3], [478, 13], [494, 27], [525, 30], [556, 6], [563, 18], [582, 5], [588, 31], [620, 3]]},
+        "density": {"clip": 18, "maxRun": 2, "near": 42, "bright": 14588, "reach": 408, "holes": 0, "end": 623, "lit": 397, "runs": 12, "dark": 146, "longest": 31, "fixedDark": 146, "lost": 0, "gaps": [[409, 3], [413, 3], [458, 4], [471, 3], [478, 13], [494, 27], [525, 30], [556, 6], [563, 18], [582, 5], [588, 31], [620, 3]]},
+        "axis": {"clip": 18, "maxRun": 2, "near": 42, "bright": 27652, "reach": 500, "holes": 0, "end": 638, "lit": 504, "runs": 13, "dark": 54, "longest": 15, "fixedDark": 43, "lost": 0, "gaps": [[501, 5], [507, 1], [512, 2], [528, 15], [545, 2], [552, 1], [559, 1], [572, 2], [577, 1], [597, 1], [608, 11], [621, 1], [626, 11]]},
+        "local": {"clip": 18, "maxRun": 2, "near": 42, "bright": 27906, "reach": 500, "holes": 0, "end": 623, "lit": 473, "runs": 14, "dark": 70, "longest": 19, "fixedDark": 70, "lost": 0, "gaps": [[501, 6], [510, 4], [528, 19], [551, 2], [559, 1], [566, 2], [570, 4], [575, 3], [584, 2], [589, 5], [596, 3], [601, 4], [607, 12], [620, 3]]}
+      }
+    },
+    "91827-180": {
+      "seed": 91827,
+      "ticks": 540,
+      "count": 2429,
+      "sprites": 4357,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 1592, "maxRun": 80, "near": 1672, "bright": 14316, "reach": 418, "holes": 0, "end": 586, "lit": 379, "runs": 12, "dark": 127, "longest": 31, "fixedDark": 127, "lost": 0, "gaps": [[419, 18], [439, 2], [452, 3], [456, 18], [479, 31], [517, 3], [524, 15], [541, 5], [549, 4], [554, 6], [561, 5], [567, 17]]},
+        "density": {"clip": 7, "maxRun": 1, "near": 42, "bright": 14235, "reach": 419, "holes": 0, "end": 586, "lit": 380, "runs": 12, "dark": 126, "longest": 31, "fixedDark": 126, "lost": 0, "gaps": [[420, 17], [439, 2], [452, 3], [456, 18], [479, 31], [517, 3], [524, 15], [541, 5], [549, 4], [554, 6], [561, 5], [567, 17]]},
+        "axis": {"clip": 7, "maxRun": 1, "near": 43, "bright": 25886, "reach": 487, "holes": 0, "end": 597, "lit": 489, "runs": 10, "dark": 28, "longest": 8, "fixedDark": 20, "lost": 0, "gaps": [[488, 6], [500, 1], [525, 1], [530, 2], [535, 4], [545, 1], [552, 1], [573, 2], [580, 2], [588, 8]]},
+        "local": {"clip": 7, "maxRun": 1, "near": 43, "bright": 26235, "reach": 487, "holes": 0, "end": 596, "lit": 482, "runs": 9, "dark": 34, "longest": 9, "fixedDark": 25, "lost": 0, "gaps": [[488, 6], [530, 2], [536, 3], [545, 1], [552, 1], [559, 1], [571, 8], [580, 3], [587, 9]]}
+      }
+    },
+    "91827-240": {
+      "seed": 91827,
+      "ticks": 600,
+      "count": 2357,
+      "sprites": 4294,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 1682, "maxRun": 73, "near": 1780, "bright": 13904, "reach": 417, "holes": 0, "end": 577, "lit": 405, "runs": 13, "dark": 92, "longest": 23, "fixedDark": 92, "lost": 0, "gaps": [[418, 1], [422, 2], [442, 1], [444, 17], [464, 1], [469, 2], [483, 3], [488, 19], [508, 4], [513, 4], [518, 23], [545, 13], [574, 2]]},
+        "density": {"clip": 14, "maxRun": 2, "near": 105, "bright": 13885, "reach": 417, "holes": 0, "end": 577, "lit": 407, "runs": 12, "dark": 90, "longest": 23, "fixedDark": 90, "lost": 0, "gaps": [[418, 1], [422, 2], [442, 1], [444, 17], [464, 1], [469, 2], [483, 3], [488, 19], [508, 4], [513, 4], [518, 23], [545, 13]]},
+        "axis": {"clip": 14, "maxRun": 2, "near": 105, "bright": 26592, "reach": 518, "holes": 0, "end": 618, "lit": 488, "runs": 4, "dark": 50, "longest": 34, "fixedDark": 16, "lost": 0, "gaps": [[519, 2], [527, 13], [546, 1], [584, 34]]},
+        "local": {"clip": 14, "maxRun": 2, "near": 105, "bright": 27047, "reach": 526, "holes": 0, "end": 583, "lit": 485, "runs": 3, "dark": 18, "longest": 12, "fixedDark": 18, "lost": 0, "gaps": [[527, 12], [546, 4], [552, 2]]}
+      }
+    },
+    "91827-480": {
+      "seed": 91827,
+      "ticks": 840,
+      "count": 2390,
+      "sprites": 4324,
+      "skyHits": 0,
+      "modes": {
+        "add": {"clip": 1695, "maxRun": 70, "near": 1774, "bright": 13905, "reach": 395, "holes": 0, "end": 599, "lit": 401, "runs": 17, "dark": 118, "longest": 29, "fixedDark": 118, "lost": 0, "gaps": [[396, 2], [400, 1], [439, 3], [443, 3], [449, 2], [454, 1], [457, 2], [461, 2], [472, 29], [503, 4], [509, 2], [514, 1], [529, 3], [533, 20], [554, 4], [559, 28], [588, 11]]},
+        "density": {"clip": 16, "maxRun": 2, "near": 89, "bright": 13852, "reach": 395, "holes": 0, "end": 599, "lit": 399, "runs": 17, "dark": 120, "longest": 29, "fixedDark": 120, "lost": 2, "gaps": [[396, 2], [400, 1], [439, 3], [443, 3], [449, 2], [454, 1], [457, 2], [461, 4], [472, 29], [503, 4], [509, 2], [514, 1], [529, 3], [533, 20], [554, 4], [559, 28], [588, 11]]},
+        "axis": {"clip": 16, "maxRun": 2, "near": 89, "bright": 26289, "reach": 539, "holes": 0, "end": 602, "lit": 489, "runs": 13, "dark": 33, "longest": 6, "fixedDark": 31, "lost": 0, "gaps": [[540, 1], [543, 5], [550, 2], [555, 2], [561, 2], [566, 6], [574, 3], [579, 3], [584, 2], [588, 3], [593, 1], [595, 1], [600, 2]]},
+        "local": {"clip": 16, "maxRun": 2, "near": 89, "bright": 26642, "reach": 539, "holes": 0, "end": 602, "lit": 473, "runs": 9, "dark": 49, "longest": 17, "fixedDark": 47, "lost": 0, "gaps": [[540, 8], [550, 2], [555, 3], [561, 17], [579, 3], [583, 4], [588, 3], [592, 7], [600, 2]]}
+      }
+    }
+  }
+}
