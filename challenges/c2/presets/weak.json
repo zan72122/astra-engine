@@ -1,0 +1,10 @@
+{
+  "name": "Ember · Cruise", "style": "boost", "seed": 73123,
+  "rateOverTime": 640, "startLifetime": [0.32, 0.82], "startSpeed": [285, 680],
+  "startSize": [1.2, 3.5], "spread": 8, "drag": 0.78,
+  "gravity": [0, -46], "wind": [-32, -8], "fluidCoupling": 0,
+  "sizeOverLifetime": [[0,0.52],[0.16,1.22],[0.54,0.78],[1,0]],
+  "colorOverLifetime": [[0,"#fff4c5",0.82],[0.14,"#ffb851",0.9],[0.38,"#ff6b22",0.87],[0.73,"#ea3054",0.55],[1,"#75246a",0]],
+  "fields": [], "colliders": [],
+  "controls": [1,0.52,0.68,1]
+}
