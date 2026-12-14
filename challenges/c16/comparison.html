@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C16 ｜ 雨のドックの比較</title>
+<style>
+*{box-sizing:border-box}body{background:#0c131d;color:#e5edf3;max-width:1680px;padding:3vw;margin:auto;
+font:16px/1.75 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+b,a{color:#ffc581}h1,h2,p{margin:.4em 0}p{max-width:56em}small{color:#acbdcc;overflow-wrap:anywhere}
+section{border-top:1px solid #374455;padding:1em 0;margin-top:1.5em}
+div{display:flex;gap:1em;margin-top:1em}figure{margin:0;flex:1}img{width:100%;display:block}
+figcaption{margin:.5em 0}button{font:inherit;background:#26384c;border:1px solid #617081;color:white;
+padding:.1em .85em;cursor:pointer;border-radius:5px}section.zoom div{display:block}section.zoom img{max-width:1200px}
+@media(max-width:800px){div{display:block}button{display:none}}
+</style>
+<script>
+document.addEventListener('click',e=>{
+    const b=e.target;
+    if(b.tagName!=='BUTTON') return;
+    const s=b.closest('section'),z=s.classList.toggle('zoom');
+    b.textContent=z?'横に並べる':'拡大';b.setAttribute('aria-pressed',z);s.scrollIntoView();
+});
+</script>
+<b>NagiFX　 /　 C16　環境 VFX</b><h1>雨のドック</h1>
+<p>各組で同じ 3 秒のドックを描き、一つの設定だけを切り替えた。数値は WebP 圧縮前のキャンバスから取得。再現は challenges/c16 で <code>./build.sh &amp;&amp; python3 verify.py --compare</code>。</p>
+<a href="BENCH.md">実測と限界</a>　<a href="verify.py">検査コード</a>　<a href="CROSSCHECK.md">横断検査</a><br>
+<small>seed 72122　/　360 tick　/　固定視点・無入力　/　960 × 540　/　DPR 1　/　Chromium BROWSER　/　SwiftShader<br>
+HTML SHA-256　BUILD</small>
