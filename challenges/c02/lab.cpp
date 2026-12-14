@@ -1,7 +1,10 @@
 #include "flow.hpp"
 #include "scene.inc"  // src/core.cpp with just Scene::grid's type changed by build.sh
 
-API void configure(int sweeps) { world.grid.sweeps=sweeps; }
+API void configure(int sweeps, float relaxation) {
+    world.grid.sweeps=sweeps;
+    world.grid.relaxation=relaxation;
+}
 API float *velocity() { return &world.grid.u[0].x; }
 
 // Same no-pointer update as Scene::tick with the particle and render work omitted.

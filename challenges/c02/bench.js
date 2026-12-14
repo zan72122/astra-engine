@@ -9,7 +9,11 @@ core._initialize();
 
 const steps = 1800;
 const trials = 5;
-const cases = [0,4,8,16,32].map(k => [k]);
+const suites = {
+  1: [0,4,8,16,32].map(k => [k,0]),
+  2: [[16,0],[2,1],[4,1],[2,1.4],[4,1.4],[8,1.4]]
+};
+const cases = suites[process.argv[2] || 2];
 function start(params) {
   core.reset(0,34705);
   core.configure(...params);
