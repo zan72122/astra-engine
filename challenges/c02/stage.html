@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>水の流れを比べる ｜ NagiFX C02</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1580px;padding:clamp(14px,3vw,56px);background:#081422;color:#edf6ff;
+font:15px/1.65 "Noto Sans CJK JP",system-ui,sans-serif;color-scheme:dark;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(23px,3vw,38px);letter-spacing:.04em;line-height:1.25;margin:.35em 0}
+header{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+b{color:#6ae0cd;letter-spacing:.1em;font-size:13px}
+button,select{font:inherit;min-height:44px;border:1px solid #305164;background:#102638;color:inherit;
+border-radius:9px;padding:.38em .8em;cursor:pointer}
+button:hover,select:hover{border-color:#65dbcb}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffca8e;outline-offset:2px}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+article{overflow:hidden;border-radius:14px;background:#102436;border:1px solid #284354}
+.settings,footer,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.settings{padding:12px 16px}
+.settings strong{color:#7eead3}
+article:first-child strong{color:#ffcc96}
+.settings select{background:#0a1a29;flex:1;min-width:8em}
+canvas{width:100%;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:12px 16px;gap:8px}
+span,small,p{color:#aec6d6}
+.stats span{font-size:13px}
+.stats em{font:600 clamp(16px,2vw,22px) system-ui;display:block;color:#f7fdff}
+footer{margin:20px 0 10px}
+#play{background:#73e1cb;color:#082932;font-weight:bold;border:0;min-width:6em}
+input{accent-color:#73e1cb;min-width:80px;flex:1;cursor:pointer;height:38px}
+output{width:6em;text-align:center}
+p{margin:.4em 0}
+@media(max-width:800px){main{grid-template-columns:1fr;gap:12px}.settings,.stats{padding:8px 12px}
+header{margin-bottom:14px}nav{gap:6px}body{font-size:14px}footer{margin-top:12px}input{order:5;flex-basis:100%}}
+</style>
+<header>
+<div><b>NagiFX　/　C02　水</b><h1>水の流れを比べる</h1></div>
+<nav>
+<select id="input" aria-label="入力"><option value="0">D1 の波</option><option value="1">強い注入</option><option value="2">3 秒で注入停止</option></select>
+<select id="view" aria-label="表示"><option value="lines">流線</option><option value="water">水と飛沫</option><option value="heat">発散</option></select>
+</nav>
+</header>
+<main></main>
+<footer>
+<button id="play">再生</button><button id="rewind">先頭へ</button><button id="next">1 コマ</button>
+<input type="range" min="0" max="360" value="180" aria-label="時刻">
+<output></output>
+</footer>
+<p id="key"></p>
+<small>同じ時刻の 2 条件を比較。数値はこのコマの内側 4,888 セル。1 コマは格子の 1/60 秒。</small>
+<p id="error" role="alert"></p>
+<script>
+/*gpu.js*/
+/*measure.js*/
+/*stream.js*/
+const preset=/*water.json*/;
+const binary='__WASM__';
+/*app.js*/
+</script>
+</html>
