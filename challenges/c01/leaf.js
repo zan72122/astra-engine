@@ -19,9 +19,9 @@ function leafTexture(seed, ruler) {
         colors.forEach((color,i) => g.addColorStop(i/(colors.length-1),color));
         return g;
     }
-    function ellipse(x,y,w,h,angle,color) {
-        c.fillStyle=color; c.beginPath();
-        c.ellipse(x,y,w,h,angle,0,Math.PI*2); c.fill();
+    function ellipse(x,y,w,h,angle,color,ctx=c) {
+        ctx.fillStyle=color; ctx.beginPath();
+        ctx.ellipse(x,y,w,h,angle,0,Math.PI*2); ctx.fill();
     }
     function stroke(path, width, color) {
         c.strokeStyle=color; c.lineWidth=width; c.stroke(path);
@@ -30,13 +30,22 @@ function leafTexture(seed, ruler) {
     // Out-of-focus foliage, sunlit apertures, and the leaf behind the subject.
     c.fillStyle=gradient(0,H,['#143526','#557c38','#132e29']);
     c.fillRect(0,0,W,H);
-    c.filter='blur(19px)';
+    // Blur each layer once instead of applying a separate filter to every ellipse.
+    const backdrop = document.createElement('canvas');
+    backdrop.width=W+100; backdrop.height=H+100;
+    const layer = backdrop.getContext('2d',{willReadFrequently:true});
+    layer.translate(50,50);
+    layer.fillStyle=c.fillStyle; layer.fillRect(-50,-50,W+100,H+100);
     const forest = ['#829d31','#042625','#37623a','#102f2d','#082f24','#9ab644','#82955e'];
     for(let i=0;i<120;i++)
-        ellipse(rand()*W,rand()*H,30+rand()*145,12+rand()*75,rand()*4,forest[i%forest.length]+'a0');
+        ellipse(rand()*W,rand()*H,30+rand()*145,12+rand()*75,rand()*4,forest[i%forest.length]+'a0',layer);
+    c.filter='blur(19px)';
+    c.drawImage(backdrop,-50,-50);
+    layer.clearRect(-50,-50,W+100,H+100);
     c.filter='blur(5px)';
     for(let i=0;i<55;i++)
-        ellipse(rand()*W,rand()*H,6+rand()*35,6+rand()*31,rand()*4,i%2?'#faffae20':'#ffffea32');
+        ellipse(rand()*W,rand()*H,6+rand()*35,6+rand()*31,rand()*4,i%2?'#faffae20':'#ffffea32',layer);
+    c.drawImage(backdrop,-50,-50);
     const lower = new Path2D('M 913 364 Q 501 283 317 653 Q 775 736 913 364');
     c.fillStyle = gradient(365,232,['#092a1e','#33582b','#659737']);
     c.fill(lower);

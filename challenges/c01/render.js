@@ -1,3 +1,13 @@
+function profile(s) {
+    const scale = s.magnification();
+    const t = s.progress(), neck = t*t*(3-2*t);
+    const u = -s.distanceA()*scale, v = -s.distanceB()*scale;
+    const half = .5*(v-u)*neck;
+    const x = t===1 ? u : u+half, y = t===1 ? u : v-half;
+    const r = scale*s.radiusA()*(t===1 ? 1 : 1+(Math.cbrt(2)-1)*neck*neck);
+    return {x,y,r,neck};
+}
+
 function renderer(canvas, core) {
     const gl = canvas.getContext('webgl2', {alpha:false, antialias:false});
     if (!gl) throw Error('WebGL 2 が使えるブラウザで開いてください。');
@@ -23,7 +33,6 @@ function renderer(canvas, core) {
     gl.uniformMatrix2fv(loc('basis'),false,[...along,...across]);
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-    const scale = core.magnification();
     const w = core.mapWidth(), h = core.mapHeight();
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
@@ -48,11 +57,7 @@ function renderer(canvas, core) {
             gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,ruler?guide:leaf);
             hasRuler = ruler;
         }
-        const t = s.progress(), neck = t*t*(3-2*t);
-        const u = -s.distanceA()*scale, v = -s.distanceB()*scale;
-        const half = .5*(v-u)*neck;
-        const x = t===1 ? u : u+half, y = t===1 ? u : v-half;
-        const r = scale*s.radiusA()*(t===1 ? 1 : 1+(Math.cbrt(2)-1)*neck*neck);
+        const {x,y,r,neck} = profile(s);
         const age = s.joined() < 0 ? 0 : (s.ticks()-s.joined())/120;
         const stretch = 1+.115*Math.sin(age*30)*Math.exp(-age*6);
         gl.uniform2f(uniform.a,...point(x,-18));

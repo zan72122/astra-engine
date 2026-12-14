@@ -27,6 +27,11 @@ int main() {
         while(ticks() < 1080) {
             advance(1);
             assert(distanceA() >= prev && distanceA() <= 30 && radiusB() == 0);
+            if (ticks()==360 || ticks()==900) {
+                const int mid = (mapHeight()/2)*mapWidth()+mapWidth()/2;
+                if (ticks()==360) assert(wetMap()[mid] > 0);
+                else assert(wetMap()[mid] == 0);
+            }
             if (distanceA() == 30 && end < 0) end = ticks();
             prev = distanceA();
         }

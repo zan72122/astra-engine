@@ -90,21 +90,23 @@ def check_wet(page):
         const rgbDiff = (a,b,i=0)=>Math.max(...[0,1,2].map(k=>Math.abs(a[i+k]-b[i+k])));
         const read = (t,opts)=>sample(t,opts,474,264,1,1);
         const delta = t=>rgbDiff(read(t,dry),read(t,wet));
-        function first(lo,hi,fn) {
-            if (fn(lo)||!fn(hi)) throw Error('threshold not bracketed');
-            while(hi-lo>1) {
-                const mid=Math.floor((lo+hi)/2);
-                if (fn(mid)) hi=mid; else lo=mid;
-            }
-            return hi;
-        }
+        // Keep the production shader, restrict rasterisation to the sampled pixel.
         g.enable(g.SCISSOR_TEST);
         g.scissor(474,540-1-264,1,1);
-        const exit=first(360,540,t=>read(t,{...dry,probe:1})[0]<128);
-        const end=first(exit,900,t=>delta(t)<=8);
-        const fading=[];
-        for (let t=exit;t<=900;t+=12) fading.push(delta(t));
-        const edge=[delta(exit),delta(end-1),delta(end),delta(900)];
+        const values=[];
+        let exit, end;
+        for (let t=360; t<=900; ++t) {
+            const outside=read(t,{...dry,probe:1})[0]<128;
+            if (outside && exit===undefined) exit=t;
+            if (!outside && exit!==undefined) throw Error('unexpected return');
+            if (!outside) continue;
+            const d=delta(t);
+            values.push(d);
+            if (d<=8 && end===undefined) end=t;
+            if (d>8 && end!==undefined) throw Error('wet trace reappeared');
+        }
+        const edge=[values[0],values[end-exit-1],values[end-exit],values.at(-1)];
+        const peak=Math.max(...values);
         g.disable(g.SCISSOR_TEST);
 
         const a=sample(540,dry), b=sample(540,wet), mask=sample(540,{...dry,probe:1});
@@ -114,16 +116,15 @@ def check_wet(page):
             ++total; if (d>24) ++changed;
             max=Math.max(max,d);
         }
-        return {exit,end,edge,fading,changed,total,max};
+        return {exit,end,edge,peak,changed,total,max};
     }""", MODES[2:4])
     print('wet', result, flush=True)
     duration = result['end'] - result['exit']
     assert 120 < duration < 360
     start, prev, final, cleared = result['edge']
     assert start > 8 and prev > 8 >= final and cleared == 0
-    assert max(result["fading"]) > 24
+    assert result["peak"] > 24
     assert result['changed'] > 1000
-    assert all((d > 8) == (i*12 < duration) for i, d in enumerate(result['fading']))
 
 
 def check_clip(page):
@@ -131,6 +132,66 @@ def check_clip(page):
         s = page.evaluate('opts => (' + SATURATION + ')(sample(360,opts),960)', mode)
         print('saturation', i, s, flush=True)
         assert s['pixels'] == 518400 and s['clip'] < .01 * s['pixels']
+
+
+def check_controls(page):
+    # Compare pixel-exact replays after seeking backwards, including the wet trail.
+    page.evaluate("""()=>{
+        const image = t=>{
+            NagiFX.frame(t);
+            return document.querySelector('canvas').toDataURL();
+        };
+        const ticks=[0,176,185,207,360,540,720,1080];
+        const reference = ticks.map(image);
+        for (const i of [2,6,3,1,5,0,7,4]) {
+            if (image(ticks[i])!==reference[i]) throw Error('seek '+ticks[i]);
+        }
+    }""")
+    page.locator('#seek').fill('184')
+    page.locator('#step').click()
+    assert page.evaluate('NagiFX.paused && NagiFX.core.ticks()===185')
+    page.locator('#join').tap()
+    page.wait_for_function('NagiFX.core.ticks()>=177')
+    assert page.evaluate('!NagiFX.paused && NagiFX.speed===.25')
+    page.locator('#play').click()
+    assert page.evaluate('NagiFX.paused')
+    page.locator('#slow').tap()
+    assert page.evaluate('NagiFX.speed===1')
+    page.locator('#again').click()
+    page.wait_for_function('NagiFX.core.ticks()>0')
+    assert page.evaluate('!NagiFX.paused && NagiFX.core.ticks()<177')
+    page.mouse.move(700,190)
+    page.mouse.down()
+    page.mouse.move(340,310,steps=3)
+    assert page.evaluate('NagiFX.paused && NagiFX.core.ticks()>500')
+    page.mouse.move(525,250,steps=3)
+    page.mouse.up()
+    assert page.evaluate('NagiFX.core.ticks()<350')
+    page.locator('#seek').fill('1079')
+    page.locator('#play').click()
+    page.wait_for_function('NagiFX.paused && NagiFX.core.ticks()===1080')
+
+    for w,h in [(1366,768), (960,540), (768,1024), (568,320), (480,270), (390,844), (320,568)]:
+        page.set_viewport_size({'width': w, 'height': h})
+        assert page.evaluate("""()=>{
+            const d=document.documentElement;
+            const controls=[...document.querySelectorAll('button,input')];
+            return d.scrollWidth<=innerWidth && d.scrollHeight<=innerHeight+1 &&
+                controls.every(el=>{
+                    const r=el.getBoundingClientRect();
+                    return r.width>=44 && r.height>=44 && r.left>=0 && r.right<=innerWidth &&
+                        r.top>=0 && r.bottom<=innerHeight &&
+                        el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+                });
+        }"""), (w,h)
+        box = page.locator('#scene').bounding_box()
+        page.touchscreen.tap(box['x']+box['width']*.49,box['y']+box['height']*.49)
+        assert page.evaluate('NagiFX.paused && Math.abs(NagiFX.core.ticks()-360)<12'), (w,h)
+    page.emulate_media(reduced_motion='reduce')
+    page.reload()
+    page.wait_for_function('window.__engineReady')
+    assert page.evaluate('NagiFX.paused && NagiFX.core.ticks()===0')
+    print('seek: 8/8, UI + touch: 7/7, reduced motion: paused')
 
 
 PAIRS = [
@@ -221,6 +282,7 @@ if __name__ == '__main__':
         check_clip(page)
         if args.compare:
             compare(page, browser.version, digest)
+        check_controls(page)
         browser.close()
         assert not errors, errors
     print('PASS')
