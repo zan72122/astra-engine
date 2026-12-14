@@ -5,6 +5,7 @@ uniform vec2 size, a, b;
 uniform float radius, neck, stretch;
 uniform mat2 basis;
 uniform int probe;
+uniform bool lens;
 out vec4 frag;
 
 // A polynomial smooth minimum joins the two lobes. Once the centres coincide
@@ -43,7 +44,15 @@ void main() {
     float r = clamp(1.+shape.z/radius,0.,1.);
     vec2 q = shape.xy*r;
     float z = sqrt(max(0.,1.-dot(q,q)));
-    vec3 water = leaf;
+    // Trace an orthographic ray across the air/water boundary to the leaf.
+    // The spherical cap stands on a short base to approximate its contact angle.
+    vec3 ray = refract(vec3(0.,0.,-1.), normalize(vec3(q,z)), 1./1.333);
+    vec2 hit = p + ray.xy*(radius*(z+.42)/(-ray.z));
+    vec3 water = lens ? texture(background,hit/size).rgb : leaf;
+    if (probe == 2) {
+        frag = vec4(water,1.);
+        return;
+    }
     // The upper hemisphere reflects a bright opening in the canopy.
     vec3 sky = mix(vec3(.21,.38,.34),vec3(.85,.98,1.),smoothstep(.15,.83,-q.y));
     float windowMask = smoothstep(.06,.42,-q.y-.28*q.x*q.x);

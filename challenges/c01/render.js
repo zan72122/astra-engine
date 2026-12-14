@@ -18,7 +18,7 @@ function renderer(canvas) {
     if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
     const loc = name => gl.getUniformLocation(program,name);
-    const uniform = Object.fromEntries(['a','b','radius','neck','stretch','probe'].map(k=>[k,loc(k)]));
+    const uniform = Object.fromEntries(['a','b','radius','neck','stretch','probe','lens'].map(k=>[k,loc(k)]));
     gl.uniform2f(loc('size'),W,H);
     gl.uniformMatrix2fv(loc('basis'),false,[...along,...across]);
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
@@ -26,7 +26,7 @@ function renderer(canvas) {
     const seed = 72122;
     const leaf = leafTexture(seed,false);
     let guide, hasRuler;
-    return (s, {probe=0, ruler=false}={}) => {
+    return (s, {probe=0, ruler=false, lens=true}={}) => {
         if (ruler !== hasRuler) {
             if (ruler && !guide) guide = leafTexture(seed,true);
             gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,ruler?guide:leaf);
@@ -45,6 +45,7 @@ function renderer(canvas) {
         gl.uniform1f(uniform.neck,neck);
         gl.uniform1f(uniform.stretch,stretch);
         gl.uniform1i(uniform.probe,probe);
+        gl.uniform1i(uniform.lens,lens);
         gl.drawArrays(gl.TRIANGLES,0,3);
     };
 }

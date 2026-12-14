@@ -155,8 +155,11 @@ function leafTexture(seed, ruler) {
     if (ruler) {
         c.save(); c.translate(...origin); c.rotate(angle);
         c.fillStyle='#000'; c.fillRect(-420,-64,840,128);
-        c.fillStyle='#fff'; c.fillRect(-420,-1.5,840,3);
-        for (let u=-410;u<=410;u+=10) c.fillRect(u-.5,-4,1,8);
+        const line=new Path2D();
+        for (let u=-420;u<=420;u+=3) line.lineTo(u,rib(u));
+        stroke(line,3,'#fff');
+        c.fillStyle='#fff';
+        for (let u=-410;u<=410;u+=10) c.fillRect(u-.5,rib(u)-4,1,8);
         c.restore();
     }
     return canvas;

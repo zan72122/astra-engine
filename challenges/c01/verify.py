@@ -60,6 +60,30 @@ def check_motion(page):
         assert m['err'] < 1e-6 and m['n'] == 31 and m['bad'] == 1 - i
 
 
+def check_lens(page):
+    # Use the same midrib and shader as the scene. Only the diagnostic pass
+    # removes the lighting so glints cannot be mistaken for the centre line.
+    coords = []
+    for i in [1, 2]:
+        rows = page.evaluate("""opts => {
+            const line=sample(360,{...opts,ruler:true,probe:2},468,265,11,46);
+            return Array.from({length:11},(_,x)=>{
+                let moment=0, mass=0;
+                for(let y=0;y<46;y++){
+                    const w=line[4*(y*11+x)];
+                    moment+=(310.5-y)*w;
+                    mass+=w;
+                }
+                if (mass<255) throw Error('no line');
+                return moment/mass;
+            });
+        }""", MODES[i])
+        coords.append(rows)
+    dy = [b-a for a,b in zip(*coords)]
+    print('lens', coords[0][5], coords[1][5], 'dy', dy[5], 'min/mean/max', min(dy), sum(dy)/11, max(dy))
+    assert 280 < coords[0][5] < 286 and all(7 < d < 14 for d in dy)
+
+
 def check_clip(page):
     for i, mode in enumerate(MODES):
         s = page.evaluate('opts => (' + SATURATION + ')(sample(360,opts),960)', mode)
@@ -71,6 +95,9 @@ PAIRS = [
     (185, '液橋が育つあいだ', '接触した瞬間に球を一つにすると、両端の輪郭が飛ぶ。'
      '二つの球の間を滑らかにつなぎ、30 tick かけて重心に寄せた。'
      '上側のくびれと二つの反射光を見比べる。', '即時合体', '液橋あり'),
+    (360, '滴を通して見る主脈', '背景をその位置で読むと、透明な滴の中でも主脈が直進する。'
+     '空気から水へ入る向きを法線から求めて葉の参照点をずらした。'
+     '画面中央、滴の左右の主脈を結ぶ線より中の明るい線が下がって見えるか確認する。', '等倍', '屈折率 1.333'),
 ]
 
 
@@ -103,7 +130,21 @@ padding:.6em 1.2em;border-radius:2em;cursor:pointer;font:inherit}.large{display:
             images.append(img)
             out.append(f'<figure><img width="960" style="height:auto" alt="{title} {name}" src="{img}">\n'
                        f'<figcaption>{name}</figcaption></figure>')
-        out.append('</div><button aria-pressed="false">大きく見る</button></section>')
+        out.append('</div><button aria-pressed="false">大きく見る</button>')
+        if i == 1:
+            out.append('<details><summary>計測用の主脈を見る（同時刻・目盛り間隔 10 px）</summary>'
+                       '<p>主脈の経路を白線に替え、反射を除いた表示。左上 (368, 208) から 224 × 128 px。'
+                       '中心付近の x = 473 列で線の明るさの重心を比較する。</p><div class="pair">')
+            for j, name in enumerate(['Before', 'After']):
+                crop = page.evaluate("""opts=>{
+                    NagiFX.frame(360,{...opts,probe:2,ruler:true});
+                    const c=document.createElement('canvas'); c.width=224; c.height=128;
+                    c.getContext('2d').drawImage(document.querySelector('#scene'),-368,-208);
+                    return c.toDataURL();
+                }""", MODES[1+j])
+                out.append(f'<figure><img src="{crop}" alt="主脈の目盛り {name}"><figcaption>{name}</figcaption></figure>')
+            out.append('</div></details>')
+        out.append('</section>')
     out.append('''<p>再現は challenges/c01 で <code>./build.sh &amp;&amp; python3 verify.py --compare</code>。</p>
 <script>for (const btn of document.querySelectorAll('button')) btn.onclick=()=>{
     const zoom=btn.previousElementSibling.classList.toggle('large');
@@ -130,6 +171,7 @@ if __name__ == '__main__':
         page.wait_for_function('window.__engineReady')
         page.evaluate(INIT)
         check_motion(page)
+        check_lens(page)
         check_clip(page)
         if args.compare:
             compare(page, browser.version, digest)
