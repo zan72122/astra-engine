@@ -1,0 +1,12 @@
+#method {
+  position:absolute; z-index:1; right:20px; top:54px;
+  border:1px solid #ffc48863; border-radius:9px; padding:8px 9px;
+  color:#ffcf9d; background:#101829eb; font:600 13px system-ui,sans-serif;
+}
+body.solo #method { right:4vw; top:78px }
+@media(max-width:600px) {
+  #method,body.solo #method { top:76px; font-size:12px; padding:6px }
+}
+@media(max-height:500px) and (orientation:landscape) {
+  body.solo #method { top:54px }
+}
