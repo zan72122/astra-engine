@@ -1,0 +1,10 @@
+{
+  "name": "星のなごり",
+  "seed": 91827,
+  "rateOverTime": 290,
+  "bubblesPerSecond": 6,
+  "gravity": [0, 215],
+  "drag": 0.85,
+  "sizeOverLifetime": [[0, 0.2], [0.06, 1], [0.87, 1], [1, 0.18]],
+  "colorOverLifetime": [[0, "#ffe8ae", 1], [0.22, "#fff1d5", 0.95], [0.69, "#f2dcff", 1], [1, "#c2eaff", 0.8]]
+}
