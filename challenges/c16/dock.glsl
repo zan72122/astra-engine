@@ -8,7 +8,7 @@ uniform bool aligned, reflecting;
 out vec4 color;
 const vec2 size=vec2(960.,540.);
 const float foot[5]=float[5](362.,362.,374.,390.,406.);
-const float depth[5]=float[5](1.,.86,.66,.41,.16);
+const float depth[5]=float[5](1.,.86,.61,.23,.07);
 
 // Transmittance through the occupied slabs. A single front sheet is the control.
 // Negative layer count gives the continuous-depth reference.
@@ -60,11 +60,17 @@ void main(){
     if(reflecting) air.y=724.-p.y;
     vec2 noise=texture(mist,air/vec2(660,255)-vec2(.022,.008)*time).rg;
     float bank=exp(-abs(air.y-338.+noise.r*31.)*.022);
-    float density=1.02+.66*noise.g+bank*(.55+noise.r);
+    float density=.74+.68*noise.g+bank*(.72+noise.r);
     vec3 fog=mix(vec3(.52,.65,.75),vec3(1.,.72,.51),
                  exp(-abs(p.x-670.)*.008)*(.45+bank*.6));
     vec3 dest=deck ? floorLight(p,mat) : vec3(0.);
-    if(deck) dest=mix(fog,dest,exp(-.4*exp(-(p.y-362.)*.031)));
+    if(deck) {
+        // Two contact shadows and the light reflected through the dock opening.
+        vec2 footfall=vec2(min(abs(p.x-373.),abs(p.x-519.)),p.y-390.)/vec2(49.,7.);
+        dest*=1.-.68*exp(-dot(footfall,footfall));
+        dest+=vec3(.27,.135,.046)*exp(-abs(p.x+mat.b*33.-687.)*.018)*mat.r;
+        dest=mix(fog,dest,exp(-.77*exp(-(p.y-362.)*.037)));
+    }
     for(int i=0;i<5;i++) {
         float y=p.y;
         if(reflecting) y=2.*(aligned ? foot[i] : 390.)-p.y;
@@ -72,6 +78,7 @@ void main(){
         vec4 sampleColor=texture(art,vec3(vec2(p.x,y)/size,float(i)));
         float t=transmission(depth[i],density);
         vec3 lit=mix(fog,sampleColor.rgb,t);
+        if(i==3 || i==4) lit+=.12*max(vec3(0.),sampleColor.rgb-.55);
         dest=mix(dest,lit,sampleColor.a);
     }
     color=vec4(dest,1.);
