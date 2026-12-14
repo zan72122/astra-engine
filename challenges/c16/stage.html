@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NagiFX　雨のドック ｜ C16</title>
+<style>
+*{box-sizing:border-box}body{background:#0c131d;color:#e5edf3;max-width:1180px;margin:auto;padding:0 2vw 3em;font:15px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,nav,section,footer{display:flex;align-items:center;gap:.8em;flex-wrap:wrap}header{margin:1.1em 0;justify-content:space-between}
+h1{font-size:1.36em;margin:0;letter-spacing:.07em}b{color:#ffbc70}small,label,footer{color:#acbdcc}
+canvas{display:block;width:100%;height:auto;border:1px solid #354758}
+button,select{background:#192534;color:#ecf5ff;border:1px solid #465668;border-radius:5px;padding:.4em .75em;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#ffc582}select{margin-left:.5em}nav{margin:1em 0}section{padding:1em 0;border-top:1px solid #293847;gap:1.1em}
+input{accent-color:#ffbf7c}button:first-child{background:#ffbd76;color:#141923;font-weight:bold;min-width:5.5em}
+output{margin-left:auto;color:#a4dbe7}footer{font-size:.9em}#error{color:#ffa485}
+@media(max-width:640px){body{font-size:13px}output{margin:0}header,nav{gap:.5em}}
+</style>
+<header><h1><b>C16</b>　雨のドック</h1><small>NagiFX　/　960 × 540　/　120 Hz　/　seed 72122</small></header>
+<canvas width="960" height="540" aria-label="ドックの反射・奥行き霧・降雨"></canvas>
+<div id="error" role="alert"></div>
+<nav><button id="play">停止</button><button id="step">1 tick 進む</button><button id="reset">3 秒へ戻る</button>
+<output></output></nav>
+<section>
+<label>雨量（粒/秒）<select id="rate"><option>0</option><option>1200</option><option selected>4800</option><option>10000</option><option>16000</option><option>24000</option></select></label>
+<label>霧の層数<select id="layers"><option>0</option><option>1</option><option>2</option><option>4</option><option>8</option><option>16</option><option>32</option><option selected>64</option><option>128</option><option>256</option><option value="-1">連続深度</option></select></label>
+<label><input type="checkbox" id="aligned" checked>接地行ごとに反射</label>
+<label><input type="checkbox" id="wave" checked>表面の揺らぎ</label>
+<label><input type="checkbox" id="bounded" checked>雨をα合成</label>
+<label><input type="checkbox" id="mask">濡れマスク</label>
+</section>
+<footer>雨量を変えると 3 秒から再計算します。生存数は着水後の輪を含み、棄却は発生上限を超えた累計です。マスクの緑は濡れ床、黄は水たまりです。</footer>
+<script>
+'use strict';
+/*yard.js*/
+/*loader.js*/
+/*maps.js*/
+/*renderer.js*/
+/*streaks.js*/
+const binary='__WASM__';
+/*app.js*/
+</script></html>
