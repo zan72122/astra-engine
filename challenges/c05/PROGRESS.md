@@ -6,3 +6,5 @@
 
 - 2026-12-15 21:12 heartbeat　CHALLENGES、PLAN、ENGINE、KNOWHOW、BENCH を読了。直下の COMPARE.html は main と取得した履歴にない。C01〜C04、C1、C16 の COMPARE.html と A1 の記録 07・tests/browser.py を参照。
 - 2026-12-15 21:13 heartbeat　seed 72122、32 枚、120 Hz、12 秒を固定。①中心と全頂点の接地 ②回転の更新頻度・周期・振幅 ③抵抗と風を比較する。解決後の最下点が床を 0.001 論理 px 超えた接地と、連続角の差が 6° を超えた tick を検査する。比較画像は同じ WebGL 画面から取得。
+
+- 2026-12-15 21:16 heartbeat　第1周完了。初回貫通 32/32 → 0/32。最大深さ 27.1698 → 0 px。431 tick の画像と BENCH、KNOWHOW を記録。最大角度差 51.780°/tick は次周で検査。
