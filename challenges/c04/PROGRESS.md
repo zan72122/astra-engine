@@ -1,0 +1,8 @@
+# C04　雷の分岐ライン ｜ Codex Cloud B 第6波
+
+基点は main の `7e836b06d00d25f7163c5104a2060bc7135352fb`。時刻は UTC。
+
+## Heartbeat
+
+- 2026-12-15 19:56 heartbeat　CHALLENGES、PLAN、ENGINE、KNOWHOW、BENCH を確認。直下の COMPARE.html は main と取得履歴にないため、C03・C16・C02・C01 の COMPARE.html、A1 の記録 07 と tests/browser.py で比較条件を確認。
+- 2026-12-15 19:56 heartbeat　seed 72122、始点 (805,34)、終点 (478,663) で、①中点変位前後の親線への接続 ②一次枝・再帰・確率分岐 ③明滅と伸長中の接続を比較する。描いた枝の根元と描いた親線の最短距離が 1 論理 px を超えたら未接続とする。
