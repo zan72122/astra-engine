@@ -10,3 +10,6 @@
 - 2026-12-15 20:02 heartbeat　第2周完了。全候補と確率分岐は未接続 0/100 → 0/58、密集 26 → 6。32 seed で経路の一致を確認し、画像 02 と実測、KNOWHOW を追記。
 - 2026-12-15 20:06 heartbeat　第3周試作。親が分岐点に届いてから子を描き、4 seed × 144 tick で未接続なし。9 tick ごとに変わる中点の変位を補間。WebGL の行単位の転送に合わせて配列を拡張し、UI と実測用 HTML をビルド。8 条件の RAF 計時を開始。
 - 2026-12-15 20:11 heartbeat　第3周完了。伸長中を含む 4 seed で未接続 1,931/36,894 → 0/28,781。8 条件 × 3 試行の計時を終え、採用方式 26.52 FPS、p95 66.7 ms。画像 03・04、BENCH と KNOWHOW を追記。再ビルド後の HTML、検査値、比較資料が一致し、画面操作と拡大も合格。
+- 2026-12-15 20:12 heartbeat　6e04ab8 まで codex/c04 に push し、main 向け [PR #8](https://github.com/zan72122/astra-engine/pull/8) を作成。変更範囲は challenges/c04/ と KNOWHOW.md の 7 項目 × 3 件の追記。生成バイナリなし。計測範囲と残課題は [BENCH.md](BENCH.md) に記載。
+
+STATUS: COMPLETED
