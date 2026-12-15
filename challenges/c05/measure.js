@@ -6,10 +6,12 @@
     const {core} = fx, n = core.size(), span = 3*core.sections()*6;
     const pose = () => new Float32Array(core.memory.buffer,core.poses(),7*n);
     const degrees = 180/Math.PI, total = 1440;
+    // F, G and H must differ only horizontally, down to each contact tick.
+    const heights = new Float32Array(n*total), hits = new Uint16Array(n);
     let initial, mesh, records = {};
     for (let model=0;model<models;++model) {
         fx.reset(seed,model);
-        let prev = pose().slice();
+        const prev = pose().slice();
         const start = prev.slice();
         initial ??= start;
         mesh ??= fx.geometry().slice();
@@ -23,7 +25,14 @@
             fx.advance(1);
             const cur=pose(), points=fx.geometry();
             for (let i=0;i<n;i++) {
-                const j=i*7;
+                const j=i*7, index=(t-1)*n+i;
+                if (model===5) {
+                    heights[index]=cur[j+1];
+                    hits[i]=cur[j+6];
+                } else if (model>5 && (heights[index]!==cur[j+1] ||
+                           (hits[i]<=t ? hits[i] : 0)!==cur[j+6])) {
+                    throw Error('crosswind changed vertical motion');
+                }
                 const da=Math.abs(cur[j+4]-prev[j+4])*degrees;
                 const db=Math.abs(cur[j+5]-prev[j+5])*degrees;
                 tilt=Math.max(tilt,da);

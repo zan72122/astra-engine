@@ -17,13 +17,17 @@ def digest():
 
 
 @contextmanager
-def chromium():
+def chromium(*, fixed_canvas=False):
     sdk = '/workspace/.nagifx-sdk/qa/bin/chromium'
     executable = os.getenv('CHROMIUM') or (sdk if Path(sdk).is_file() else shutil.which('chromium'))
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=executable, args=[
+        args = [
             '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
-            '--ignore-gpu-blocklist', '--disable-dev-shm-usage'])
+            '--ignore-gpu-blocklist', '--disable-dev-shm-usage']
+        # Keep Chromium's 2D raster path stable for reference images only.
+        if fixed_canvas:
+            args.append('--disable-accelerated-2d-canvas')
+        browser = p.chromium.launch(executable_path=executable, args=args)
         try:
             yield browser
         finally:

@@ -62,7 +62,7 @@ def capture(page, name, tick):
 
 
 if __name__ == '__main__':
-    with chromium() as browser, scene(browser) as page:
+    with chromium(fixed_canvas=True) as browser, scene(browser) as page:
         data = verify(page)
         extra = {}
         for seed in (1, 34705, 73123, 91827, 2147483647):
@@ -74,9 +74,12 @@ if __name__ == '__main__':
         frames, sync = {}, {}
         times = dict(A=[431,360], B=[431,359,360], C=[359,360], D=[360],
                      E=[360], F=[360,540], G=[360,540,1200], H=[360,540])
-        for i, name in enumerate(data):
+        for name in data:
             for t in times[name]:
                 frames[name+str(t)] = capture(page, name, t)
+    with chromium() as browser, scene(browser) as page:
+        page.evaluate("NagiFX.pause(true)")
+        for i, name in enumerate(data):
             sync[name] = page.evaluate(SYNC, i)
             print(name, frames[name+'360'], sync[name][12], 'ms', flush=True)
         log = dict(sha256=digest(), chromium=browser.version, seed=72122,

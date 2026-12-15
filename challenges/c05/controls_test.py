@@ -1,5 +1,5 @@
 """Check the built, offline demo. lab.scene also fails on page errors and HTTP requests."""
-from lab import chromium, scene
+from lab import HERE, chromium, scene
 
 
 def controls(page):
@@ -68,7 +68,27 @@ def controls(page):
         }"""), width
 
 
+def report(page):
+    page.goto((HERE/'COMPARE.html').as_uri())
+    assert page.locator('img').count() == 18
+    assert page.evaluate('''async () => {
+        const frames = [...document.images];
+        await Promise.all(frames.map(img=>img.decode()));
+        return frames.every(img=>img.naturalWidth===960 && img.naturalHeight===540);
+    }''')
+    steps = page.locator('#p2 article')
+    for index in (0, 1, 0):
+        assert steps.nth(index).is_visible() and steps.nth(1-index).is_hidden()
+        page.click('#p2 .toggle')
+    page.click('#p1 button')
+    assert page.locator('#p1 .large').count()==1
+    for width in (320, 960, 1440):
+        page.set_viewport_size({'width':width,'height':740})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+
+
 if __name__ == '__main__':
     with chromium() as browser, scene(browser) as page:
         controls(page)
+        report(page)
     print('PASS')
