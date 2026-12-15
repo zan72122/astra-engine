@@ -37,7 +37,7 @@ SYNC = """model => {
 }"""
 
 
-def verify(page, models=5):
+def verify(page, models=8):
     measure = (HERE/'measure.js').read_text()
     data = page.evaluate(measure, dict(seed=72122, models=models, middle=True))
     for key, values in data.items():
@@ -46,6 +46,11 @@ def verify(page, models=5):
     assert data['B']['jumps'] and all(not data[k]['jumps'] for k in list(data)[2:])
     assert data['D']['maxAngle'] < data['C']['maxAngle']
     assert data['E']['reverse'] > data['D']['reverse']
+    assert data['A']['worstTick'] == 431
+    assert data['E']['maxFall'] < data['F']['maxFall']
+    assert data['G']['drift'] > data['F']['drift'] > data['H']['drift']
+    for key in ('meanTime', 'last', 'flips', 'maxAngle', 'vy360'):
+        assert data['F'][key] == data['G'][key] == data['H'][key]
     return data
 
 
@@ -59,13 +64,21 @@ def capture(page, name, tick):
 if __name__ == '__main__':
     with chromium() as browser, scene(browser) as page:
         data = verify(page)
+        extra = {}
+        for seed in (1, 34705, 73123, 91827, 2147483647):
+            rows = page.evaluate((HERE/'measure.js').read_text(),
+                                 dict(seed=seed, models=8, middle=False))
+            assert all(not rows[k]['jumps'] for k in 'CDEFGH')
+            extra[seed] = rows['G']
+            print(seed, extra[seed], flush=True)
         frames, sync = {}, {}
+        times = dict(A=[431,360], B=[431,359,360], C=[359,360], D=[360],
+                     E=[360], F=[360,540], G=[360,540,1200], H=[360,540])
         for i, name in enumerate(data):
-            times = {'A':[431], 'B':[431,359,360], 'C':[359,360], 'D':[360], 'E':[360]}
             for t in times[name]:
                 frames[name+str(t)] = capture(page, name, t)
             sync[name] = page.evaluate(SYNC, i)
-            print(name, frames[name+str(t)], sync[name][12], 'ms', flush=True)
+            print(name, frames[name+'360'], sync[name][12], 'ms', flush=True)
         log = dict(sha256=digest(), chromium=browser.version, seed=72122,
-                   models=data, frames=frames, sync=sync)
+                   models=data, extra=extra, frames=frames, sync=sync)
         (WORK/'checks.json').write_text(json.dumps(log, indent=2)+'\n')

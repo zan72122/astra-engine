@@ -4,7 +4,7 @@ namespace {
 using namespace nq;
 constexpr int count = 32, rows = 23, vertices = 3*rows;
 constexpr float floorY = 636, rad = PI/180;
-enum Model { Center, Outline, Continuous, Slow, Wide };
+enum Model { Center, Outline, Continuous, Slow, Wide, Drag, Gust, Calm };
 struct Pose {
     V p, v;
     float tilt, roll, hit;
@@ -71,9 +71,19 @@ void fly(Leaf &leaf) {
     s.tilt=rad*34*cosf(phase);
     s.roll=leaf.direction*rad*amplitude*sinf(phase);
     // Tilted blades glide sideways; wind is a target air velocity in px/s.
-    float glide=-116*sinf(2*s.tilt);
-    s.v.x=mix(s.v.x,32+glide,1-expf(-3.6f*DT));
-    s.v.y=(s.v.y+350*DT)*expf(-3.2f*DT);
+    const float glide=-116*sinf(2*s.tilt);
+    float wind=model==Calm ? 0 : 32;
+    if (model==Gust) {
+        // Two coherent waves. A stationary point sees the same 12 s mean as Drag.
+        const float time=tick*DT;
+        wind+=57*sinf(TAU*(time/4-s.p.x/2100)+.32f)
+             +13*sinf(TAU*(time/1.5f+s.p.y/1300));
+    }
+    s.v.x=mix(s.v.x,wind+glide,1-expf(-3.6f*DT));
+    // Squared vertical component of the blade normal controls projected drag.
+    const float ny=cosf(s.tilt)*sinf(s.roll);
+    const float drag=model<Drag ? 3.2f : 1.45f+3.2f*ny*ny;
+    s.v.y=(s.v.y+350*DT)*expf(-drag*DT);
     s.p=s.p+s.v*DT;
 }
 

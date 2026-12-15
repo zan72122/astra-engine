@@ -17,7 +17,8 @@
             throw Error('initial state mismatch');
         let contacts=0, penetrations=0, below=0, maxDepth=0, hitDepth=0, worstTick=0;
         let jumps=0, tilt=0, roll=0, flips=0, air=0, reverse=0, landing=0, last=0, drift=0, maxFall=0;
-        let highest=0, slowest=Infinity, fastest=-Infinity, outside=0;
+        const samples=[];
+        let highest=0, outside=0;
         for (let t=1;t<=total;t++) {
             fx.advance(1);
             const cur=pose(), points=fx.geometry();
@@ -34,8 +35,7 @@
                     if (Math.cos(prev[j+5])*Math.cos(cur[j+5])<0) flips++;
                     maxFall=Math.max(maxFall,cur[j+3]);
                     if (t===360) {
-                        fastest=Math.max(fastest,cur[j+2]);
-                        slowest=Math.min(slowest,cur[j+2]);
+                        samples.push([cur[j+2],cur[j+3]]);
                     }
                 }
                 let y=-Infinity;
@@ -73,11 +73,12 @@
         fx.advance(total);
         if (!pose().every((x,i)=>x===prev[i])) throw Error('non-repeatable');
         const rounded = x=>+x.toFixed(6);
+        const range = axis => [Math.min(...samples.map(v=>v[axis])),Math.max(...samples.map(v=>v[axis]))].map(rounded);
         records['ABCDEFGH'[model]]={contacts,penetrations,hitDepth:rounded(hitDepth),worstTick,
             below,maxDepth:rounded(maxDepth),midDepth:middle && model ? rounded(highest) : null,
             intervals:total*n,jumps,maxAngle:rounded(maxAngle),tilt:rounded(tilt),roll:rounded(roll),
             flips,air,reverse,meanTime:rounded(landing/n/120),last,drift:rounded(drift/n),outside,
-            maxFall:rounded(maxFall),vx360:[rounded(slowest),rounded(fastest)]};
+            maxFall:rounded(maxFall),air360:samples.length,vx360:range(0),vy360:range(1)};
     }
     return records;
 }

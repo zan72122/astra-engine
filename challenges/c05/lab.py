@@ -31,13 +31,13 @@ def chromium():
 
 
 @contextmanager
-def scene(browser):
+def scene(browser, model=6):
     page = browser.new_page(viewport={'width':960,'height':540}, device_scale_factor=1)
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('request', lambda r: errors.append(r.url) if r.url.startswith(('http:', 'https:')) else None)
     try:
-        page.goto(PAGE.as_uri())
+        page.goto(PAGE.as_uri()+f"?model={model}")
         assert not errors, errors
         page.wait_for_function('window.__engineReady')
         yield page
