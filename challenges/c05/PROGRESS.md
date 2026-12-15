@@ -1,0 +1,8 @@
+# C05　葉の回転落下と横風　｜　Codex Cloud B 第7波
+
+基点は main の `dcbeebfbc668c2fbf4867707ac29ea89f635be64`。時刻は UTC。
+
+## Heartbeat
+
+- 2026-12-15 21:12 heartbeat　CHALLENGES、PLAN、ENGINE、KNOWHOW、BENCH を読了。直下の COMPARE.html は main と取得した履歴にない。C01〜C04、C1、C16 の COMPARE.html と A1 の記録 07・tests/browser.py を参照。
+- 2026-12-15 21:13 heartbeat　seed 72122、32 枚、120 Hz、12 秒を固定。①中心と全頂点の接地 ②回転の更新頻度・周期・振幅 ③抵抗と風を比較する。解決後の最下点が床を 0.001 論理 px 超えた接地と、連続角の差が 6° を超えた tick を検査する。比較画像は同じ WebGL 画面から取得。
