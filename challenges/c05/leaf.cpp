@@ -4,7 +4,7 @@ namespace {
 using namespace nq;
 constexpr int count = 32, rows = 23, vertices = 3*rows;
 constexpr float floorY = 636, rad = PI/180;
-enum Model { Center, Outline };
+enum Model { Center, Outline, Continuous, Slow, Wide };
 struct Pose {
     V p, v;
     float tilt, roll, hit;
@@ -62,10 +62,14 @@ float support(const Pose &s, float radius) {
 
 void fly(Leaf &leaf) {
     Pose &s=leaf.now;
-    const int sample=tick/12*12;
-    float phase=leaf.phase+TAU*sample*DT/(1.32f*leaf.tempo);
+    const int sample=model<Continuous ? tick/12*12 : tick;
+    const float period=(model<Slow ? 1.32f : 2.08f)*leaf.tempo;
+    const float phase=leaf.phase+TAU*sample*DT/period;
+    // All variants launch at exactly the same pose, including the wider oscillation.
+    const float t=sat(sample/72.f);
+    const float amplitude=model<Wide ? 98 : 98+34*t*t*(3-2*t);
     s.tilt=rad*34*cosf(phase);
-    s.roll=leaf.direction*rad*98*sinf(phase);
+    s.roll=leaf.direction*rad*amplitude*sinf(phase);
     // Tilted blades glide sideways; wind is a target air velocity in px/s.
     float glide=-116*sinf(2*s.tilt);
     s.v.x=mix(s.v.x,32+glide,1-expf(-3.6f*DT));

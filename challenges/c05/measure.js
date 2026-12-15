@@ -16,7 +16,7 @@
         if (!start.every((x,i)=>x===initial[i]) || !fx.geometry().every((x,i)=>x===mesh[i]))
             throw Error('initial state mismatch');
         let contacts=0, penetrations=0, below=0, maxDepth=0, hitDepth=0, worstTick=0;
-        let jumps=0, tilt=0, roll=0, flips=0, landing=0, last=0, drift=0, maxFall=0;
+        let jumps=0, tilt=0, roll=0, flips=0, air=0, reverse=0, landing=0, last=0, drift=0, maxFall=0;
         let highest=0, slowest=Infinity, fastest=-Infinity, outside=0;
         for (let t=1;t<=total;t++) {
             fx.advance(1);
@@ -29,6 +29,8 @@
                 roll=Math.max(roll,db);
                 if (Math.max(da,db)>6) jumps++;
                 if (!cur[j+6]) {
+                    air++;
+                    if (Math.cos(cur[j+5])<-.4) reverse++;
                     if (Math.cos(prev[j+5])*Math.cos(cur[j+5])<0) flips++;
                     maxFall=Math.max(maxFall,cur[j+3]);
                     if (t===360) {
@@ -74,7 +76,7 @@
         records['ABCDEFGH'[model]]={contacts,penetrations,hitDepth:rounded(hitDepth),worstTick,
             below,maxDepth:rounded(maxDepth),midDepth:middle && model ? rounded(highest) : null,
             intervals:total*n,jumps,maxAngle:rounded(maxAngle),tilt:rounded(tilt),roll:rounded(roll),
-            flips,meanTime:rounded(landing/n/120),last,drift:rounded(drift/n),outside,
+            flips,air,reverse,meanTime:rounded(landing/n/120),last,drift:rounded(drift/n),outside,
             maxFall:rounded(maxFall),vx360:[rounded(slowest),rounded(fastest)]};
     }
     return records;

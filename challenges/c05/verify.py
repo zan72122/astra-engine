@@ -37,12 +37,15 @@ SYNC = """model => {
 }"""
 
 
-def verify(page, models=2):
+def verify(page, models=5):
     measure = (HERE/'measure.js').read_text()
     data = page.evaluate(measure, dict(seed=72122, models=models, middle=True))
     for key, values in data.items():
         print(key, values, flush=True)
     assert data['A']['penetrations'] and not data['B']['penetrations']
+    assert data['B']['jumps'] and all(not data[k]['jumps'] for k in list(data)[2:])
+    assert data['D']['maxAngle'] < data['C']['maxAngle']
+    assert data['E']['reverse'] > data['D']['reverse']
     return data
 
 
@@ -58,9 +61,11 @@ if __name__ == '__main__':
         data = verify(page)
         frames, sync = {}, {}
         for i, name in enumerate(data):
-            frames[name] = capture(page, name, data['A']['worstTick'])
+            times = {'A':[431], 'B':[431,359,360], 'C':[359,360], 'D':[360], 'E':[360]}
+            for t in times[name]:
+                frames[name+str(t)] = capture(page, name, t)
             sync[name] = page.evaluate(SYNC, i)
-            print(name, frames[name], sync[name][12], 'ms', flush=True)
+            print(name, frames[name+str(t)], sync[name][12], 'ms', flush=True)
         log = dict(sha256=digest(), chromium=browser.version, seed=72122,
                    models=data, frames=frames, sync=sync)
         (WORK/'checks.json').write_text(json.dumps(log, indent=2)+'\n')
