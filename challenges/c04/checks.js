@@ -15,6 +15,13 @@
         return lines;
     }
     const same = (a,b)=>a.length===b.length && a.every((v,i)=>v===b[i]);
+    // Exercise the threshold, projection onto the interior and clamping
+    // beyond an endpoint. Nearby unrelated paths cannot substitute for parent 0.
+    const testRoot = (x,y)=>inspect(new Float32Array([
+        0,0,10,0,0,0,0,-1, 5,0,5,10,1,0,1,0, x,y,x+1,y+1,1,0,2,0
+    ]));
+    require(testRoot(5,1).gaps===0 && testRoot(5,1.01).gaps===1 &&
+            testRoot(13,4).worst===5,'distance threshold');
     const totals = [];
     for (const method of [0,1,2,3]) {
         const row = {method,gaps:0,branches:0,worst:0,crowded:0,min:Infinity,max:0};

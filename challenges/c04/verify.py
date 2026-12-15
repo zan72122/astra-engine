@@ -18,7 +18,9 @@ CAPTURE = """opt=>{
             longest = Math.max(longest,++run);
         } else run = 0;
     }
-    return {...stats,white,longest,image:gl.canvas.toDataURL('image/webp',.96)};
+    const result = {...stats,white,longest};
+    if (!opt.statsOnly) result.image = gl.canvas.toDataURL('image/webp',.96);
+    return result;
 }"""
 
 # A single final HTML is used for all comparisons, including earlier controls.
@@ -54,7 +56,22 @@ def check(page):
     assert e['gaps'] and f['worst']==0 and e['branches'] > f['branches'] > 0
     for name in 'GHI':
         assert result[name]['worst']==0 and result[name]['branches']==d['branches']
+    # At a keyframe both update rules must produce the same rendered image.
+    next_frames = [page.evaluate(CAPTURE,dict(CASES[key],seed=72122,tick=36)) for key in 'GH']
+    assert next_frames[0] == next_frames[1]
+    (WORK/'common.uri').write_text(next_frames[0]['image'])
     return result
+
+
+def cycle(page, growth, reference):
+    # Read back every displayed phase of one strike, including the empty start.
+    rows = [page.evaluate(CAPTURE,dict(seed=72122,method=3,motion=2,growth=growth,
+                                       tick=t,statsOnly=True)) for t in range(144)]
+    assert sum(r['branches'] for r in rows) == reference['branches']
+    assert sum(r['gaps'] for r in rows) == reference['gaps']
+    assert max(r['white'] for r in rows) < 5184
+    return dict(growth=growth,white=[r['white'] for r in rows],
+                longest=max(r['longest'] for r in rows))
 
 
 if __name__ == '__main__':
@@ -62,5 +79,6 @@ if __name__ == '__main__':
         records = check(page)
         stats = page.evaluate((HERE/'checks.js').read_text())
         print(stats)
-        log = dict(sha256=digest(), chromium=browser.version, cases=records, **stats)
+        cycles = [cycle(page,r['growth'],r) for r in stats['growthRows'] if r['seed']==72122]
+        log = dict(sha256=digest(),chromium=browser.version,cases=records,cycles=cycles,**stats)
         (WORK / 'checks.json').write_text(json.dumps(log,indent=2)+'\n')
