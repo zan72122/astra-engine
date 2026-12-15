@@ -35,5 +35,10 @@ function inspect(segments) {
         }
         line.push({x,y,u,v,dx,dy});
     }
-    return {branches,gaps,worst,bends,turns,segments:segments.length/8};
+    const tips = Array.from(lines.values(),path=>path.at(-1)).slice(1);
+    let crowded = 0;
+    for (const a of tips) {
+        if (tips.some(b=>a!==b && (a.u-b.u)**2+(a.v-b.v)**2 < 16**2)) ++crowded;
+    }
+    return {branches,gaps,worst,bends,turns,crowded,segments:segments.length/8};
 }

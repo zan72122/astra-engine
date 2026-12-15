@@ -8,6 +8,9 @@ pairs = [
     ('A','直線上の根元','B','変位後の頂点','枝の起点を主幹に戻す',
      '変位前の直線に起点を残すと、右上に浮いた枝が見える。変位後の親の頂点を参照する。'
      '主幹の上から 2 本目の右枝を左へたどり、根元を見比べる。'),
+    ('C','再帰・全候補','D','再帰・確率分岐','枝の先まで分け、密集を抑える',
+     '一次枝 10 本を固定し、二次・三次の全候補を出すと先端が近づく。候補を経路ごとの乱数で選ぶ。'
+     '中央右側と右下の細枝を見る。別の枝先が 16 論理 px 未満にある先端を密集と数えた。'),
 ]
 
 log = json.loads((WORK/'checks.json').read_text())
@@ -21,7 +24,7 @@ def figure(side,key,title):
 <figcaption><b>{side}　{key}</b>　{title}</figcaption>
 <img width="960" height="540" alt="{title}の実描画" src="{url}">
 <p>未接続 {s['gaps']} / {s['branches']} 枝　最大 {s['worst']:.2f} px　主幹の方向変化 ≥45° {s['bends']} / {s['turns']}<br>
-白飛び {s['white']:,} 画素（{s['white']/5184:.4f}%）　水平最長 {s['longest']} px</p>
+白飛び {s['white']:,} 画素（{s['white']/5184:.4f}%）　水平最長 {s['longest']} px　密集 {s['crowded']} 本</p>
 </figure>"""
 
 

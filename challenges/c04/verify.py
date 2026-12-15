@@ -24,6 +24,8 @@ CAPTURE = """opt=>{
 CASES = {
     'A': dict(method=0,tick=360),
     'B': dict(method=1,tick=360),
+    'C': dict(method=2,tick=360),
+    'D': dict(method=3,tick=360),
 }
 
 
@@ -39,11 +41,16 @@ def check(page):
     a,b = result['A'],result['B']
     assert a['gaps'] > 0 and b['worst'] == 0 and a['branches'] == b['branches'] == 10
     assert a['bends'] == b['bends'] > 0
+    c,d = result['C'],result['D']
+    assert c['branches'] > d['branches'] > b['branches']
+    assert c['crowded']/c['branches'] > d['crowded']/d['branches']
     return result
 
 
 if __name__ == '__main__':
     with chromium() as browser, scene(browser) as page:
         records = check(page)
-        log = dict(sha256=digest(), chromium=browser.version, cases=records)
+        stats = page.evaluate((HERE/'checks.js').read_text())
+        print(stats)
+        log = dict(sha256=digest(), chromium=browser.version, cases=records, **stats)
         (WORK / 'checks.json').write_text(json.dumps(log,indent=2)+'\n')

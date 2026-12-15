@@ -13,7 +13,8 @@ struct Segment {
     float level, taper, line, parent;
 };
 static_assert(sizeof(Segment) == 8*sizeof(float));
-Segment stream[trunkSteps + roots*32];
+// Per primary: at most three secondary lines, with two twigs each.
+Segment stream[trunkSteps + roots*(32 + 3*16 + 6*8)];
 int count, lines;
 
 uint32_t derive(uint32_t seed, uint32_t id) {
@@ -34,7 +35,7 @@ void subdivide(V *p, int n, float amplitude, Random &rng) {
     subdivide(p+m,m,amplitude*.56f,rng);
 }
 
-enum Method { Chord, Attached };
+enum Method { Chord, Attached, Recursive, Probabilistic };
 
 void line(V start, V end, uint32_t key, int method, int level, int parent) {
     const int id = lines++, n = steps[level];
@@ -45,7 +46,30 @@ void line(V start, V end, uint32_t key, int method, int level, int parent) {
     subdivide(p,n,(end-start).mag()*.17f,shape);
     for (int i=0;i<n;++i)
         stream[count++] = {p[i],p[i+1],float(level),float(i)/n,float(id),float(parent)};
-    if (level) return;
+    if (level) {
+        if (method < Recursive || level == 3) return;
+        // Randomness belongs to a path, not its order in the traversal.
+        // Skipping one subtree never moves another one.
+        const int candidates = level == 1 ? 3 : 2;
+        for (int j=0;j<candidates;++j) {
+            const uint32_t child = derive(key,10+j);
+            Random rng{child};
+            const float chance = rng.next();
+            if (method == Probabilistic && chance >= (level == 1 ? .8f : .56f))
+                continue;
+            const int at = int((j+rng.range(.45f,1.05f))*n/(candidates+.60f));
+            const V axis = end-start;
+            const float sign = rng.next() < .5f ? -1.f : 1.f;
+            const float angle = rng.range(.37f,1.23f) * sign;
+            const float scale = rng.range(.24f,.58f);
+            const V delta = (axis*cosf(angle) + axis.perp()*sinf(angle))*scale;
+            const V tip{clamp(p[at].x+delta.x,32.f,1248.f),
+                        clamp(p[at].y+delta.y,30.f,640.f)};
+            if ((tip-p[at]).mag() >= 12.f)
+                line(p[at],tip,child,method,level+1,id);
+        }
+        return;
+    }
     for (int j=0;j<roots;++j) {
         const uint32_t child = derive(key,10+j);
         Random rng{child};
