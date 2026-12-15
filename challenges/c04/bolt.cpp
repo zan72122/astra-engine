@@ -14,7 +14,9 @@ struct Segment {
 };
 static_assert(sizeof(Segment) == 8*sizeof(float));
 // Per primary: at most three secondary lines, with two twigs each.
-Segment stream[trunkSteps + roots*(32 + 3*16 + 6*8)];
+constexpr int maxSegments = trunkSteps + roots*(32 + 3*16 + 6*8);
+// WebGL uploads whole rows of 256 records, even for the last partial row.
+Segment stream[((maxSegments+255)/256)*256];
 int count, lines;
 
 uint32_t derive(uint32_t seed, uint32_t id) {
@@ -36,16 +38,62 @@ void subdivide(V *p, int n, float amplitude, Random &rng) {
 }
 
 enum Method { Chord, Attached, Recursive, Probabilistic };
+enum Motion { Still, Jump, Smooth };
+enum Growth { Full, Simultaneous, Relay };
+constexpr int duration[] = {48,16,8,4};
+constexpr int period = 144, interval = 9;
 
-void line(V start, V end, uint32_t key, int method, int level, int parent) {
+// Use the same two noise samples in both animated modes. The reference
+// polyline decides topology even when the visible channel moves.
+struct Frame {
+    int method, motion, growth, phase;
+    uint32_t key;
+    float blend;
+};
+Frame frame;
+
+void jitter(const V *ref, V *live, int n, float amplitude, Random &a, Random &b) {
+    if (n == 1) return;
+    const int m = n/2;
+    const V offset = ((live[0]-ref[0])+(live[n]-ref[n]))*.5f;
+    const V normal = (ref[n]-ref[0]).perp().unit();
+    float noise = mix(a.range(-1,1),b.range(-1,1),frame.blend);
+    live[m] = ref[m]+offset+normal*(min(6.f,amplitude*.48f)*noise);
+    jitter(ref,live,m,amplitude*.56f,a,b);
+    jitter(ref+m,live+m,m,amplitude*.56f,a,b);
+}
+
+void line(V start, V end, V origin, uint32_t key, int level, int parent, float birth) {
+    const int method = frame.method;
+    const float progress = frame.growth == Full ? 1.f : sat((frame.phase-birth)/duration[level]);
+    if (progress == 0) return;
     const int id = lines++, n = steps[level];
     V p[trunkSteps+1];
     p[0] = start;
     p[n] = end;
     Random shape{derive(key,1)};
-    subdivide(p,n,(end-start).mag()*.17f,shape);
-    for (int i=0;i<n;++i)
-        stream[count++] = {p[i],p[i+1],float(level),float(i)/n,float(id),float(parent)};
+    const float amplitude = (end-start).mag()*.17f;
+    subdivide(p,n,amplitude,shape);
+    V moving[trunkSteps+1];
+    const V *live = p;
+    if (frame.motion != Still) {
+        moving[0] = origin;
+        moving[n] = end;
+        Random a{derive(key,100+frame.key)}, b{derive(key,100+frame.key+1)};
+        jitter(p,moving,n,amplitude,a,b);
+        live = moving;
+    }
+
+    // Cut only the last visible segment. The same parameter also determines
+    // the first instant at which each child is allowed to grow.
+    const float head = progress*n;
+    for (int i=0;i<head;++i) {
+        const V tip = i+1 <= head ? live[i+1] : mix(live[i],live[i+1],head-i);
+        stream[count++] = {live[i],tip,float(level),float(i)/n,float(id),float(parent)};
+    }
+    auto arrival = [&](int at) {
+        return frame.growth == Relay ? birth + float(at*duration[level])/n : 0.f;
+    };
     if (level) {
         if (method < Recursive || level == 3) return;
         // Randomness belongs to a path, not its order in the traversal.
@@ -66,7 +114,7 @@ void line(V start, V end, uint32_t key, int method, int level, int parent) {
             const V tip{clamp(p[at].x+delta.x,32.f,1248.f),
                         clamp(p[at].y+delta.y,30.f,640.f)};
             if ((tip-p[at]).mag() >= 12.f)
-                line(p[at],tip,child,method,level+1,id);
+                line(p[at],tip,live[at],child,level+1,id,arrival(at));
         }
         return;
     }
@@ -78,15 +126,19 @@ void line(V start, V end, uint32_t key, int method, int level, int parent) {
         const V delta{side*rng.range(125,330), rng.range(28,210)};
         const V tip{clamp(p[at].x+delta.x,56.f,1224.f), min(p[at].y+delta.y,641.f)};
         V base = method == Chord ? mix(start,end,float(at)/n) : p[at];
-        line(base,tip,child,method,1,id);
+        line(base,tip,method == Chord ? base : live[at],child,1,id,arrival(at));
     }
 }
 }
 
 #define API extern "C" __attribute__((used,visibility("default")))
-API int generate(uint32_t seed, int method) {
+API int generate(uint32_t seed, int method, int tick, int motion, int growth) {
+    const int phase = tick % period;
+    const float t = float(tick % interval)/interval;
+    frame = {method,motion,growth,phase,uint32_t(tick/interval),
+             motion == Smooth ? t*t*(3-2*t) : 0.f};
     count = lines = 0;
-    line(source,target,seed,method,0,-1);
+    line(source,target,source,seed,0,-1,0);
     return count;
 }
 API const Segment *data() { return stream; }

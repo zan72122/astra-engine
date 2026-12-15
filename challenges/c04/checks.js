@@ -45,5 +45,58 @@
         }
         totals.push(row);
     }
-    return {totals};
+    // Count one visible root per tick. Use full paths to evaluate the
+    // displacement so the growth front does not contaminate the comparison.
+    const growthRows = [], motionRows = [];
+    for (const growth of [1,2]) {
+        for (const seed of [72122,34705,73123,91827]) {
+            const row = {seed,growth,gaps:0,branches:0,worst:0,badTicks:0,full:0};
+            let last = 0;
+            for (let tick=0;tick<144;++tick) {
+                const data = sample(seed,3,tick,2,growth);
+                const stats = inspect(data);
+                row.gaps += stats.gaps;
+                row.branches += stats.branches;
+                row.worst = Math.max(row.worst,stats.worst);
+                if (stats.gaps) ++row.badTicks;
+                require(stats.branches>=last && (tick!==0 || !data.length),'growth reversed');
+                last = stats.branches;
+                if (tick>=72) {
+                    require(same(data,sample(seed,3,tick,2,0)),'incomplete after 72 ticks');
+                    row.full = last;
+                }
+            }
+            require(growth===1 ? row.gaps>0 : row.worst===0,'extension control');
+            require(row.full>10,'missing children');
+            growthRows.push(row);
+        }
+    }
+    for (const motion of [0,1,2]) {
+        const row = {motion,big:0,points:0,max:0,minBends:127,maxBends:0};
+        let prev;
+        for (let tick=0;tick<=144;++tick) {
+            const data = sample(72122,3,tick,motion);
+            const stats = inspect(data);
+            require(stats.worst===0 && stats.branches===growthRows[0].full,'moving root');
+            require(same(data.slice(0,2),[805,34]) && same(data.slice(127*8+2,127*8+4),[478,663]),
+                    'endpoint drift');
+            row.minBends = Math.min(row.minBends,stats.bends);
+            row.maxBends = Math.max(row.maxBends,stats.bends);
+            if (prev) {
+                for (let i=8;i<128*8;i+=8) {
+                    const step = Math.hypot(data[i]-prev[i],data[i+1]-prev[i+1]);
+                    if (step>8) ++row.big;
+                    row.max = Math.max(row.max,step);
+                    ++row.points;
+                }
+            }
+            if (motion===2 && tick%9===0)
+                require(same(data,sample(72122,3,tick,1)),'different noise keys');
+            prev = data;
+        }
+        motionRows.push(row);
+    }
+    require(!motionRows[0].max && motionRows[1].big>0 &&
+            motionRows[2].max>0 && !motionRows[2].big, 'temporal jitter');
+    return {totals,growthRows,motionRows};
 }

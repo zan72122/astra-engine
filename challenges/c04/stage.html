@@ -4,18 +4,105 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>C04　雷の分岐 ｜ NagiFX</title>
 <style>
+:root {color-scheme:dark;--line:#2a3149;--muted:#a2adcb;--ice:#99defa;--base:#14192a}
 * {box-sizing:border-box}
-body {margin:0;background:#090c18;color:#e8eefc;font:15px/1.6 system-ui,sans-serif}
-main {max-width:1000px;margin:auto;padding:20px}
-canvas {display:block;width:100%;background:#10122b}
-select,button,input {color:inherit;background:#1d2240;border:1px solid #393f67;padding:8px;border-radius:6px;font:inherit}
+body {margin:0;background:#090c16;color:#f1f5ff;font:15px/1.55 system-ui,"Noto Sans CJK JP",sans-serif;font-variant-numeric:tabular-nums}
+main {width:min(100% - 48px,1250px);margin:auto;padding:3vh 0}
+header,.row,nav,.readings {display:flex;align-items:center;gap:12px}
+header {margin:0 0 20px;gap:14px}
+header svg {width:34px;height:34px}
+strong {font-size:23px;letter-spacing:-.8px}
+h1 {font-size:19px;margin:0;border-left:1px solid #424a62;padding-left:16px;letter-spacing:.07em}
+code {color:var(--ice);font:600 13px ui-monospace,monospace;letter-spacing:.07em}
+header small {margin-left:auto}
+small,label,dt {color:var(--muted);font-size:13px}
+.grid {display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}
+section,aside {background:var(--base);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+canvas {display:block;width:100%;background:#10122b;aspect-ratio:16/9}
+button,input,select {font:inherit;color:inherit;background:#1d243a;border:1px solid #37405b;border-radius:7px;min-width:0;padding:8px 12px}
+button,select,input[type=range] {cursor:pointer}
+button:hover,select:hover {border-color:var(--ice)}
+:focus-visible {outline:2px solid var(--ice);outline-offset:3px}
+button[aria-pressed=true],#play {color:#101627;background:var(--ice);border-color:transparent;font-weight:650}
+nav {padding:14px 18px;gap:10px}
+#play {width:72px}
+#scrub {padding:0;flex:1;accent-color:var(--ice)}
+#stamp {font:14px ui-monospace,monospace;text-align:right;min-width:8ch}
+.readings {justify-content:space-around;padding:18px;border-top:1px solid var(--line);margin:0;text-align:center}
+dd {margin:0;font:500 22px/1.6 ui-monospace,monospace}
+#gaps {color:var(--ice)}
+#gaps.warn {color:#ffb378}
+aside {padding:20px}
+aside label,aside select,aside input {display:block;width:100%}
+aside select,aside input {margin:5px 0 16px;color:#edf4ff;background:#0e1322;font-size:15px}
+h2 {font-size:16px;letter-spacing:.06em;margin:0 0 16px}
+.row {justify-content:space-between}
+.row button {flex:1}
+hr {margin:23px 0;border:0;border-top:1px solid var(--line)}
+aside p {color:var(--muted);font-size:13px;margin:12px 0 0}
+footer {margin:14px 0}
+@media(max-width:1050px){.grid{grid-template-columns:minmax(0,1fr) 230px;gap:14px}aside{padding:15px}}
+@media(max-width:850px){
+    .grid{grid-template-columns:minmax(0,1fr)}
+    aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+    aside h2,aside hr,aside div{grid-column:1/-1}
+    aside hr{margin:6px 0 18px}
+    header small{display:none}
+}
+@media(max-width:560px){
+    main{width:calc(100% - 20px);padding:14px 0}
+    h1{font-size:16px;padding-left:10px}strong{font-size:19px}header{gap:8px;margin-bottom:14px}
+    header svg{width:26px;height:26px}
+    .readings,nav{padding:10px;gap:6px}
+    nav{flex-wrap:wrap}
+    #scrub{order:-1;flex-basis:100%;height:22px}
+    #stamp{margin-left:auto}
+    dd{font-size:18px}
+    button,select,input{padding:7px}
+    #play{width:58px}
+    dt,small{font-size:11px}
+    aside{padding:12px;column-gap:10px}
+    aside select,aside input{font-size:14px}
+}
 </style>
 <main>
-<h1>雷の分岐</h1>
-<canvas width="960" height="540"></canvas>
-<label>生成 <select id="method"><option>直線上の根元</option><option>主幹上の根元</option><option>再帰分岐</option><option selected>確率分岐</option></select></label>
-<label>seed <input type="number" id="seed" value="72122" min="1" max="2147483647"></label>
-<output></output>
+<header>
+<svg aria-hidden="true" viewBox="0 0 40 40"><path d="M25 1 5 23h13l-5 16 22-24H21Z" fill="#99defa"/></svg>
+<strong>NagiFX</strong><code>C04</code><h1>雷の分岐</h1>
+<small>1280 × 720　／　120 Hz</small>
+</header>
+<div class="grid">
+<section aria-label="雷のプレビュー">
+<canvas width="960" height="540" aria-label="夜の山に落ちる雷。主幹と枝のつながりを比較できます。"></canvas>
+<nav aria-label="再生操作">
+<button id="play">停止</button><button id="step">+1 tick</button>
+<select id="speed" aria-label="再生速度"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select>
+<input id="scrub" type="range" min="0" max="431" aria-label="時刻を指定して停止">
+<output id="stamp"></output>
+</nav>
+<dl class="readings">
+<div><dt>未接続 / 分岐</dt><dd id="gaps"></dd></div>
+<div><dt>最大距離 (px)</dt><dd id="worst"></dd></div>
+<div><dt>線分数</dt><dd id="segments"></dd></div>
+<div><dt>FPS</dt><dd id="fps"></dd></div>
+</dl>
+</section>
+<aside>
+<h2>ライン設定</h2>
+<label>生成方法<select id="method"><option>直線上の根元</option><option>主幹上の根元</option><option>再帰分岐</option><option selected>確率分岐</option></select></label>
+<label>中点の変位<select id="motion"><option>固定</option><option>一括更新</option><option selected>補間</option></select></label>
+<label>伸び方<select id="growth"><option>全長表示</option><option>同時に伸長</option><option selected>親の到達後</option></select></label>
+<label>seed<input type="number" id="seed" value="72122" min="1" max="2147483647" required></label>
+<hr>
+<div>
+<h2>同じ時刻で比較</h2>
+<select id="pair" aria-label="比較する条件"><option>01　根元の位置</option><option>02　分岐の密集</option><option selected>03　伸長中の接続</option><option>04　時間のゆらぎ</option></select>
+<div class="row"><button id="before">Before</button><button id="after">After</button></div>
+<p id="hint"></p>
+</div>
+</aside>
+</div>
+<footer><small>未接続は、描いた枝の根元が親の線から 1 論理 px を超えて離れた本数。</small></footer>
 </main>
 <script>
 'use strict';
